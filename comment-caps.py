@@ -1,3 +1,6 @@
+# script to quickly comment or uncomment the caps from the act files 
+# as they are not defined devices when generating rect files
+
 from pathlib import Path
 import sys;
 
