@@ -39,9 +39,10 @@ plt.rcParams["axes.prop_cycle"] = plt.cycler(
 
 # CSV column names are upper-cased when read
 TIME, TRI, IPH, VPD = "TIME", "V(TRI)", "I(BPH)", "V(VPD)"
-VPR, VDIFF = "V(XPIXEL:VPR)", "V(XPIXEL:VDIFF)"
-VON, VNOFF = "V(VON)", "V(VNOFF)"
-VNRST, VRESET = "V(XPIXEL:VNRSTCHAMP)", "V(VRESET)"
+VPR, VDIFF = "V(XPIXEL:XPC0:VPR)", "V(XPIXEL:XPC0:VDIFF)"
+VON, VNOFF = "V(XPIXEL:VON)", "V(XPIXEL:VNOFF)"
+VNRST, VRESET = "V(XPIXEL:NRSTCHAMP)", "V(RESET)"
+VRSTM = "V(XPIXEL:RSTMIRRAMP)"  # optional: plotted when the CSV has it
 REQUIRED = [TIME, TRI, VPD, VPR, VDIFF, VON, VNOFF, VNRST, VRESET]
 
 # bias columns that may be printed in the CSV, to detect the swept bias
@@ -53,6 +54,8 @@ BIASES = [
     ("V(VION)", "VIon"),
     ("V(VIOFF)", "VIoff"),
     ("V(VREF)", "Vref"),
+    ("V(VIPRMIRR)", "VIprMirr"),
+    ("V(VIPRBUFF)", "VIprBuff"),
 ]
 
 START_IGNORE_MS = 1.5  # the start-up reset pulse ends at 1 ms; ignore events before this
@@ -238,7 +241,9 @@ def plot_step(s, n, label, path, lims, tmin, tmax, marks):
 
     a_rst.plot(t, s[VRESET], color="red", lw=3, label="Vreset")
     a_rst.plot(t, s[VNRST], color="#8c564b", lw=2, label="VnRstChAmp")
-    a_rst.set_title("Reset: Vreset and VnRstChAmp")
+    if VRSTM in s:
+        a_rst.plot(t, s[VRSTM], color="#e377c2", lw=2, label="rstMirrAmp")
+    a_rst.set_title("Reset: Vreset, VnRstChAmp and rstMirrAmp")
     a_rst.set_ylabel("Voltage (V)")
     a_rst.set_ylim(-0.05, 1.9)
     a_rst.set_xlabel("Time (ms)")

@@ -1,21 +1,29 @@
 # Reads bias.plot written by BiasHarness.sp. Column 2 = time, then in .print order:
 #  3 Vcasc  4 Vg_fb  5 Vipr  6 Vidiff  7 VIon  8 VIoff  9 Vreset  10 Vpd
-# 11 Vpr  12 Vdiff  13 VON  14 VnOFF  15 i(Bph) photocurrent  16 VnRstChAmp
-set terminal pngcairo size 1200,1800
+# 11 Vpr  12 Vdiff  13 VON  14 VnOFF  15 i(Bph) photocurrent  16 nRstChAmp  17 rstMirrAmp
+# Image size in pixels: very wide so the x axis has a lot of detail. Change it with, for example:
+#   gnuplot -e "W=12000" bias_plot.gp       (wider)       gnuplot -e "W=3000; xt=10" bias_plot.gp
+# Zoom on a time window (ms) with:  gnuplot -e "tmin=40; tmax=80" bias_plot.gp
+if (!exists("W")) W = 8000
+if (!exists("H")) H = 1800
+if (!exists("tmin")) tmin = 0
+if (!exists("tmax")) tmax = 200
+if (!exists("xt")) xt = 2        # major x tick spacing in ms
+set terminal pngcairo size W,H font ",14"
 set output "bias_plot.png"
 
 set style data lines
-# time window to show (ms); set tmax = 200 for the whole run
-tmax = 200
-set xrange [0:tmax]
-set xtics autofreq
-set grid
+set xrange [tmin:tmax]
+set xtics xt
+set mxtics 4
+set grid xtics mxtics ytics
 set key outside right nobox spacing 1.3
 
-# Fixed left/right edges (screen fractions) so every panel has the same plot width,
-# regardless of legend width or y-axis label width.
-set lmargin at screen 0.09
-set rmargin at screen 0.80
+# Fixed left/right edges so every panel has the same plot width. The margins are set in pixels
+# (about 120 on the left for the y-axis label, 260 on the right for the legend) and converted to screen fractions,
+# so the plot area grows with W instead of leaving a fifth of the image empty.
+set lmargin at screen 120.0/W
+set rmargin at screen 1.0 - 260.0/W
 
 set multiplot title "Pixel behavior with full circuit attached"
 
@@ -41,13 +49,14 @@ plot 'bias.plot' using ($2*1e3):12 title 'Vdiff' lw 2 lc rgb "#2ca02c"
 # ---- reset signals: a short panel (about 0.4 of the top one's height) under Vdiff ----
 set tmargin at screen 0.525
 set bmargin at screen 0.43
-set title "Reset: Vreset and VnRstChAmp"
+set title "Reset: Vreset, VnRstChAmp and rstMirrAmp"
 set ylabel "Voltage (V)"
 set yrange [0:1.9]
 set ytics 0,0.6,1.8
 plot 'bias.plot' using ($2*1e3):9  title 'Vreset' \
     lw 2 lc rgb "red", \
-    'bias.plot' using ($2*1e3):16 title 'VnRstChAmp' lw 2 lc rgb "#8c564b"
+    'bias.plot' using ($2*1e3):16 title 'VnRstChAmp' lw 2 lc rgb "#8c564b", \
+    'bias.plot' using ($2*1e3):17 title 'rstMirrAmp' lw 2 lc rgb "#e377c2"
 set autoscale y
 set ytics autofreq
 

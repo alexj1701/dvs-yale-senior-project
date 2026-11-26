@@ -1,5 +1,5 @@
 # Plots tb_all_fast.csv from tb_all_fast.sp.
-# Columns: 1 = time, 2 = v(tri), 3 = i(Bph), 4 = Vpd, 5 = Vpr, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = VnRstChAmp, 10 = Vreset
+# Columns: 1 = time, 2 = v(tri), 3 = i(Bph), 4 = Vpd, 5 = Vpr, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = nRstChAmp, 10 = reset, 11 = RR, 12 = RA, 13 = CA, 14 = rstMirrAmp, 15 = VprAmp, 16 = Vmirr1
 # Panels (shared time axis): photocurrent, Vpr and Vpd, Vdiff, comparator outputs and reset.
 #
 # Time window to show, in ms. Zoom on one edge to look for ringing, e.g. t0 = 11.9, t1 = 12.4
@@ -57,13 +57,14 @@ plot 'tb_all_fast.csv' skip 1 using ($1*1e3):6 lw 2 lc rgb "#2ca02c" title "Vdif
 # ---- comparators and reset ----
 set tmargin at screen 0.21
 set bmargin at screen 0.06
-set title "VON, VnOFF, VnRstChAmp, Vreset"
+set title "VON, VnOFF, VnRstChAmp, rstMirrAmp, Vreset"
 set xlabel "Time (ms)"
 set ylabel "Voltage (V)"
 set format x "%g"
 plot 'tb_all_fast.csv' skip 1 using ($1*1e3):7 lw 2 lc rgb "#9467bd" title "VON", \
      'tb_all_fast.csv' skip 1 using ($1*1e3):8 lw 2 lc rgb "#17becf" title "VnOFF", \
      'tb_all_fast.csv' skip 1 using ($1*1e3):9 lw 2 lc rgb "#8c564b" title "VnRstChAmp", \
+     'tb_all_fast.csv' skip 1 using ($1*1e3):14 lw 2 lc rgb "#e377c2" title "rstMirrAmp", \
      'tb_all_fast.csv' skip 1 using ($1*1e3):10 lw 3 lc rgb "red" title "Vreset"
 
 unset multiplot
