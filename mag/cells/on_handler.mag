@@ -1,0 +1,60 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795556871
+<< locali >>
+rect 545 65 561 98
+<< metal1 >>
+rect -40 380 760 420
+rect -40 309 413 349
+rect -22 271 -16 280
+rect -39 237 -16 271
+rect -22 228 -16 237
+rect 36 271 42 280
+rect 91 271 131 309
+rect 491 308 760 348
+rect 491 283 531 308
+rect 36 237 46 271
+rect 36 228 42 237
+rect 186 228 192 280
+rect 244 271 250 280
+rect 244 237 322 271
+rect 244 228 250 237
+rect -39 92 38 126
+rect 180 0 214 115
+rect 288 107 322 237
+rect 538 0 572 115
+rect -40 -40 760 0
+<< via1 >>
+rect -16 228 36 280
+rect 192 228 244 280
+<< metal2 >>
+rect -16 280 36 286
+rect 192 280 244 286
+rect 36 237 192 271
+rect -16 222 36 228
+rect 192 222 244 228
+use _0_0cell_0_0gpd1x1_mod  _0_0cell_0_0gpd1x1_mod_0
+timestamp 1795553303
+transform -1 0 302 0 1 -32
+box 80 72 306 343
+use _0_0cell_0_0gpd2x1_mod  _0_0cell_0_0gpd2x1_mod_1
+timestamp 1795556254
+transform -1 0 659 0 1 -32
+box 79 72 379 355
+use sub_tap  sub_tap_0 tools
+timestamp 1795199280
+transform 0 1 1369 -1 0 241
+box 62 -729 261 -638
+<< labels >>
+rlabel metal1 -27 108 -27 108 1 RR
+port 1 n
+rlabel metal1 -29 327 -29 327 1 VON
+port 2 n
+rlabel metal1 -33 250 -33 250 1 CRON
+port 4 n
+rlabel metal1 -40 380 -40 420 3 Vdd!
+rlabel metal1 -40 -40 -40 0 3 GND!
+rlabel metal1 741 327 741 327 1 RA
+port 3 n
+<< end >>

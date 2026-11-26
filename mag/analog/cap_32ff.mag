@@ -1,0 +1,9 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795706495
+use sky130_fd_pr__cap_mim_m3_1_G73HST  sky130_fd_pr__cap_mim_m3_1_G73HST_0
+timestamp 1795706495
+transform 1 0 -647 0 1 605
+box -597 -421 597 421
+<< end >>

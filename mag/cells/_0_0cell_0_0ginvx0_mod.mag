@@ -1,0 +1,76 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< nwell >>
+rect 42 254 253 482
+<< nmos >>
+rect 133 -40 163 50
+<< pmos >>
+rect 133 292 163 442
+<< ndiff >>
+rect 80 -40 133 50
+rect 163 -40 216 50
+<< pdiff >>
+rect 80 292 133 442
+rect 163 292 216 442
+<< poly >>
+rect 133 442 163 468
+rect 133 243 163 292
+rect 133 50 163 93
+rect 133 -66 163 -40
+<< metal1 >>
+rect 83 325 123 529
+rect 183 343 288 383
+rect 91 213 131 217
+rect 91 202 168 213
+rect 91 189 177 202
+rect 39 149 177 189
+rect 90 132 177 149
+rect 248 192 288 343
+rect 248 152 321 192
+rect 90 127 168 132
+rect 128 110 168 127
+rect 248 25 288 152
+rect 85 -95 125 19
+rect 181 -15 288 25
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 -128 0 1 -1739
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 -215 0 1 -1740
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 408 0 1 252
+box -293 -58 -227 -4
+use pc_m1  pc_m1_1
+timestamp 1795120721
+transform 1 0 408 0 1 144
+box -293 -58 -227 -4
+use pdc_m1  pdc_m1_0 tools
+timestamp 1795121034
+transform 1 0 324 0 1 714
+box -193 -425 -71 -269
+use pdc_m1  pdc_m1_1
+timestamp 1795121034
+transform 1 0 237 0 1 714
+box -193 -425 -71 -269
+<< labels >>
+rlabel pdiff 81 293 81 293 3 Vdd
+rlabel pdiff 164 293 164 293 3 out
+rlabel poly 134 267 134 267 3 in(0)
+rlabel metal1 129 174 129 174 3 in(0)
+port 4 e
+rlabel ndiff 81 -39 81 -39 3 GND
+rlabel poly 134 51 134 51 3 in(0)
+rlabel ndiff 164 -39 164 -39 3 out
+rlabel metal1 249 157 249 157 3 out
+port 3 e
+rlabel metal1 84 490 84 490 3 Vdd
+port 2 e
+rlabel metal1 86 -94 86 -94 3 GND
+port 1 e
+<< end >>

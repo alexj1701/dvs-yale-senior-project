@@ -1,0 +1,245 @@
+VERSION 5.6 ;
+
+BUSBITCHARS "[]" ;
+
+DIVIDERCHAR "/" ;
+
+DESIGN pixel ;
+
+UNITS DISTANCE MICRONS 1000 ;
+
+DIEAREA ( 4000 5400 ) ( 30800 32400 ) ;
+TRACKS X 4100 DO 67 STEP 400 LAYER li ;
+TRACKS Y 5500 DO 67 STEP 400 LAYER li ;
+
+TRACKS X 4075 DO 89 STEP 300 LAYER met1 ;
+TRACKS Y 5475 DO 90 STEP 300 LAYER met1 ;
+
+TRACKS X 4075 DO 89 STEP 300 LAYER met2 ;
+TRACKS Y 5475 DO 90 STEP 300 LAYER met2 ;
+
+TRACKS X 4150 DO 44 STEP 600 LAYER met3 ;
+TRACKS Y 5550 DO 45 STEP 600 LAYER met3 ;
+
+TRACKS X 4150 DO 44 STEP 600 LAYER met4 ;
+TRACKS Y 5550 DO 45 STEP 600 LAYER met4 ;
+
+TRACKS X 4800 DO 8 STEP 3200 LAYER met5 ;
+TRACKS Y 6200 DO 8 STEP 3200 LAYER met5 ;
+
+COMPONENTS 38 ;
+- pc0_apa0_acx6 _0_0cell_0_0p0_314_727_4 ;
+- pc0_apa0_acx5 _0_0cell_0_0n0_36_74_4 ;
+- pc0_apa0_acx1 _0_0cell_0_0p1 ;
+- pc0_apa0_acx4 _0_0cell_0_0n0_36_727_4 ;
+- pc0_apa0_acx2 _0_0cell_0_0p1 ;
+- pc0_apa0_acx0 _0_0cell_0_0ginvx0 ;
+- pc0_apa0_aprstack0 pr__stack_33_76_72_4 ;
+- pc0_apa0_acx3 _0_0cell_0_0p0_314_727_4 ;
+- pc0_aca0_acx0 _0_0cell_0_0p1 ;
+- pc0_aca0_acpx0 _0_0cell_0_0gpd1x0 ;
+- pc0_aca0_acx1 _0_0cell_0_0p0_37_754_4 ;
+- pc0_aap0_acx2 _0_0cell_0_0n0_380_75_4 ;
+- pc0_aap0_acx0 _0_0cell_0_0n0_36_75_4 ;
+- pc0_aap0_acx3 _0_0cell_0_0n0_310_75_4 ;
+- pc0_aap0_acx1 _0_0cell_0_0n0_36_76_4 ;
+- pc0_ach0_acx0 _0_0cell_0_0gffx0 ;
+- pc0_ach0_acx1 _0_0cell_0_0gffx0 ;
+- pc0_abi0_acx2 _0_0cell_0_0p1 ;
+- pc0_abi0_acx0 _0_0cell_0_0n1 ;
+- pc0_abi0_acx1 _0_0cell_0_0ginvx0 ;
+- pc0_apr0_acx0 _0_0cell_0_0p0_36_74_4 ;
+- pc0_apr0_acx1 _0_0cell_0_0g2n_01ax0 ;
+- pc0_aob0_acx4 _0_0cell_0_0n0_316_767_4 ;
+- pc0_aob0_acx2 _0_0cell_0_0n0_316_7107_4 ;
+- pc0_aob0_acx0 _0_0cell_0_0p0_340_754_4 ;
+- pc0_aob0_acx3 _0_0cell_0_0n0_316_7107_4 ;
+- pc0_aob0_acx1 _0_0cell_0_0p0_340_754_4 ;
+- pl0_aoffh0_acx0 _0_0cell_0_0gffx1 ;
+- pl0_aoffh0_acpx0 _0_0cell_0_0gpd1x1 ;
+- pl0_aoffh0_acpx1 _0_0cell_0_0gpd2x0 ;
+- pl0_aonh0_acpx1 _0_0cell_0_0gpd2x1 ;
+- pl0_aonh0_acpx0 _0_0cell_0_0gpd1x1 ;
+- pl0_ar0_acpx0 _0_0cell_0_0gpu1x0 ;
+- pl0_ar0_acx1 _0_0cell_0_0n0_330_72_4 ;
+- pl0_ar0_acx4 _0_0cell_0_0n0_36_78_4 ;
+- pl0_ar0_acx2 _0_0cell_0_0n0_36_78_4 ;
+- pl0_ar0_acx0 _0_0cell_0_0p0_36_730_4 ;
+- pl0_ar0_acx3 _0_0cell_0_0n0_36_78_4 ;
+END COMPONENTS
+
+PINS 24 ;
+- Vpd + NET Vpd + DIRECTION OUTPUT + USE SIGNAL  ;
+- Vcasc + NET Vcasc + DIRECTION INPUT + USE SIGNAL  ;
+- Vg_fb + NET Vg_fb + DIRECTION INPUT + USE SIGNAL  ;
+- Vipr + NET Vipr + DIRECTION INPUT + USE SIGNAL  ;
+- Vidiff + NET Vidiff + DIRECTION INPUT + USE SIGNAL  ;
+- reset + NET reset + DIRECTION INPUT + USE SIGNAL  ;
+- VIon + NET VIon + DIRECTION INPUT + USE SIGNAL  ;
+- VIoff + NET VIoff + DIRECTION INPUT + USE SIGNAL  ;
+- Vref + NET Vref + DIRECTION INPUT + USE SIGNAL  ;
+- VIoffh + NET VIoffh + DIRECTION INPUT + USE SIGNAL  ;
+- RA + NET RA + DIRECTION INPUT + USE SIGNAL  ;
+- CA + NET CA + DIRECTION INPUT + USE SIGNAL  ;
+- rGND + NET rGND + DIRECTION OUTPUT + USE SIGNAL  ;
+- CRes + NET CRes + DIRECTION INPUT + USE SIGNAL  ;
+- TX + NET TX + DIRECTION INPUT + USE SIGNAL  ;
+- CSel + NET CSel + DIRECTION INPUT + USE SIGNAL  ;
+- enableBinning + NET enableBinning + DIRECTION INPUT + USE SIGNAL  ;
+- VIprMirr + NET VIprMirr + DIRECTION INPUT + USE SIGNAL  ;
+- VIprBuff + NET VIprBuff + DIRECTION INPUT + USE SIGNAL  ;
+- byp + NET byp + DIRECTION INPUT + USE SIGNAL  ;
+- RR + NET RR + DIRECTION OUTPUT + USE SIGNAL  ;
+- CRON + NET CRON + DIRECTION OUTPUT + USE SIGNAL  ;
+- CROFF + NET CROFF + DIRECTION OUTPUT + USE SIGNAL  ;
+- apsOut + NET apsOut + DIRECTION OUTPUT + USE SIGNAL  ;
+END PINS
+
+NETS           48 ;
+- CRes
+   ( PIN CRes ) ( pc0_aap0_acx0 in_50_6 )
+;
+- TX
+   ( PIN TX ) ( pc0_aap0_acx1 in_50_6 )
+;
+- CSel
+   ( PIN CSel ) ( pc0_aap0_acx3 in_50_6 )
+;
+- Vpd
+   ( PIN Vpd ) ( pc0_aap0_acx0 out ) ( pc0_aap0_acx1 in_51_6 ) ( pc0_abi0_acx0 out ) ( pc0_apr0_acx0 in_51_6 ) ( pc0_apr0_acx1 in_50_6 )
+;
+- Vcasc
+   ( PIN Vcasc ) ( pc0_apr0_acx1 in_51_6 )
+;
+- Vg__fb
+   ( PIN Vg_fb ) ( pc0_apr0_acx0 in_50_6 )
+;
+- Vipr
+   ( PIN Vipr ) ( pc0_apr0_acx1 in_52_6 )
+;
+- enableBinning
+   ( PIN enableBinning ) ( pc0_abi0_acx0 in_50_6 ) ( pc0_abi0_acx1 in_50_6 )
+;
+- VIprMirr
+   ( PIN VIprMirr ) ( pc0_apa0_acx4 in_50_6 )
+;
+- rstMirrAmp
+   ( pc0_apa0_acx5 in_50_6 ) ( pl0_ar0_acx1 out ) ( pl0_ar0_acx0 out )
+;
+- byp
+   ( PIN byp ) ( pc0_apa0_acx2 in_50_6 ) ( pc0_apa0_acx0 in_50_6 )
+;
+- VIprBuff
+   ( PIN VIprBuff ) ( pc0_aob0_acx4 in_50_6 )
+;
+- Vidiff
+   ( PIN Vidiff ) ( pc0_aca0_acpx0 in_50_6 )
+;
+- nRstChAmp
+   ( pc0_aca0_acx0 in_50_6 ) ( pl0_ar0_acpx0 out ) ( pl0_ar0_acx1 in_50_6 ) ( pl0_ar0_acx4 in_51_6 ) ( pl0_ar0_acx2 in_51_6 ) ( pl0_ar0_acx0 in_50_6 )
+;
+- VIon
+   ( PIN VIon ) ( pc0_ach0_acx0 in_51_6 )
+;
+- VIoff
+   ( PIN VIoff ) ( pc0_ach0_acx1 in_51_6 )
+;
+- apsOut
+   ( PIN apsOut ) ( pc0_aap0_acx3 out )
+;
+- Vpd__bin
+   ( pc0_abi0_acx0 in_51_6 )
+;
+- Vpr__bin
+   ( pc0_abi0_acx2 in_51_6 )
+;
+- VON
+   ( pc0_ach0_acx0 out ) ( pl0_aonh0_acpx1 in_51_6 ) ( pl0_aonh0_acpx0 in_50_6 )
+;
+- VnOFF
+   ( pc0_ach0_acx1 out ) ( pl0_aoffh0_acx0 in_50_6 )
+;
+- GND
+   ( pc0_apa0_acx4 in_51_6 ) ( pc0_aob0_acx4 in_51_6 ) ( pl0_ar0_acx1 in_51_6 )
+;
+- Vdd
+   ( pc0_aca0_acx1 in_51_6 ) ( pc0_aap0_acx2 in_51_6 ) ( pc0_aap0_acx0 in_51_6 ) ( pc0_aob0_acx0 out ) ( pc0_aob0_acx1 out ) ( pl0_ar0_acx0 in_51_6 )
+;
+- reset
+   ( PIN reset ) ( pl0_ar0_acx4 in_50_6 )
+;
+- Vref
+   ( PIN Vref ) ( pl0_ar0_acpx0 in_50_6 )
+;
+- VIoffh
+   ( PIN VIoffh ) ( pl0_aoffh0_acx0 in_51_6 )
+;
+- RA
+   ( PIN RA ) ( pl0_aoffh0_acpx1 in_50_6 ) ( pl0_aonh0_acpx1 in_50_6 ) ( pl0_ar0_acx2 in_50_6 )
+;
+- CA
+   ( PIN CA ) ( pl0_ar0_acx3 in_50_6 )
+;
+- rGND
+   ( PIN rGND ) ( pl0_ar0_acx4 out ) ( pl0_ar0_acx3 out )
+;
+- RR
+   ( PIN RR ) ( pl0_aoffh0_acpx0 out ) ( pl0_aonh0_acpx0 out )
+;
+- CRON
+   ( PIN CRON ) ( pl0_aonh0_acpx1 out )
+;
+- CROFF
+   ( PIN CROFF ) ( pl0_aoffh0_acpx1 out )
+;
+- pc0_aVpr
+   ( pc0_apa0_acx6 in_51_6 ) ( pc0_apa0_acx1 out ) ( pc0_apa0_acx3 in_51_6 ) ( pc0_abi0_acx2 out ) ( pc0_apr0_acx0 out ) ( pc0_apr0_acx1 out )
+;
+- pc0_aVprAmp
+   ( pc0_apa0_acx1 in_51_6 ) ( pc0_apa0_acx2 in_51_6 ) ( pc0_aob0_acx2 in_50_6 )
+;
+- pc0_aVdiff
+   ( pc0_aca0_acx0 out ) ( pc0_aca0_acpx0 out ) ( pc0_aca0_acx1 out ) ( pc0_ach0_acx0 in_50_6 ) ( pc0_ach0_acx1 in_50_6 )
+;
+- pc0_aVprBuff
+   ( pc0_aob0_acx3 in_50_6 ) ( pc0_aob0_acx3 in_51_6 ) ( pc0_aob0_acx1 in_51_6 )
+;
+- pc0_apa0_aVmirr1
+   ( pc0_apa0_acx6 in_50_6 ) ( pc0_apa0_acx5 out )
+;
+- pc0_apa0_aa
+   ( pc0_apa0_acx6 out ) ( pc0_apa0_acx2 out ) ( pc0_apa0_aprstack0 top )
+;
+- pc0_apa0_aVmirr0
+   ( pc0_apa0_acx5 in_51_6 ) ( pc0_apa0_acx4 out ) ( pc0_apa0_acx3 in_50_6 ) ( pc0_apa0_acx3 out )
+;
+- pc0_apa0_anbyp
+   ( pc0_apa0_acx1 in_50_6 ) ( pc0_apa0_acx0 out )
+;
+- pc0_aca0_aa
+   ( pc0_aca0_acx0 in_51_6 ) ( pc0_aca0_acx1 in_50_6 )
+;
+- pc0_aap0_aa
+   ( pc0_aap0_acx2 in_50_6 ) ( pc0_aap0_acx1 out )
+;
+- pc0_aap0_ab
+   ( pc0_aap0_acx2 out ) ( pc0_aap0_acx3 in_51_6 )
+;
+- pc0_abi0_aa
+   ( pc0_abi0_acx2 in_50_6 ) ( pc0_abi0_acx1 out )
+;
+- pc0_aob0_aa
+   ( pc0_aob0_acx4 out ) ( pc0_aob0_acx2 out ) ( pc0_aob0_acx3 out )
+;
+- pc0_aob0_ab__l
+   ( pc0_aob0_acx2 in_51_6 ) ( pc0_aob0_acx0 in_50_6 ) ( pc0_aob0_acx0 in_51_6 ) ( pc0_aob0_acx1 in_50_6 )
+;
+- pl0_aoffh0_aa
+   ( pl0_aoffh0_acx0 out ) ( pl0_aoffh0_acpx0 in_50_6 ) ( pl0_aoffh0_acpx1 in_51_6 )
+;
+- pl0_ar0_ab
+   ( pl0_ar0_acx2 out ) ( pl0_ar0_acx3 in_51_6 )
+;
+END NETS
+
+END DESIGN

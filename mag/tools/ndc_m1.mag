@@ -1,0 +1,25 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795543323
+<< ndiff >>
+rect 295 1775 345 1787
+rect 295 1715 303 1775
+rect 337 1715 345 1775
+rect 295 1703 345 1715
+<< ndiffc >>
+rect 303 1715 337 1775
+<< locali >>
+rect 303 1775 337 1791
+rect 303 1699 337 1715
+<< viali >>
+rect 303 1715 337 1775
+<< metal1 >>
+rect 295 1775 345 1791
+rect 295 1715 303 1775
+rect 337 1715 345 1775
+rect 295 1699 345 1715
+<< labels >>
+rlabel ndiffc 320 1745 320 1745 0 D
+port 6 nsew
+<< end >>

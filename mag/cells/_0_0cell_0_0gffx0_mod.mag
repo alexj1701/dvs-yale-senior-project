@@ -1,0 +1,90 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< error_s >>
+rect 798 190 799 193
+rect 770 162 799 165
+<< nwell >>
+rect 1051 613 1350 614
+rect 571 419 1560 613
+<< nmos >>
+rect 852 -7 1197 293
+<< pmos >>
+rect 661 472 1471 577
+<< ndiff >>
+rect 799 -7 852 293
+rect 1197 -7 1250 293
+<< pdiff >>
+rect 608 472 661 577
+rect 1471 472 1524 577
+<< poly >>
+rect 722 603 788 625
+rect 661 577 1471 603
+rect 661 446 1471 472
+rect 1002 319 1068 320
+rect 852 293 1197 319
+rect 852 -33 1197 -7
+rect 878 -62 944 -33
+<< metal1 >>
+rect 626 623 788 663
+rect 610 165 650 566
+rect 1478 478 1518 677
+rect 799 165 848 291
+rect 610 125 848 165
+rect 799 0 848 125
+rect 1201 -3 1250 288
+rect 701 -56 741 -51
+rect 701 -90 890 -56
+rect 1205 -85 1245 -3
+rect 701 -91 741 -90
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform -1 0 1143 0 1 -1699
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform -1 0 1545 0 1 -1512
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_2
+timestamp 1795543323
+transform -1 0 1545 0 1 -1702
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_3
+timestamp 1795543323
+transform -1 0 1143 0 1 -1509
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 1015 0 1 677
+box -293 -58 -227 -4
+use pc_m1  pc_m1_1
+timestamp 1795120721
+transform -1 0 651 0 -1 -105
+box -293 -58 -227 -4
+use pdc_m1  pdc_m1_0 tools
+timestamp 1795121034
+transform 1 0 1631 0 1 871
+box -193 -425 -71 -269
+use pdc_m1  pdc_m1_1
+timestamp 1795121034
+transform 1 0 765 0 1 870
+box -193 -425 -71 -269
+<< labels >>
+rlabel metal1 1244 -84 1244 -84 7 GND
+port 1 e
+rlabel ndiff 1249 -6 1249 -6 7 GND
+rlabel poly 1196 294 1196 294 7 in(1)
+rlabel ndiff 851 -6 851 -6 7 out
+rlabel pdiff 660 473 660 473 7 out
+rlabel poly 1470 447 1470 447 7 in(0)
+rlabel pdiff 1523 473 1523 473 7 Vdd
+rlabel metal1 702 -52 702 -52 3 in(1)
+port 3 e
+rlabel metal1 1517 638 1517 638 7 Vdd
+port 2 e
+rlabel metal1 638 637 638 637 3 in(0)
+port 5 e
+rlabel metal1 641 301 641 301 7 out
+port 4 e
+<< end >>

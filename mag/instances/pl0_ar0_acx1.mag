@@ -1,0 +1,35 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795045355
+<< checkpaint >>
+rect -1180 2362 1460 2400
+rect -1180 -1162 1476 2362
+rect -1180 -1188 1423 -1162
+rect -1180 -1200 1380 -1188
+<< nmos >>
+rect 133 98 163 548
+<< ndiff >>
+rect 80 98 133 548
+rect 163 98 216 548
+<< pdiff >>
+rect 80 652 216 1102
+<< poly >>
+rect 133 548 163 574
+rect 133 72 163 98
+<< metal1 >>
+rect 80 1100 120 1140
+rect 160 1100 200 1140
+rect 80 60 120 100
+<< labels >>
+rlabel ndiff 164 99 164 99 3 GND
+rlabel poly 134 549 134 549 3 nRstChAmp
+rlabel ndiff 81 99 81 99 3 rstMirrAmp
+rlabel pdiff 81 653 81 653 3 Vdd
+rlabel metal1 161 1101 161 1101 3 GND
+port 1 e
+rlabel metal1 81 61 81 61 3 rstMirrAmp
+port 2 e
+rlabel metal1 81 1101 81 1101 3 nRstChAmp
+port 3 e
+<< end >>

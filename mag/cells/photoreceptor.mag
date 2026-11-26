@@ -1,0 +1,105 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< nwell >>
+rect -60 399 488 571
+<< psubdiff >>
+rect 87 143 111 183
+rect 151 143 175 183
+<< psubdiffcont >>
+rect 111 143 151 183
+<< viali >>
+rect 77 183 185 194
+rect 77 143 111 183
+rect 111 143 151 183
+rect 151 143 185 183
+rect 77 129 185 143
+<< metal1 >>
+rect 480 790 486 800
+rect 479 757 486 790
+rect 480 748 486 757
+rect 538 748 544 800
+rect 396 707 436 742
+rect -190 626 -149 665
+rect -184 625 -179 626
+rect -216 613 -179 625
+rect -171 613 -156 626
+rect -120 625 -80 665
+rect -31 629 9 665
+rect 47 629 87 665
+rect -51 617 9 629
+rect 122 625 162 665
+rect 300 625 340 665
+rect 384 655 390 707
+rect 442 655 448 707
+rect 396 624 436 655
+rect -216 561 -213 613
+rect -216 560 -161 561
+rect -51 565 -48 617
+rect 4 565 9 617
+rect -216 551 -169 560
+rect -51 553 9 565
+rect -18 552 9 553
+rect -216 550 -179 551
+rect -206 549 -169 550
+rect 107 436 244 464
+rect 501 389 529 748
+rect 450 361 529 389
+rect 57 194 206 204
+rect -244 120 -204 191
+rect 57 129 77 194
+rect 185 129 206 194
+rect 57 120 206 129
+rect -270 87 501 120
+<< via1 >>
+rect 486 748 538 800
+rect 390 655 442 707
+rect -213 561 -161 613
+rect -48 565 4 617
+<< metal2 >>
+rect 480 792 486 800
+rect -270 752 486 792
+rect 396 707 436 752
+rect 480 748 486 752
+rect 538 748 544 800
+rect 384 655 390 707
+rect 442 655 448 707
+rect -213 617 5 632
+rect -213 613 -48 617
+rect -161 604 -48 613
+rect -213 551 -161 561
+rect 4 604 5 617
+rect -48 555 4 565
+use _0_0cell_0_0g2n_01ax0_mod  _0_0cell_0_0g2n_01ax0_mod_0
+timestamp 1795563842
+transform -1 0 868 0 1 145
+box 388 6 1127 575
+use _0_0cell_0_0p0_36_74_4_mod  _0_0cell_0_0p0_36_74_4_mod_0
+timestamp 1795137656
+transform -1 0 229 0 1 385
+box 37 16 447 335
+use nwell_tap  nwell_tap_0 tools
+timestamp 1795147221
+transform 1 0 369 0 1 273
+box -52 -50 119 131
+<< labels >>
+rlabel metal1 50 660 50 660 1 Vg_fb
+rlabel metal1 124 661 124 661 1 Vpr
+rlabel metal1 302 662 302 662 1 Vipr
+rlabel via1 399 661 399 661 1 Vdd!
+rlabel metal1 -270 87 -270 120 1 GND!
+rlabel metal1 68 661 68 661 1 in_52_6
+port 3 n
+rlabel metal1 139 661 139 661 1 out
+port 4 n
+rlabel metal1 321 660 321 660 1 in_53_6
+port 5 n
+rlabel metal1 -118 663 -118 663 1 Vcasc
+rlabel metal1 -103 662 -103 662 1 in_51_6
+port 6 n
+rlabel metal1 -185 660 -185 660 1 Vpd
+rlabel metal1 -165 660 -165 660 1 in_50_6
+port 1 n
+rlabel metal2 -270 752 -270 792 3 Vdd!
+<< end >>

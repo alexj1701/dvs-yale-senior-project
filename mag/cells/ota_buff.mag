@@ -1,0 +1,113 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795708062
+<< nwell >>
+rect 878 0 1331 674
+<< metal1 >>
+rect -60 880 3800 920
+rect -43 327 -3 880
+rect 1754 814 1794 880
+rect 753 768 1496 808
+rect 753 744 880 768
+rect 1017 92 1057 768
+rect 1386 734 1496 768
+rect 2276 367 2316 880
+rect 1102 92 1108 98
+rect 1017 52 1108 92
+rect 1102 46 1108 52
+rect 1160 46 1166 98
+rect 1203 -28 1243 364
+rect 2250 327 2320 367
+rect -40 -68 1243 -28
+rect -40 -429 0 -68
+rect 952 -194 992 -68
+rect 1203 -117 1243 -68
+rect 1106 -161 1158 -155
+rect 1158 -213 3742 -208
+rect 1106 -219 3742 -213
+rect 1112 -248 3742 -219
+rect 37 -461 77 -389
+rect 1768 -440 1808 -372
+rect 1813 -440 1953 -400
+rect 1839 -466 1929 -440
+rect 3623 -451 3663 -380
+rect 3702 -451 3742 -248
+rect 1839 -549 1879 -466
+rect 1833 -555 1885 -549
+rect 1833 -613 1885 -607
+rect 544 -646 584 -645
+rect -40 -683 584 -646
+rect -40 -686 2750 -683
+rect 544 -723 2750 -686
+rect -40 -819 602 -779
+rect 1833 -814 1885 -808
+rect 1833 -872 1885 -866
+rect -60 -1040 -20 -1039
+rect 1839 -1040 1879 -872
+rect -60 -1080 34 -1040
+rect 1188 -1080 1879 -1040
+rect -60 -1380 -20 -1080
+rect -60 -1420 3800 -1380
+<< via1 >>
+rect 1108 46 1160 98
+rect 1106 -213 1158 -161
+rect 1833 -607 1885 -555
+rect 1833 -866 1885 -814
+<< metal2 >>
+rect 1108 98 1160 104
+rect 1108 40 1160 46
+rect 1111 2 1153 40
+rect 1112 -161 1152 2
+rect 1100 -213 1106 -161
+rect 1158 -213 1164 -161
+rect 1827 -607 1833 -555
+rect 1885 -607 1891 -555
+rect 1839 -814 1879 -607
+rect 1827 -866 1833 -814
+rect 1885 -866 1891 -814
+use _0_0cell_0_0n0_316_767_4_mod  _0_0cell_0_0n0_316_767_4_mod_0
+timestamp 1795563842
+transform -1 0 1216 0 1 -1249
+box -12 42 1256 470
+use _0_0cell_0_0n0_316_7107_4_mod  _0_0cell_0_0n0_316_7107_4_mod_0
+timestamp 1795563842
+transform -1 0 1860 0 1 -601
+box -31 42 1900 484
+use _0_0cell_0_0n0_316_7107_4_mod  _0_0cell_0_0n0_316_7107_4_mod_1
+timestamp 1795563842
+transform 1 0 1842 0 -1 -239
+box -31 42 1900 484
+use _0_0cell_0_0p0_340_754_4_mod  _0_0cell_0_0p0_340_754_4_mod_0
+timestamp 1795454996
+transform 1 0 -32 0 1 -14
+box -11 14 1089 822
+use _0_0cell_0_0p0_340_754_4_mod  _0_0cell_0_0p0_340_754_4_mod_1
+timestamp 1795454996
+transform -1 0 2292 0 1 -14
+box -11 14 1089 822
+use nwell_tap  nwell_tap_0 tools
+timestamp 1795147221
+transform 1 0 1742 0 1 707
+box -52 -50 119 131
+use sub_tap  sub_tap_0 tools
+timestamp 1795199280
+transform 1 0 1702 0 1 -658
+box 62 -729 261 -638
+<< labels >>
+rlabel metal1 1111 784 1111 784 1 b__1
+rlabel metal1 1890 -424 1890 -424 1 aa
+rlabel metal1 -60 880 -60 920 1 Vdd!
+rlabel metal1 -60 -1420 -60 -1380 3 GND!
+rlabel metal1 -28 -44 -28 -44 1 out
+port 1 n
+rlabel metal1 -19 -51 -19 -51 1 VprBuff
+rlabel space 3698 -436 3698 -436 1 b__1
+rlabel metal1 1201 -1066 1201 -1066 1 aa
+rlabel metal1 -22 -801 -22 -801 1 VIprBuff
+rlabel metal1 -14 -793 -14 -793 1 in_51_6
+port 4 n
+rlabel metal1 -31 -656 -31 -656 1 in_50_6
+port 3 n
+rlabel metal1 -25 -665 -25 -665 1 VprAmp
+<< end >>

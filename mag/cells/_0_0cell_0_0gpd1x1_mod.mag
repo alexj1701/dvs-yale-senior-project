@@ -1,0 +1,34 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795553303
+<< nmos >>
+rect 133 98 253 188
+<< ndiff >>
+rect 80 98 133 188
+rect 253 98 306 188
+<< poly >>
+rect 158 214 224 266
+rect 133 188 253 214
+rect 133 72 253 98
+<< metal1 >>
+rect 171 303 211 343
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 -215 0 1 -1602
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 -39 0 1 -1602
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 451 0 1 316
+box -293 -58 -227 -4
+<< labels >>
+rlabel ndiff 254 99 254 99 3 out
+rlabel poly 134 189 134 189 3 in(0)
+rlabel ndiff 81 99 81 99 3 GND
+rlabel metal1 172 304 172 304 3 in(0)
+port 3 e
+<< end >>

@@ -1,0 +1,58 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795045355
+<< checkpaint >>
+rect -1180 -820 2020 1740
+rect -1180 -968 1925 -820
+rect -1180 -994 1872 -968
+rect -1180 -1162 1608 -994
+rect -1180 -1188 1555 -1162
+rect -1180 -1200 1380 -1188
+<< nmos >>
+rect 133 98 193 188
+rect 235 98 295 188
+<< pmos >>
+rect 477 292 612 382
+<< ndiff >>
+rect 80 98 133 188
+rect 193 98 235 188
+rect 295 98 348 188
+<< pdiff >>
+rect 424 292 477 382
+rect 612 292 665 382
+<< poly >>
+rect 477 382 612 408
+rect 477 266 612 292
+rect 133 188 193 214
+rect 235 188 295 214
+rect 133 72 193 98
+rect 235 72 295 98
+<< metal1 >>
+rect 80 440 120 480
+rect 240 440 280 480
+rect 400 440 440 480
+rect 560 440 600 480
+rect 720 440 760 480
+rect 80 60 120 100
+<< labels >>
+rlabel ndiff 296 99 296 99 3 pc0_aVpr
+rlabel poly 236 189 236 189 3 Vcasc
+rlabel poly 134 189 134 189 3 Vpd
+rlabel ndiff 81 99 81 99 3 GND
+rlabel pdiff 613 293 613 293 3 pc0_aVpr
+rlabel poly 478 267 478 267 3 Vipr
+rlabel pdiff 425 293 425 293 3 Vdd
+rlabel metal1 721 441 721 441 3 GND
+port 1 e
+rlabel metal1 561 441 561 441 3 Vdd
+port 2 e
+rlabel metal1 401 441 401 441 3 Vipr
+port 3 e
+rlabel metal1 241 441 241 441 3 Vcasc
+port 4 e
+rlabel metal1 81 61 81 61 3 pc0_aVpr
+port 5 e
+rlabel metal1 81 441 81 441 3 Vpd
+port 6 e
+<< end >>

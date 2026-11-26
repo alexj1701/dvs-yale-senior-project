@@ -1,0 +1,80 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563922
+<< nwell >>
+rect -21 552 21 553
+rect -21 546 -3 552
+rect 68 358 534 552
+<< metal1 >>
+rect -859 666 1280 706
+rect 10 602 16 608
+rect -858 562 -689 602
+rect -681 562 16 602
+rect 10 556 16 562
+rect 68 556 74 608
+rect 113 559 153 666
+rect 223 576 263 666
+rect 338 556 344 608
+rect 396 602 402 608
+rect 396 562 1280 602
+rect 396 556 402 562
+rect 111 421 260 467
+rect -859 208 -715 248
+rect 117 197 259 421
+rect 1091 196 1280 236
+rect -632 104 -547 151
+rect -657 64 -545 104
+rect 922 78 1007 144
+rect -858 -152 -425 -112
+rect -160 -198 -120 -106
+rect 496 -198 536 -105
+rect 797 -152 1279 -112
+rect -862 -238 1280 -198
+rect -160 -239 -120 -238
+<< via1 >>
+rect 16 556 68 608
+rect 344 556 396 608
+<< metal2 >>
+rect 16 608 68 614
+rect 344 608 396 614
+rect 68 556 344 608
+rect 396 556 398 608
+rect 16 550 68 556
+rect 344 550 396 556
+use _0_0cell_0_0gffx0_mod  _0_0cell_0_0gffx0_mod_0
+timestamp 1795563842
+transform -1 0 1741 0 1 -61
+box 571 -101 1560 677
+use _0_0cell_0_0gffx0_mod  _0_0cell_0_0gffx0_mod_1
+timestamp 1795563842
+transform 1 0 -1365 0 1 -61
+box 571 -101 1560 677
+use nwell_tap  nwell_tap_0 tools
+timestamp 1795147221
+transform 1 0 152 0 1 234
+box -52 -50 119 131
+use sub_tap  sub_tap_0 tools
+timestamp 1795199280
+transform 1 0 31 0 1 528
+box 62 -729 261 -638
+<< labels >>
+rlabel metal1 -835 586 -835 586 1 Vdiff
+rlabel metal1 1258 582 1258 582 1 Vdiff
+rlabel metal1 -847 226 -847 226 1 VON
+rlabel metal1 1219 220 1219 220 1 VOFF
+rlabel metal1 -847 -132 -847 -132 1 VIon
+rlabel metal1 -862 -238 -862 -198 3 GND!
+rlabel metal1 -859 666 -859 706 3 Vdd!
+rlabel metal1 1260 -135 1260 -135 1 VIoff
+rlabel metal1 -820 578 -820 578 1 in_50_6
+port 1 n
+rlabel metal1 -836 -135 -836 -135 1 in_51_6
+port 2 n
+rlabel metal1 -833 222 -833 222 1 out_50_6
+port 3 n
+rlabel metal1 1256 218 1256 218 1 out_51_6
+port 4 n
+rlabel metal1 1250 -126 1250 -126 1 in_51_6
+port 2 n
+<< end >>

@@ -1,0 +1,29 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795120721
+<< error_p >>
+rect -289 -14 -231 -8
+rect -289 -48 -277 -14
+rect -289 -54 -231 -48
+<< poly >>
+rect -293 -14 -227 -4
+rect -293 -48 -277 -14
+rect -243 -48 -227 -14
+rect -293 -58 -227 -48
+<< polycont >>
+rect -277 -48 -243 -14
+<< locali >>
+rect -293 -48 -277 -14
+rect -243 -48 -227 -14
+<< viali >>
+rect -277 -48 -243 -14
+<< metal1 >>
+rect -289 -14 -231 -8
+rect -289 -48 -277 -14
+rect -243 -48 -231 -14
+rect -289 -54 -231 -48
+<< labels >>
+rlabel polycont -260 -31 -260 -31 0 G
+port 6 nsew
+<< end >>

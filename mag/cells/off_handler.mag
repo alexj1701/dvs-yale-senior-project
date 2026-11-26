@@ -1,0 +1,111 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795556062
+<< metal1 >>
+rect -960 680 580 720
+rect -960 606 -221 646
+rect -314 570 -221 606
+rect -314 551 -254 570
+rect -960 391 -587 431
+rect -171 413 -137 680
+rect -40 440 0 680
+rect -627 342 -587 391
+rect -347 305 -313 361
+rect -347 271 199 305
+rect -347 224 -313 271
+rect -143 265 199 271
+rect 115 236 199 265
+rect -885 -41 -851 49
+rect -894 -47 -842 -41
+rect -894 -105 -842 -99
+rect -231 -139 -197 78
+rect -957 -173 -197 -139
+rect -287 -211 -281 -202
+rect -957 -245 -281 -211
+rect -287 -254 -281 -245
+rect -229 -254 -223 -202
+rect -897 -283 -832 -281
+rect -897 -313 -890 -283
+rect -960 -336 -890 -313
+rect -838 -313 -832 -283
+rect -55 -313 -21 75
+rect 71 -195 105 76
+rect 309 -96 367 -50
+rect 317 -140 357 -96
+rect 311 -146 363 -140
+rect 62 -201 114 -195
+rect 311 -204 363 -198
+rect 62 -259 114 -253
+rect 411 -313 445 76
+rect 488 -152 494 -146
+rect 487 -192 494 -152
+rect 488 -198 494 -192
+rect 546 -152 552 -146
+rect 546 -192 580 -152
+rect 546 -198 552 -192
+rect -838 -336 579 -313
+rect -960 -347 579 -336
+<< via1 >>
+rect -894 -99 -842 -47
+rect -281 -254 -229 -202
+rect -890 -336 -838 -283
+rect 62 -253 114 -201
+rect 311 -198 363 -146
+rect 494 -198 546 -146
+<< metal2 >>
+rect -900 -99 -894 -47
+rect -842 -99 -836 -47
+rect -885 -281 -851 -99
+rect 494 -146 546 -140
+rect -281 -202 -229 -196
+rect 305 -198 311 -146
+rect 363 -152 369 -146
+rect 363 -192 494 -152
+rect 363 -198 369 -192
+rect 56 -211 62 -201
+rect -229 -245 62 -211
+rect 56 -253 62 -245
+rect 114 -253 120 -201
+rect 494 -204 546 -198
+rect -281 -262 -229 -254
+rect -897 -283 -832 -281
+rect -897 -336 -890 -283
+rect -838 -336 -832 -283
+rect -897 -337 -832 -336
+rect -885 -347 -851 -337
+use _0_0cell_0_0gffx1_mod  _0_0cell_0_0gffx1_mod_0
+timestamp 1795556062
+transform 1 0 -973 0 1 -80
+box 80 42 880 711
+use _0_0cell_0_0gpd1x1_mod  _0_0cell_0_0gpd1x1_mod_0
+timestamp 1795553303
+transform -1 0 67 0 1 -72
+box 80 72 306 343
+use _0_0cell_0_0gpd2x0_mod  _0_0cell_0_0gpd2x0_mod_0
+timestamp 1795556062
+transform -1 0 531 0 1 -72
+box 78 -59 468 348
+use nwell_tap  nwell_tap_0 tools
+timestamp 1795147221
+transform 1 0 -51 0 1 377
+box -52 -50 119 131
+use sub_tap  sub_tap_0 tools
+timestamp 1795199280
+transform 0 1 903 -1 0 -69
+box 62 -729 261 -638
+<< labels >>
+rlabel metal1 -331 296 -331 296 1 aa
+rlabel metal1 -930 408 -930 408 1 VIoffh
+port 3 n
+rlabel metal1 -934 625 -934 625 1 VnOFF
+port 4 n
+rlabel metal1 559 -174 559 -174 1 RA
+port 5 n
+rlabel metal1 -960 680 -960 720 3 Vdd!
+rlabel metal1 -931 -161 -931 -161 1 RR
+port 2 n
+rlabel metal1 -928 -236 -928 -236 1 CROFF
+port 6 n
+rlabel metal1 -960 -347 -959 -314 3 GND!
+<< end >>

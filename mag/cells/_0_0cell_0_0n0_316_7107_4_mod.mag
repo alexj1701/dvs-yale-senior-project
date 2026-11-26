@@ -1,0 +1,57 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< error_s >>
+rect 80 204 82 229
+rect 52 176 82 201
+rect 1789 172 1819 199
+rect 1789 144 1791 171
+<< nmos >>
+rect 133 68 1738 308
+<< ndiff >>
+rect 80 68 133 308
+rect 1738 68 1791 308
+<< poly >>
+rect 854 334 920 373
+rect 133 308 1738 334
+rect 133 42 1738 68
+<< metal1 >>
+rect 868 367 908 484
+rect 82 201 128 292
+rect -31 161 128 201
+rect 82 82 128 161
+rect 1743 212 1789 293
+rect 1743 172 1900 212
+rect 1743 83 1789 172
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 -215 0 1 -1495
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 -215 0 1 -1621
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_2
+timestamp 1795543323
+transform 1 0 1446 0 1 -1494
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_3
+timestamp 1795543323
+transform 1 0 1446 0 1 -1620
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 1147 0 1 412
+box -293 -58 -227 -4
+<< labels >>
+rlabel ndiff 1739 69 1739 69 3 in(1)
+rlabel poly 134 309 134 309 3 in(0)
+rlabel ndiff 81 69 81 69 3 out
+rlabel metal1 1861 173 1861 173 3 in(1)
+port 1 e
+rlabel metal1 -30 162 -30 162 3 out
+port 2 e
+rlabel metal1 869 445 869 445 3 in(0)
+port 3 e
+<< end >>

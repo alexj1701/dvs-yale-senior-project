@@ -1,0 +1,25 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795147221
+<< nwell >>
+rect -52 -50 119 131
+<< nsubdiff >>
+rect -6 66 76 93
+rect -6 11 16 66
+rect 54 11 76 66
+rect -6 -14 76 11
+<< nsubdiffcont >>
+rect 16 11 54 66
+<< viali >>
+rect -11 66 87 104
+rect -11 11 16 66
+rect 16 11 54 66
+rect 54 11 87 66
+rect -11 -23 87 11
+<< metal1 >>
+rect -31 104 103 116
+rect -31 -23 -11 104
+rect 87 -23 103 104
+rect -31 -37 103 -23
+<< end >>

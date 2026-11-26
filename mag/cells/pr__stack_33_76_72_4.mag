@@ -1,0 +1,27 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795454143
+<< metal1 >>
+rect 159 -2 257 40
+rect 159 -45 191 -2
+rect 372 -96 390 -80
+rect 350 -108 390 -96
+rect 372 -112 390 -108
+rect 62 -124 92 -113
+rect 62 -155 94 -124
+rect 254 -155 286 -112
+rect 350 -124 390 -112
+rect 62 -197 160 -155
+rect 254 -197 352 -155
+use sky130_fd_pr__nfet_01v8_lvt_B79L7U  sky130_fd_pr__nfet_01v8_lvt_B79L7U_0
+timestamp 1795034308
+transform 1 0 223 0 1 -79
+box -173 -133 173 133
+<< labels >>
+rlabel metal1 125 -190 125 -190 3 top
+rlabel metal1 313 -190 313 -190 3 x(2)
+rlabel metal1 220 31 220 31 3 x(1)
+rlabel metal1 68 -120 68 -120 3 top
+port 1 e
+<< end >>

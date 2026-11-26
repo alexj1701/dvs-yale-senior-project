@@ -1,0 +1,20 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795199280
+<< psubdiff >>
+rect 71 -717 95 -648
+rect 228 -717 252 -648
+<< psubdiffcont >>
+rect 95 -717 228 -648
+<< locali >>
+rect 79 -717 95 -648
+rect 228 -717 244 -648
+<< viali >>
+rect 95 -717 228 -648
+<< metal1 >>
+rect 62 -648 261 -638
+rect 62 -717 95 -648
+rect 228 -717 261 -648
+rect 62 -729 261 -717
+<< end >>

@@ -1,0 +1,108 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< nmos >>
+rect 133 68 208 1268
+<< ndiff >>
+rect 80 68 133 1268
+rect 208 68 261 1268
+<< poly >>
+rect 138 1294 204 1338
+rect 133 1268 208 1294
+rect 133 42 208 68
+<< metal1 >>
+rect 153 1326 193 1427
+rect 82 706 128 1237
+rect -19 666 128 706
+rect 82 103 128 666
+rect 213 706 259 1237
+rect 213 666 399 706
+rect 213 103 259 666
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 -215 0 1 -557
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 -215 0 1 -684
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_2
+timestamp 1795543323
+transform 1 0 -215 0 1 -938
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_3
+timestamp 1795543323
+transform 1 0 -215 0 1 -811
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_4
+timestamp 1795543323
+transform 1 0 -215 0 1 -1447
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_5
+timestamp 1795543323
+transform 1 0 -215 0 1 -1320
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_6
+timestamp 1795543323
+transform 1 0 -215 0 1 -1193
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_7
+timestamp 1795543323
+transform 1 0 -215 0 1 -1066
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_8
+timestamp 1795543323
+transform 1 0 -215 0 1 -1596
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_9
+timestamp 1795543323
+transform 1 0 -84 0 1 -557
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_10
+timestamp 1795543323
+transform 1 0 -84 0 1 -684
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_11
+timestamp 1795543323
+transform 1 0 -84 0 1 -811
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_12
+timestamp 1795543323
+transform 1 0 -84 0 1 -938
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_13
+timestamp 1795543323
+transform 1 0 -84 0 1 -1066
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_14
+timestamp 1795543323
+transform 1 0 -84 0 1 -1193
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_15
+timestamp 1795543323
+transform 1 0 -84 0 1 -1320
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_16
+timestamp 1795543323
+transform 1 0 -84 0 1 -1447
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_17
+timestamp 1795543323
+transform 1 0 -84 0 1 -1596
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 431 0 1 1373
+box -293 -58 -227 -4
+<< labels >>
+rlabel poly 134 1269 134 1269 3 in(0)
+rlabel metal1 154 1390 154 1390 3 in(0)
+port 3 e
+rlabel metal1 -18 667 -18 667 3 out
+port 2 e
+rlabel metal1 360 667 360 667 3 in(1)
+port 1 e
+rlabel ndiff 258 72 258 72 3 in(1)
+rlabel ndiff 81 69 81 69 3 out
+<< end >>

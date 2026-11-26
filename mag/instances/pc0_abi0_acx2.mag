@@ -1,0 +1,31 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795045355
+<< checkpaint >>
+rect -1180 1462 1460 1560
+rect -1180 -1208 1476 1462
+rect -1127 -1234 1423 -1208
+<< pmos >>
+rect 133 52 163 202
+<< pdiff >>
+rect 80 52 133 202
+rect 163 52 216 202
+<< poly >>
+rect 133 202 163 228
+rect 133 26 163 52
+<< metal1 >>
+rect 80 260 120 300
+rect 160 260 200 300
+rect 80 60 120 100
+<< labels >>
+rlabel pdiff 164 53 164 53 3 Vpr__bin
+rlabel poly 134 27 134 27 3 pc0_abi0_aa
+rlabel pdiff 81 53 81 53 3 pc0_aVpr
+rlabel metal1 161 261 161 261 3 Vpr__bin
+port 1 e
+rlabel metal1 81 61 81 61 3 pc0_aVpr
+port 2 e
+rlabel metal1 81 261 81 261 3 pc0_abi0_aa
+port 3 e
+<< end >>

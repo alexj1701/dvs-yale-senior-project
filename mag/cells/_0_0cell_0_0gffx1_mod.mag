@@ -1,0 +1,78 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795556062
+<< error_s >>
+rect 712 683 752 711
+rect 700 655 758 665
+rect 700 625 712 655
+rect 700 619 758 625
+rect 346 439 386 467
+rect 337 411 395 430
+rect 337 390 349 411
+rect 337 384 395 390
+<< nwell >>
+rect 579 413 880 581
+<< nmos >>
+rect 133 68 613 308
+<< pmos >>
+rect 671 452 791 542
+<< ndiff >>
+rect 80 68 133 308
+rect 613 68 666 308
+<< pdiff >>
+rect 618 452 671 542
+rect 791 452 844 542
+<< poly >>
+rect 696 568 762 617
+rect 671 542 791 568
+rect 671 426 791 452
+rect 333 334 399 382
+rect 133 308 613 334
+rect 133 42 613 68
+<< metal1 >>
+rect 712 683 752 690
+rect 346 439 386 462
+rect 80 79 130 298
+rect 626 294 660 502
+rect 616 75 666 294
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 -215 0 1 -1493
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 -215 0 1 -1620
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_2
+timestamp 1795543323
+transform 1 0 321 0 1 -1497
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_3
+timestamp 1795543323
+transform 1 0 321 0 1 -1624
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform 1 0 626 0 1 438
+box -293 -58 -227 -4
+use pc_m1  pc_m1_1
+timestamp 1795120721
+transform 1 0 989 0 1 673
+box -293 -58 -227 -4
+use pdc_m1  pdc_m1_0 tools
+timestamp 1795121034
+transform 1 0 775 0 1 844
+box -193 -425 -71 -269
+use pdc_m1  pdc_m1_1
+timestamp 1795121034
+transform 1 0 951 0 1 844
+box -193 -425 -71 -269
+<< labels >>
+rlabel poly 134 309 134 309 3 in(1)
+rlabel ndiff 81 69 81 69 3 GND
+rlabel ndiff 614 69 614 69 3 out
+rlabel pdiff 843 453 843 453 7 Vdd
+rlabel poly 790 427 790 427 7 in(0)
+rlabel pdiff 670 453 670 453 7 out
+<< end >>

@@ -1,0 +1,93 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< metal1 >>
+rect 320 1910 1000 1952
+rect 528 1244 609 1910
+rect 528 1204 696 1244
+rect 861 1204 966 1244
+rect 528 1184 608 1204
+rect 548 1040 588 1184
+rect 320 938 398 978
+rect 496 849 643 876
+rect 496 843 544 849
+rect 460 803 544 843
+rect 496 797 544 803
+rect 596 797 643 849
+rect 496 768 643 797
+rect 320 659 449 699
+rect 556 521 596 566
+rect 715 542 793 582
+rect 715 521 755 542
+rect 556 481 793 521
+rect 320 321 651 361
+rect 926 314 966 1204
+rect 998 849 1062 856
+rect 998 797 1004 849
+rect 1056 843 1062 849
+rect 1056 803 1072 843
+rect 1056 797 1062 803
+rect 998 790 1062 797
+rect 719 154 766 186
+rect 320 114 796 154
+rect 918 137 960 140
+rect 909 40 1000 137
+rect 319 -2 1000 40
+<< via1 >>
+rect 544 797 596 849
+rect 1004 797 1056 849
+<< metal2 >>
+rect 998 849 1062 856
+rect 538 797 544 849
+rect 596 843 602 849
+rect 998 843 1004 849
+rect 596 803 1004 843
+rect 596 797 602 803
+rect 998 797 1004 803
+rect 1056 797 1062 849
+rect 998 790 1062 797
+use _0_0cell_0_0n0_36_75_4_mod  _0_0cell_0_0n0_36_75_4_mod_0
+timestamp 1795563842
+transform 0 -1 714 1 0 789
+box 15 72 340 355
+use _0_0cell_0_0n0_36_76_4_mod  _0_0cell_0_0n0_36_76_4_mod_0
+timestamp 1795563842
+transform 0 -1 717 1 0 501
+box 25 72 336 337
+use _0_0cell_0_0n0_310_75_4_mod  _0_0cell_0_0n0_310_75_4_mod_0
+timestamp 1795563842
+transform 1 0 606 0 -1 513
+box 5 72 333 399
+use _0_0cell_0_0n0_380_75_4_mod  _0_0cell_0_0n0_380_75_4_mod_0
+timestamp 1795563842
+transform -1 0 947 0 -1 1910
+box -19 42 399 1427
+use sub_tap  sub_tap_0 tools
+timestamp 1795199280
+transform 0 1 1638 -1 0 343
+box 62 -729 261 -638
+<< labels >>
+rlabel metal1 577 540 577 540 1 aa
+rlabel metal1 386 679 386 679 1 TX
+rlabel metal1 340 956 340 956 1 CRes
+rlabel metal1 568 1107 568 1107 1 Vdd!
+rlabel metal1 573 1219 573 1219 1 Vdd!
+rlabel metal1 949 1225 949 1225 1 ab
+rlabel metal1 943 333 943 333 1 ab
+rlabel metal1 337 338 337 338 1 apsOut
+rlabel metal1 339 134 339 134 1 CSel
+rlabel metal1 319 -2 319 39 3 GND!
+rlabel metal1 320 1910 320 1952 3 Vdd!
+rlabel metal1 327 952 327 952 1 in_51_6
+port 1 n
+rlabel metal1 328 676 328 676 1 in_52_6
+port 2 n
+rlabel metal1 327 343 327 343 1 out
+port 3 n
+rlabel metal1 325 145 325 145 1 in_53_6
+port 4 n
+rlabel metal1 1057 819 1057 819 5 Vpd
+rlabel metal1 1064 831 1064 831 5 in_50_6
+port 5 n
+<< end >>

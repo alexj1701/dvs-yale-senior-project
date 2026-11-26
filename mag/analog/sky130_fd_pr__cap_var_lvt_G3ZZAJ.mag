@@ -1,0 +1,95 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795467417
+<< nwell >>
+rect -293 -591 293 591
+<< pwell >>
+rect -403 591 403 701
+rect -403 -591 -293 591
+rect 293 -591 403 591
+rect -403 -701 403 -591
+<< varactor >>
+rect -160 -500 160 500
+<< psubdiff >>
+rect -367 631 -271 665
+rect 271 631 367 665
+rect -367 569 -333 631
+rect 333 569 367 631
+rect -367 -631 -333 -569
+rect 333 -631 367 -569
+rect -367 -665 -271 -631
+rect 271 -665 367 -631
+<< nsubdiff >>
+rect -257 476 -160 500
+rect -257 -476 -245 476
+rect -211 -476 -160 476
+rect -257 -500 -160 -476
+rect 160 476 257 500
+rect 160 -476 211 476
+rect 245 -476 257 476
+rect 160 -500 257 -476
+<< psubdiffcont >>
+rect -271 631 271 665
+rect -367 -569 -333 569
+rect 333 -569 367 569
+rect -271 -665 271 -631
+<< nsubdiffcont >>
+rect -245 -476 -211 476
+rect 211 -476 245 476
+<< poly >>
+rect -160 572 160 588
+rect -160 538 -144 572
+rect 144 538 160 572
+rect -160 500 160 538
+rect -160 -538 160 -500
+rect -160 -572 -144 -538
+rect 144 -572 160 -538
+rect -160 -588 160 -572
+<< polycont >>
+rect -144 538 144 572
+rect -144 -572 144 -538
+<< locali >>
+rect -367 631 -271 665
+rect 271 631 367 665
+rect -367 569 -333 631
+rect -160 538 -144 572
+rect 144 538 160 572
+rect 333 569 367 631
+rect -245 476 -211 492
+rect -245 -492 -211 -476
+rect 211 476 245 492
+rect 211 -492 245 -476
+rect -367 -631 -333 -569
+rect -160 -572 -144 -538
+rect 144 -572 160 -538
+rect 333 -631 367 -569
+rect -367 -665 -271 -631
+rect 271 -665 367 -631
+<< viali >>
+rect -144 538 144 572
+rect -245 -476 -211 476
+rect 211 -476 245 476
+rect -144 -572 144 -538
+<< metal1 >>
+rect -156 572 156 578
+rect -156 538 -144 572
+rect 144 538 156 572
+rect -156 532 156 538
+rect -251 476 -205 488
+rect 205 476 251 488
+rect -251 -476 -245 476
+rect -211 -476 211 476
+rect 245 -476 251 476
+rect -251 -488 -205 -476
+rect 205 -488 251 -476
+rect -156 -538 156 -532
+rect -156 -572 -144 -538
+rect 144 -572 156 -538
+rect -156 -578 156 -572
+<< properties >>
+string FIXED_BBOX -350 -648 350 648
+string gencell sky130_fd_pr__cap_var_lvt
+string library sky130
+string parameters w 5 l 1.6 m 1 nf 1 diffcov 100 polycov 100 guard 1 glc 1 grc 1 gtc 1 gbc 1 tbcov 100 rlcov 100 topc 1 botc 1 poverlap 0 doverlap 1 lmin 0.18 wmin 1.0 class mosfet compatible {sky130_fd_pr__cap_var_lvt  sky130_fd_pr__cap_var_hvt sky130_fd_pr__cap_var} full_metal 1 viasrc 100 viadrn 100 viagate 100 viagb 0 viagr 0 viagl 0 viagt 0 gshield 1
+<< end >>

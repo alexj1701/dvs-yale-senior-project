@@ -1,0 +1,98 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795563842
+<< error_s >>
+rect 477 426 721 575
+rect 388 407 477 418
+rect 388 382 553 407
+rect 388 292 424 382
+rect 553 292 589 382
+rect 388 256 553 292
+<< nwell >>
+rect 477 407 838 426
+rect 553 256 838 407
+<< nmos >>
+rect 912 33 972 123
+rect 1014 33 1074 123
+<< pmos >>
+rect 477 292 612 382
+<< ndiff >>
+rect 859 33 912 123
+rect 972 33 1014 123
+rect 1074 33 1127 123
+<< pdiff >>
+rect 424 292 477 382
+rect 612 292 665 382
+<< poly >>
+rect 477 382 612 476
+rect 477 266 612 292
+rect 912 123 972 165
+rect 1014 123 1074 169
+rect 912 7 972 33
+rect 1014 7 1074 33
+<< metal1 >>
+rect 432 358 472 520
+rect 528 423 568 520
+rect 948 480 988 520
+rect 1018 480 1058 520
+rect 637 116 665 382
+rect 948 209 976 480
+rect 936 185 976 209
+rect 1024 209 1052 480
+rect 1024 175 1042 209
+rect 1024 169 1052 175
+rect 837 116 877 122
+rect 637 109 877 116
+rect 637 88 867 109
+rect 837 82 867 88
+rect 1082 6 1122 46
+use ndc_m1  ndc_m1_0 tools
+timestamp 1795543323
+transform 1 0 782 0 1 -1667
+box 295 1699 345 1791
+use ndc_m1  ndc_m1_1
+timestamp 1795543323
+transform 1 0 564 0 1 -1666
+box 295 1699 345 1791
+use pc_m1  pc_m1_0 tools
+timestamp 1795120721
+transform -1 0 287 0 1 477
+box -293 -58 -227 -4
+use pc_m1  pc_m1_1
+timestamp 1795120721
+transform 1 0 1199 0 1 223
+box -293 -58 -227 -4
+use pc_m1  pc_m1_2
+timestamp 1795120721
+transform 1 0 1307 0 1 223
+box -293 -58 -227 -4
+use pdc_m1  pdc_m1_0 tools
+timestamp 1795121034
+transform -1 0 317 0 1 684
+box -193 -425 -71 -269
+use pdc_m1  pdc_m1_1
+timestamp 1795121034
+transform -1 0 508 0 1 684
+box -193 -425 -71 -269
+<< labels >>
+rlabel pdiff 613 293 613 293 3 out
+rlabel poly 478 267 478 267 3 in(2)
+rlabel pdiff 425 293 425 293 3 Vdd
+rlabel metal1 529 481 529 481 3 in(2)
+port 3 e
+rlabel metal1 433 481 433 481 3 Vdd
+port 2 e
+rlabel metal1 987 481 987 481 7 in(1)
+port 4 e
+rlabel metal1 1057 481 1057 481 7 in(0)
+port 6 e
+rlabel poly 971 124 971 124 7 in(1)
+rlabel ndiff 911 34 911 34 7 out
+rlabel poly 1073 124 1073 124 7 in(0)
+rlabel ndiff 1126 34 1126 34 7 GND
+rlabel metal1 1121 7 1121 7 7 GND
+port 1 e
+rlabel ndiff 876 83 876 83 7 out
+port 5 e
+<< end >>

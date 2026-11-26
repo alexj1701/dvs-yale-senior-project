@@ -1,0 +1,30 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795121034
+<< error_p >>
+rect -193 -305 -71 -269
+rect -193 -389 -157 -305
+rect -107 -389 -71 -305
+rect -193 -425 -71 -389
+<< pdiff >>
+rect -157 -317 -107 -305
+rect -157 -377 -149 -317
+rect -115 -377 -107 -317
+rect -157 -389 -107 -377
+<< pdiffc >>
+rect -149 -377 -115 -317
+<< locali >>
+rect -149 -317 -115 -301
+rect -149 -393 -115 -377
+<< viali >>
+rect -149 -377 -115 -317
+<< metal1 >>
+rect -155 -317 -109 -305
+rect -155 -377 -149 -317
+rect -115 -377 -109 -317
+rect -155 -389 -109 -377
+<< labels >>
+rlabel pdiffc -132 -347 -132 -347 0 D
+port 4 nsew
+<< end >>
