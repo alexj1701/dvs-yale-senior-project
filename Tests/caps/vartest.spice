@@ -1,0 +1,4 @@
+* SPICE3 file created from vartest.ext - technology: sky130A
+
+X0 a_n150_n488# w_n283_n491# VSUBS sky130_fd_pr__cap_var_lvt w=5 l=1.6
+

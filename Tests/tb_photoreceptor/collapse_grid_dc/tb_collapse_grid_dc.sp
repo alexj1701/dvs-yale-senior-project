@@ -11,7 +11,7 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
@@ -21,7 +21,7 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
-.param Vref_val   = 1.2
+.param Vref_val    = 1.2
 .param VIoffh_val = 0.8
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
@@ -70,8 +70,8 @@ vcsel0      CSel        GND DC {CSel_val}
 
 
 * ---- reset ----
-* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp and
-* nRstChAmp are held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
+* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp is held high and
+* nRstChAmp is held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
 * circuit the transient tests use is not needed here (it was disabled with EventEn = 0 and only adds nodes and B sources).
 Vreset reset GND DC 1.8
 
@@ -92,7 +92,9 @@ Ccroff CROFF GND {Cload}
 .param Idark = 1e-14
 * Vtri is swept by the .dc below: 1 V = 1 decade above Idark.
 Vtri tri 0 DC 0
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * Two active .step lines nest, so every combination runs (9 photocurrent sweeps).
 * Vipr values give M_pr about 30 / 100 / 240 nA (measured at Vcasc = 0.8 V, Vg_fb = 1.15 V).

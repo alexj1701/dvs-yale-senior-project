@@ -11,7 +11,7 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
@@ -21,7 +21,7 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
-.param Vref_val   = 1.2
+.param Vref_val    = 1.2
 .param VIoffh_val = 0.8
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
@@ -70,8 +70,8 @@ vcsel0      CSel        GND DC {CSel_val}
 
 
 * ---- reset ----
-* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp and
-* nRstChAmp are held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
+* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp is held high and
+* nRstChAmp is held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
 * circuit the transient tests use is not needed here (it was disabled with EventEn = 0 and only adds nodes and B sources).
 Vreset reset GND DC 1.8
 
@@ -91,7 +91,9 @@ Ccroff CROFF GND {Cload}
 * so the current sweeps Idark -> Idark*1e6 -> Idark (change the 6 to change the decades).
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 0 2m 0 101m 6 200m 0
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 .dc vipr0 0.6 1.6 0.01
 * columns: 1 = Vipr, 2 = Vpr, 3 = Id of M_pr (pull-up pFET, gate = Vipr)
