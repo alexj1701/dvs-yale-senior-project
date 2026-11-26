@@ -1,5 +1,5 @@
 # Plots tb_viprmirr_sweep2.csv from tb_viprmirr_sweep2.sp: one curve per Vg_fb step, light ramp (tri = 0 -> 1 decade).
-# Columns: 1 = time, 2 = Vg_fb, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM1_Npass (negative: netlist drain is GND), plotted as -id,
+# Columns: 1 = time, 2 = Vg_fb, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM6_Npass (negative: netlist drain is GND), plotted as -id,
 #          11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1, 16 = id of xM3_Npass (plotted as |id|), 17 = VprBuff, 18 = tri
 #
 # vals must list the same Vg_fb values as the .step line in tb_viprmirr_sweep2.sp.
@@ -64,7 +64,7 @@ plot for [i=1:words(vals)] 'tb_viprmirr_sweep2.csv' skip 1 using ($1*1e3):(step(
 # ---- IprMirr ----
 set tmargin at screen 0.584
 set bmargin at screen 0.520
-set title "IprMirr (xM1_Npass, solid) and xM3_Npass current (dashed)"
+set title "IprMirr (xM6_Npass, solid) and xM3_Npass current (dashed)"
 set ylabel "Current (A)"
 set format y "%.2e"
 plot for [i=1:words(vals)] 'tb_viprmirr_sweep2.csv' skip 1 using ($1*1e3):(-step(i, 10)) lw 2 lc i title "IprMirr, ".lbl(i), \

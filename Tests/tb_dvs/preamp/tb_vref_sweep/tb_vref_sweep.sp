@@ -1,4 +1,4 @@
-* Sweep of Vref (gate bias of the reset cell's pull-ups for rstMirrAmp and nRstChAmp) with the light held at the middle of the range (tri = 3 decades above Idark = 10 pA),
+* Sweep of Vref (gate bias of the reset cell's slow nRstChAmp pull-up, which also sets when rstMirrAmp releases through the inverter) with the light held at the middle of the range (tri = 3 decades above Idark = 10 pA),
 * then stepped up 0.05 decade (to tri = 3.05) at the halfway point of the run (10 ms).
 *
 * Each .step value is a full transient run: reset is forced high from t = 0 to 1 ms (start-up reset), then released
@@ -14,7 +14,7 @@
 .inc ../../../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
@@ -74,7 +74,7 @@ vtx0        TX          GND DC {TX_val}
 vcsel0      CSel        GND DC {CSel_val}
 
 * ---- forced start-up reset on reset ----
-* reset is the pixel's active-high forceReset input: it pulls the internal rstMirrAmp and nRstChAmp low.
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
 * It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
 Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
 
@@ -93,7 +93,9 @@ Ccroff CROFF GND {Cload}
 * edit the time,decade pairs below to change the step.
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 3  10m 3  10.001m 3.05  20m 3.05
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * columns: 1 = time, 2 = Vref (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset,
 *          10 = rstMirrAmp, 11 = nRstChAmp, 12 = RA, 13 = CA, 14 = VprBuff (OTA buffer output)

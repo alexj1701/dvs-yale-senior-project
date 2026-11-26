@@ -14,12 +14,12 @@
 .inc ../../../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 0.9
-.param Vipr_val    = 0.65
+.param Vipr_val    = 0.74
 .param Vidiff_val  = .40
 .param VIon_val    = .42
 .param VIoff_val   = .38
@@ -37,11 +37,11 @@ vref0       Vref        GND DC {Vref_val}
 vioffh0     VIoffh      GND DC {VIoffh_val}
 
 * rGND: ground return of the reset cell's pull-down switches
-.param rGND_val    = 0.15
+.param rGND_val    = 0
 vrgnd0      rgnd        GND DC {rGND_val}
 
 * ---- DVS biases ----
-.param VIprMirr_val = 0.3
+.param VIprMirr_val = 0.32
 .param VIprBuff_val = 0.4
 
 viprmirr0   VIprMirr    GND DC {VIprMirr_val}
@@ -67,7 +67,7 @@ vtx0        TX          GND DC {TX_val}
 vcsel0      CSel        GND DC {CSel_val}
 
 * ---- forced start-up reset on reset ----
-* reset is the pixel's active-high forceReset input: it pulls the internal rstMirrAmp and nRstChAmp low.
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
 * It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
 Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
 
@@ -84,11 +84,13 @@ Ccroff CROFF GND {Cload}
 * ---- photocurrent: triangle 5.8 -> 6 -> 5.8 decades (0.02 decade/ms), held at 5.8 for the first 10 ms and after 30 ms ----
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 5.8  10m 5.8  20m 6  30m 5.8  40m 5.8
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
-*          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp
-.print tran file=tb_bright.csv format=csv v(tri) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) v(RR) v(CRON) v(CROFF) v(RA) v(CA) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vprbuff) v(xpixel:rstmirramp) v(xpixel:nrstchamp)
+*          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = IprMirr (drain current of xM6_Npass)
+.print tran file=tb_bright.csv format=csv v(tri) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) v(RR) v(CRON) v(CROFF) v(RA) v(CA) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vprbuff) v(xpixel:rstmirramp) v(xpixel:nrstchamp) id(xpixel:xpc0:xpa0:xM6_Npass:msky130_fd_pr__nfet_01v8)
 
 * Max step 1 us so the 1 us edges and the event pulses are resolved.
 .tran 0.1u 40m 0 20u

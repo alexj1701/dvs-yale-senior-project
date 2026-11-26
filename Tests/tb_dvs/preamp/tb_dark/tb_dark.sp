@@ -14,7 +14,7 @@
 .inc ../../../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
@@ -67,7 +67,7 @@ vtx0        TX          GND DC {TX_val}
 vcsel0      CSel        GND DC {CSel_val}
 
 * ---- forced start-up reset on reset ----
-* reset is the pixel's active-high forceReset input: it pulls the internal rstMirrAmp and nRstChAmp low.
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
 * It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
 Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
 
@@ -84,11 +84,13 @@ Ccroff CROFF GND {Cload}
 * ---- photocurrent: triangle 0 -> 1 -> 0 decades (0.05 decade/ms), held at 0 for the first 2 ms and after 42 ms ----
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  22m 0.2  42m 0  80m 0
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
-*          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp
-.print tran file=tb_dark.csv format=csv v(tri) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) v(RR) v(CRON) v(CROFF) v(RA) v(CA) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vprbuff) v(xpixel:rstmirramp) v(xpixel:nrstchamp)
+*          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = IprMirr (drain current of xM6_Npass)
+.print tran file=tb_dark.csv format=csv v(tri) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) v(RR) v(CRON) v(CROFF) v(RA) v(CA) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vprbuff) v(xpixel:rstmirramp) v(xpixel:nrstchamp) id(xpixel:xpc0:xpa0:xM6_Npass:msky130_fd_pr__nfet_01v8)
 
 * Max step 1 us so the 1 us edges and the event pulses are resolved.
 .tran 0.1u 80m 0 20u

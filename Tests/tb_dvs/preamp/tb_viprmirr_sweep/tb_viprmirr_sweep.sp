@@ -15,15 +15,15 @@
 .inc ../../../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
-.param Vg_fb_val   = 0.9
+.param Vg_fb_val   = 1
 .param Vipr_val    = 0.74
 .param Vidiff_val  = .40
-.param VIon_val    = .42
-.param VIoff_val   = .38
+.param VIon_val    = .5
+.param VIoff_val   = .3
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -43,8 +43,7 @@ vioffh0     VIoffh      GND DC {VIoffh_val}
 vrgnd0      rgnd        GND DC {rGND_val}
 
 * ---- DVS biases (preamplifier) ----
-.param VIprMirr_val = 0.4
-
+.param VIprMirr_val = 0.35
 viprmirr0   VIprMirr    GND DC {VIprMirr_val}
 
 * OTA buffer bias
@@ -59,7 +58,7 @@ vbyp0       byp         GND DC {byp_val}
 
 * ---- sweep: VIprMirr_val ----
 * Edit the list of values as needed.
-.step VIprMirr_val LIST 0.1 0.2 0.3 0.4
+.step VIprMirr_val LIST 0.2 0.3 0.35
 
 * ---- binning ----
 .param enableBinning_val = 0
@@ -76,7 +75,7 @@ vtx0        TX          GND DC {TX_val}
 vcsel0      CSel        GND DC {CSel_val}
 
 * ---- forced start-up reset on reset ----
-* reset is the pixel's active-high forceReset input: it pulls the internal rstMirrAmp and nRstChAmp low.
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
 * It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
 Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
 
@@ -94,12 +93,14 @@ Ccroff CROFF GND {Cload}
 * Starts at 3 decades and ramps linearly up to 3.0074 from 10 ms (halfway through the 20 ms run) to 12 ms. PWL values are literals:
 * edit the time,decade pairs below to change the ramp.
 .param Idark = 1e-14
-Vtri tri 0 PWL 0 3  10m 3  12m 3.01  20m 3.01
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Vtri tri 0 PWL 0 3  10m 3  12m 3.03  20m 3.03 100m 3.03
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
-* columns: 1 = time, 2 = VIprMirr (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM1_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output)
-.print tran file=tb_viprmirr_sweep.csv format=csv v(VIprMirr) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) id(xpixel:xpc0:xpa0:xM1_Npass:msky130_fd_pr__nfet_01v8) v(xpixel:rstmirramp) v(xpixel:nrstchamp) v(RA) v(CA) v(xpixel:xpc0:xpa0:vmirr1) id(xpixel:xpc0:xpa0:xM3_Npass:msky130_fd_pr__pfet_01v8) v(xpixel:xpc0:vprbuff)
+* columns: 1 = time, 2 = VIprMirr (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output)
+.print tran file=tb_viprmirr_sweep.csv format=csv v(VIprMirr) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) id(xpixel:xpc0:xpa0:xM6_Npass:msky130_fd_pr__nfet_01v8) v(xpixel:rstmirramp) v(xpixel:nrstchamp) v(RA) v(CA) v(xpixel:xpc0:xpa0:vmirr1) id(xpixel:xpc0:xpa0:xM3_Npass:msky130_fd_pr__pfet_01v8) v(xpixel:xpc0:vprbuff)
 
-.tran 1u 20m 0 10u
+.tran 1u 100m 0 20u
 
 .end

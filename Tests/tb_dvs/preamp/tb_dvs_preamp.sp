@@ -13,7 +13,7 @@
 .inc ../../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
@@ -69,7 +69,7 @@ vtx0        TX          GND DC {TX_val}
 vcsel0      CSel        GND DC {CSel_val}
 
 * ---- forced start-up reset on reset ----
-* reset is the pixel's active-high forceReset input: it pulls the internal rstMirrAmp and nRstChAmp low.
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
 * It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
 Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
 
@@ -86,7 +86,9 @@ Ccroff CROFF GND {Cload}
 * ---- photocurrent: triangle in log intensity, 0 -> 6 -> 0 decades (120 dB), held at Idark for the first 2 ms ----
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  101m 6  200m 0
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
 *          14 = VprAmp (preamp output), 15 = rstMirrAmp, 16 = nRstChAmp, 17 = VprBuff (OTA buffer output)

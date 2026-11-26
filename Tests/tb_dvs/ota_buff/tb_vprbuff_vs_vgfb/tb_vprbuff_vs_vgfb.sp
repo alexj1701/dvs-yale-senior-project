@@ -11,7 +11,7 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
@@ -70,8 +70,8 @@ vcsel0      CSel        GND DC {CSel_val}
 
 
 * ---- reset ----
-* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp and
-* nRstChAmp are held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
+* reset is the pixel's active-high forceReset input. In this DC test it is held at 1.8 V, so the internal rstMirrAmp is held high and
+* nRstChAmp is held low (preamp mirror and change amplifier in reset) at every point. The behavioral start-up/event/delay
 * circuit the transient tests use is not needed here (it was disabled with EventEn = 0 and only adds nodes and B sources).
 Vreset reset GND DC 1.8
 
@@ -89,7 +89,9 @@ Ccroff CROFF GND {Cload}
 .param Idark = 1e-14
 .param Ldec  = 3
 Vtri tri 0 DC {Ldec}
-Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+xpd Vpd photodiode
 
 * Vg_fb sweep: the DC value of the vgfb0 source is swept. Edit the start, stop and step as needed.
 .dc vgfb0 0.3 1.5 0.01

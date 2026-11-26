@@ -1,5 +1,5 @@
 # Plots tb_rgnd.csv from tb_rgnd.sp: one curve per rGND step, VIprMirr = 0.35 V, light at 3 decades, stepping up 0.05 decade at 10 ms.
-# Columns: 1 = time, 2 = rGND, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM1_Npass (negative: netlist drain is GND), plotted as -id,
+# Columns: 1 = time, 2 = rGND, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM6_Npass (negative: netlist drain is GND), plotted as -id,
 #          11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = VprBuff
 #
 # vals must list the same rGND values as the .STEP line in tb_rgnd.sp.
@@ -48,7 +48,7 @@ plot for [i=1:words(vals)] 'tb_rgnd.csv' skip 1 using ($1*1e3):(step(i, 5)) lw 2
 # ---- IprMirr ----
 set tmargin at screen 0.722
 set bmargin at screen 0.644
-set title "IprMirr (current through xM1_Npass in the preamp)"
+set title "IprMirr (current through xM6_Npass in the preamp)"
 set ylabel "IprMirr (A)"
 set format y "%.2e"
 plot for [i=1:words(vals)] 'tb_rgnd.csv' skip 1 using ($1*1e3):(-step(i, 10)) lw 2 title lbl(i)

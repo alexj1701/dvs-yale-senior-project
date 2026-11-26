@@ -1,12 +1,12 @@
 # Plots tb_dvs_handshake_small.csv from tb_dvs_handshake_small.sp: DVS pixel, small fast steps with the AER handshake.
 # Columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset,
 #          9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
-#          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp
+#          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = Vmirr1
 #
 # Full run:       gnuplot tb_dvs_handshake_small.gp
 # Zoom on events: gnuplot -e "t0=5.99; t1=6.15 (edit to any event); out='tb_dvs_handshake_small_zoom.png'"  tb_dvs_handshake_small.gp
 if (!exists("t0")) t0 = 0
-if (!exists("t1")) t1 = 710
+if (!exists("t1")) t1 = 620
 if (!exists("out")) out = "tb_dvs_handshake_small.png"
 
 set terminal pngcairo size 1200,2060
@@ -48,10 +48,18 @@ set ytics mirror
 # ---- VprAmp and VprBuff ----
 set tmargin at screen 0.689
 set bmargin at screen 0.593
-set title "Preamp output (VprAmp) and OTA buffer output (VprBuff)"
+set title "Preamp output (VprAmp), OTA buffer output (VprBuff) and mirror gate (Vmirr1)"
 set ylabel "Voltage (V)"
+# same y span as the Vpr plot (so the amplification is visible), centred on the VprAmp range over the plotted time window
+stats 'tb_dvs_handshake_small.csv' skip 1 using (($1*1e3>=t0 && $1*1e3<=t1) ? $4 : 1/0) nooutput
+vpr_span = STATS_max - STATS_min
+stats 'tb_dvs_handshake_small.csv' skip 1 using (($1*1e3>=t0 && $1*1e3<=t1) ? $14 : 1/0) nooutput
+amp_mid = (STATS_max + STATS_min)/2
+set yrange [amp_mid - vpr_span/2 : amp_mid + vpr_span/2]
 plot 'tb_dvs_handshake_small.csv' skip 1 using ($1*1e3):14 lw 2 lc rgb "#e377c2" title "VprAmp", \
-     'tb_dvs_handshake_small.csv' skip 1 using ($1*1e3):15 lw 2 dt 2 lc rgb "#bcbd22" title "VprBuff"
+     'tb_dvs_handshake_small.csv' skip 1 using ($1*1e3):15 lw 2 lc rgb "#bcbd22" title "VprBuff"
+set autoscale y
+#     'tb_dvs_handshake_small.csv' skip 1 using ($1*1e3):18 lw 2 dt 2 lc rgb "#d62728" title "Vmirr1"
 
 # ---- Vdiff ----
 set tmargin at screen 0.553

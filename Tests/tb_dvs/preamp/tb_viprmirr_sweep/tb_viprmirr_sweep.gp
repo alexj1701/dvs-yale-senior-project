@@ -1,14 +1,14 @@
 # Plots tb_viprmirr_sweep.csv from tb_viprmirr_sweep.sp: one curve per VIprMirr step, light at 3 decades, ramping up 0.0074 decade from 10 to 12 ms.
-# Columns: 1 = time, 2 = VIprMirr, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM1_Npass (negative: netlist drain is GND), plotted as -id,
+# Columns: 1 = time, 2 = VIprMirr, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM6_Npass (negative: netlist drain is GND), plotted as -id,
 #          11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1, 16 = id of xM3_Npass (plotted as |id|), 17 = VprBuff
 #
 # vals must list the same VIprMirr values as the .step line in tb_viprmirr_sweep.sp.
 #
 # Full run:  gnuplot tb_viprmirr_sweep.gp
 # Zoom:      gnuplot -e "t0=0; t1=5; out='tb_viprmirr_sweep_zoom.png'" tb_viprmirr_sweep.gp
-vals = "0.1 0.2 0.3 0.4"
+vals = "0.2 0.3 0.35"
 if (!exists("t0")) t0 = 0
-if (!exists("t1")) t1 = 20
+if (!exists("t1")) t1 = 100
 if (!exists("out")) out = "tb_viprmirr_sweep.png"
 
 set terminal pngcairo size 1200,2500
@@ -55,7 +55,7 @@ plot for [i=1:words(vals)] 'tb_viprmirr_sweep.csv' skip 1 using ($1*1e3):(step(i
 # ---- IprMirr ----
 set tmargin at screen 0.604
 set bmargin at screen 0.525
-set title "IprMirr (xM1_Npass, solid) and xM3_Npass current (dashed)"
+set title "IprMirr (xM6_Npass, solid) and xM3_Npass current (dashed)"
 set ylabel "Current (A)"
 set format y "%.2e"
 plot for [i=1:words(vals)] 'tb_viprmirr_sweep.csv' skip 1 using ($1*1e3):(-step(i, 10)) lw 2 lc i title "IprMirr, ".lbl(i), \
