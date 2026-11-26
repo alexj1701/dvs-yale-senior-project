@@ -1,0 +1,15 @@
+# set initial rect output directory
+conf:set_string "lefdef.rect_outinitdir" "init_rect"
+# -- Input files
+  # read in the pixel act file
+act:read "pixel.act"
+  # expand the design, substituting all parameters
+act:expand
+  # set the top-level process to the expanded pixel
+act:top "pixel"
+
+# -- Circuit generation
+  # map all the production rules to the cells
+ckt:cell-map
+  # update the cell library with the generated cells
+ckt:cell-save "cells.act"

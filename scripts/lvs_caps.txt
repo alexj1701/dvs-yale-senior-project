@@ -1,0 +1,12 @@
+# Capacitors in pixel.spice that are drawn in the layout as sky130 MIM devices.
+# scripts/lvs.sh rewrites these schematic capacitors (in its comparison copy only) as
+#   X<name> <node1> <node2> sky130_fd_pr__cap_mim_m3_1 w=<W> l=<L>
+# so netgen can match them with the extracted MIM capacitor. W and L must equal the values in the layout
+# (they are compared with 1% tolerance). Look them up in the layout's extracted netlist, e.g.
+#   grep cap_mim mag/cells/<cell>.spice
+# A MIM capacitor has a bottom plate (pin 1) and a top plate (pin 2), and netgen does not treat them as
+# interchangeable, while the capacitor in the schematic has no polarity. Add "swap" to put the two nodes
+# the other way round, to match which plate you wired to which net in the layout.
+# columns: <capacitor name in pixel.spice>  <W in um>  <L in um>  [swap]
+cx3_0 11.85 11.85
+cx4_1 2.05 2.05 swap

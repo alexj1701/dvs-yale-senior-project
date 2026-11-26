@@ -1,5 +1,19 @@
 netlist:
 
-prs2net -d -cnf=prs2net.conf -Tsky130l -p pixel pixel.act > pixel.spice
+prs2net -d -cnf=prs2net.conf -Tsky130A -p pixel pixel.act > pixel.spice
+python3 scripts/modify_spice.py
 
-prs2net -cnf=prs2net.conf -Tsky130l -p pixel pixel.act > pixel.spice
+initial layout steps:
+
+    cells:
+    python3 scripts/comment_caps.py
+    python3 scripts/lvt_patch.py remove
+    prs2cells -Tsky130 pixel.act /dev/null cells.act
+
+    interact:
+    interact -Tsky130A < interact_gen_cells
+    interact -Tsky130 < interact_create_layout
+    python3 scripts/netlist_map.py pixel.def pixel.spice > wiring_map.md
+
+    python3 scripts/rect2tcl.py
+    ./scripts/tcl2mag.sh

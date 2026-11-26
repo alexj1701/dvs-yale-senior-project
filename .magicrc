@@ -37,7 +37,7 @@ source $PDK_ROOT/sky130A/libs.tech/magic/sky130A.tcl
 # source $PDK_ROOT/sky130A/libs.tech/magic/sky130A-BindKeys
 
 # set units to lambda grid 
-snap lambda
+snap internal
 
 # set sky130 standard power, ground, and substrate names
 set VDD VPWR
@@ -69,4 +69,7 @@ addpath ${PDK_ROOT}/sky130A/libs.ref/sky130_sram_macros/${MAGTYPE}
 addpath ./mag
 addpath ./mag/cells
 addpath ./mag/analog
+addpath ./mag/generated
+addpath ./mag/tools
+
 
