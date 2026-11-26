@@ -10,22 +10,30 @@ import globals;
 defproc reset (bool? forceReset, Vref, RA, CA, rGND; bool! rstMirrAmp, nRstChAmp) {
     
     bool a, b;
+    pint w = 6, l = 8;
+    pint wref = 16, lref = 30;
+    pint wpi = 6, lpi = 30;
+    pint wni = 30, lni = 2;
 
     prs { 
 
         // Reset the mirror amplifier
         // Fast pullup
-        [keeper=0] (RA<10,15> & CA<10,15>) | forceReset<10,15> => a-
-        [keeper=0] ~a => rstMirrAmp+
+        //[keeper=0] (RA<w,l> & CA<w,l>) | forceReset<10,15> => a-
+        //[keeper=0] ~a => rstMirrAmp+
+
+        // rstMirrAmp = ~nRstChAmp, so it ramps down as nRstChAmp ramps up
+        [keeper=0] passp<wpi,lpi>(nRstChAmp, Vdd, rstMirrAmp)
+        [keeper=0] passn<wni,lni>(nRstChAmp, GND, rstMirrAmp)
 
         // Reset the change amplifier
-        [keeper=0] ~Vref<12,22> -> nRstChAmp+  // Slow pullup
+        [keeper=0] ~Vref<wref,lref> -> nRstChAmp+  // Slow pullup
 
         // reset pull down to rGND
-        [keeper=0] passn<10,15>(RA, nRstChAmp, b)  // RA and CA in series
-        [keeper=0] passn<10,15>(CA, b, rGND)
-        [keeper=0] passn<10,15>(forceReset, nRstChAmp, rGND)   // forceReset in parallel
-        cap<32> (Vdd, nRstChAmp)
+        [keeper=0] passn<w,l>(RA, nRstChAmp, b)  // RA and CA in series
+        [keeper=0] passn<w,l>(CA, b, rGND)
+        [keeper=0] passn<w,l>(forceReset, nRstChAmp, rGND)   // forceReset in parallel
+        //cap<32> (Vdd, nRstChAmp)
 
     }
 }

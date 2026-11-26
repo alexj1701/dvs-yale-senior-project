@@ -11,7 +11,7 @@ defcell pr_stack (bool top) {
 
     prs { 
         // N NMOS diode-connected transistors, gate source drain
-        (i:N: [keeper=0] passn<w,l> (x[i], x[i+1], x[i]))
+        (i:N: [keeper=0] passn<w,l,lvt> (x[i], x[i+1], x[i]))
     }
 
     x[0] = top;
@@ -26,9 +26,11 @@ defcell pr_stack (bool top) {
 defproc preamp (bool? in[4]; bool! out) {
     
     
-    pint w0 = 40, l0 = 48;
-    pint w1 = 120, l1 = 40;
-    pint w2 = 22, l2 = 9;
+    pint wmirr = 14, lmirr = 27;
+    pint wsink = 6, lsink = 27;
+    pint wswitch = 6, lswitch = 4;
+    pint wcap = 135, lcap = 45;
+    pint wstack = 6, lstack = 2;
 
     bool Vmirr0, Vmirr1, a, nbyp;
     
@@ -40,20 +42,20 @@ defproc preamp (bool? in[4]; bool! out) {
         passp (in[3], out, a) // use the preamp (byp low)
 
         // Diode connected transistor
-        passp <w0,l0> (Vmirr0, in[0], Vmirr0)
+        passp <wmirr,lmirr> (Vmirr0, in[0], Vmirr0)
 
         // IprMirr transistor
-        passn <w0,l0> (in[1], GND, Vmirr0)
+        passn <wsink,lsink> (in[1], GND, Vmirr0)
 
-        // nRsrtMirrAmp transistor
-        passn (in[2], Vmirr0, Vmirr1)
+        // rstMirrAmp transistor
+        passn <wswitch,lswitch> (in[2], Vmirr0, Vmirr1)
 
         // Mmirr
-        passp <w0,l0> (Vmirr1, in[0], a)
+        passp <wmirr,lmirr> (Vmirr1, in[0], a)
 
         //Mcap
-        passp <w1,l1> (Vmirr1, Vdd, Vdd)
+        //passp <wcap,lcap> (Vmirr1, Vdd, Vdd)
     }
 
-    pr_stack<3,w2,l2> prstack0(a);
+    pr_stack<3,wstack,lstack> prstack0(a);
 }

@@ -10,19 +10,19 @@ defproc aps (bool? in[4]; bool! out) {
 
         // .42/.35 um
         // G = CR, S = Vdd, D = Vpd ??
-        passn<17,14> (in[1], Vdd, in[0])
+        passn<6,5> (in[1], Vdd, in[0])
 
         // .42/.4 um
         // G = TX, S = Vpd, D = "a", gate of next
-        passn<17,16> (in[2], in[0], a)
+        passn<6,6> (in[2], in[0], a)
 
         // .6/.35 um
         // G = a, S = Vdd, D = b
-        passn<24,14> (a, Vdd, b)
+        passn<80,5> (a, Vdd, b)
 
         // .7/.35 um
         // G = CS, S = b, D = out "apsOut"
-        passn<28,14> (in[3], b, out)
+        passn<10,5> (in[3], b, out)
 
     }
 

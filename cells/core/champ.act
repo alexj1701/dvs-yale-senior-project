@@ -8,23 +8,22 @@ defproc champ (bool? in[3]; bool! out) {
     // Internal linking variable
     bool a;
 
-    pint wp = 20, lp = 160;
-    pint wn = 60, ln = 68;
+    // Must match sizing from the comparators
+    pint wp = 7, lp = 54;
+    pint wn = 20, ln = 23;
 
     prs {
         //200fF cap
-        cap<200> (in[0], a)
+        //cap<290> (in[0], a)
 
         //7fF cap
-        cap<10> (a, out)
+        //cap<10> (a, out)
 
         // G = nRstChAmp, S = a, D = out
-        // Unknown size
         [keeper=0] passp (in[2], a, out)
 
         // PMOS
         // G = a, S = Vdd, D = out
-        // Unknown size
         [keeper=0] passp <wp, lp> (a, Vdd, out)
 
         // NMOS Current sink

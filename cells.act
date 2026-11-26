@@ -1,69 +1,69 @@
 namespace cell {
 
-export defcell g0n_12ax0 (bool? in[3]; bool! out)
-{
-   prs {
-   [keeper=0] in[1]<10,15> & in[2]<10,15> -> out-
-   [keeper=0] ~in[0]<12,22> -> out+
-   }
-}
-
 export defcell g2n_01ax0 (bool? in[3]; bool! out)
 {
    prs {
-   [keeper=0] in[0]<8,12> & in[1] -> out-
-   [keeper=0] ~in[2]<8,12> -> out+
+   [keeper=0] in[0]<6,4> & in[1] -> out-
+   [keeper=0] ~in[2]<6,9> -> out+
    }
 }
 
 export defcell gffx0 (bool? in[2]; bool! out)
 {
    prs {
-   [keeper=0] in[1]<60,68> -> out-
-   [keeper=0] ~in[0]<20,160> -> out+
+   [keeper=0] in[1]<20,23> -> out-
+   [keeper=0] ~in[0]<7,54> -> out+
    }
 }
 
 export defcell gffx1 (bool? in[2]; bool! out)
 {
    prs {
-   [keeper=0] in[1]<12,24> -> out-
-   [keeper=0] ~in[0]<10,15> -> out+
+   [keeper=0] in[1]<16,32> -> out-
+   [keeper=0] ~in[0]<6,8> -> out+
+   }
+}
+
+export defcell ginvx0 (bool? in[1]; bool! out)
+{
+   prs {
+   in[0] -> out-
+   ~in[0] -> out+
    }
 }
 
 export defcell gpd1x0 (bool? in[1]; bool! out)
 {
    prs {
-   [keeper=0] in[0]<60,68> -> out-
+   [keeper=0] in[0]<20,23> -> out-
    }
 }
 
 export defcell gpd1x1 (bool? in[1]; bool! out)
 {
    prs {
-   [keeper=0] in[0]<10,15> -> out-
-   }
-}
-
-export defcell gpd1x2 (bool? in[1]; bool! out)
-{
-   prs {
-   [keeper=0] in[0] -> out-
+   [keeper=0] in[0]<6,8> -> out-
    }
 }
 
 export defcell gpd2x0 (bool? in[2]; bool! out)
 {
    prs {
-   [keeper=0] in[0]<10,15> & in[1]<10,15> -> out-
+   [keeper=0] in[0]<6,8> & in[1]<6,8> -> out-
    }
 }
 
 export defcell gpd2x1 (bool? in[2]; bool! out)
 {
    prs {
-   [keeper=0] in[0] & in[1] -> out-
+   [keeper=0] in[0] & in[1]<6,8> -> out-
+   }
+}
+
+export defcell gpu1x0 (bool? in[1]; bool! out)
+{
+   prs {
+   [keeper=0] ~in[0]<16,30> -> out+
    }
 }
 

@@ -16,5 +16,5 @@ defproc pixel (bool? Vpd, Vcasc, Vg_fb, Vipr, Vidiff, reset, VIon, VIoff, Vref, 
     pixel_core pc0(CRes, TX, CSel, Vpd, Vcasc, Vg_fb, Vipr, enableBinning, VIprMirr, rstMirrAmp, byp, VIprBuff,
                    Vidiff, nRstChAmp, VIon, VIoff, apsOut, Vpd_bin, Vpr_bin, VON, VnOFF);
     pixel_logic pl0(reset, Vref, VIoffh, VON, VnOFF, RA, CA, rGND, rstMirrAmp, nRstChAmp, RR, CRON, CROFF);
-    test_ack ta0(RR, CRON, CROFF, RA, CA);
+    //test_ack ta0(RR, CRON, CROFF, RA, CA);
 }

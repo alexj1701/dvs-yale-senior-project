@@ -5,11 +5,13 @@ import globals;
 // out -> Row Request (RR), Column Request ON (CRON)
 
 defproc on_handler (bool? VON, RA; bool! RR, CRON) {
+
+     pint w = 6, l = 8;
     
     prs { 
 
-        [keeper=0] VON -> RR-
+        [keeper=0] VON<w,l> -> RR-
 
-        [keeper=0] RA & VON -> CRON-
+        [keeper=0] RA & VON<w,l> -> CRON-
     }
 }

@@ -7,12 +7,13 @@ defproc photoreceptor (bool? in[4]; bool! out) {
     
     
     // pint w = 20, l = 30;
-    pint w = 8, l = 12;
+    pint w = 6, l = 4;
+    pint wpr = 6, lpr = 9;
 
     prs { 
 
         //temporarily modelling photodiode capacitance
-        cap<50> (in[0], GND)
+        // OLD cap<50> (in[0], GND)
 
         // Mg,fb
         // Sending specific value from the photodiode, so cant simply set high or low
@@ -24,6 +25,6 @@ defproc photoreceptor (bool? in[4]; bool! out) {
 
         // Mpr
         // ~Vipr -> out+
-        [keeper=0] ~in[3] <w,l> -> out+
+        [keeper=0] ~in[3] <wpr,lpr> -> out+
     }
 }

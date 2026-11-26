@@ -7,7 +7,9 @@ import globals;
 defproc ota_buff (bool? in[2]; bool! out) {
     
     
-    pint w0 = 48, l0 = 200;
+    pint wb = 16, lb = 67;
+    pint wp = 16, lp = 107;
+    pint wm = 40, lm = 54;
 
     // a = tail node, b_l/r is the intersection between the mirror load and diff pair
     bool a, b_l, b_r;
@@ -16,18 +18,18 @@ defproc ota_buff (bool? in[2]; bool! out) {
 
         // PMOS mirror load
         // left
-        passp <w0,l0> (b_l, b_l, Vdd)
+        passp <wm,lm> (b_l, b_l, Vdd)
         // right
-        passp <w0,l0> (b_l, b_r, Vdd)
+        passp <wm,lm> (b_l, b_r, Vdd)
 
         // NMOS differential pair
         // pos / left
-        passn <w0,l0> (in[0], b_l, a)
+        passn <wp,lp> (in[0], b_l, a)
         // neg / right
-        passn <w0,l0> (b_r, b_r, a)
+        passn <wp,lp> (b_r, b_r, a)
 
         // Biasing current source
-        passn <w0,l0> (in[1], GND, a)
+        passn <wb,lb> (in[1], GND, a)
     }
 
     // PMOS Pair Version
