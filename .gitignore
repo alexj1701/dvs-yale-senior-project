@@ -23,4 +23,17 @@ tcl/
 .act_history
 gdsfactory_stub/__pycache__/gdsfactory.cpython-314.pyc
 
+mag/lvs/
+mag/**/*.ext
+mag/**/*.spice
+mag/**/*.nodes
+mag/**/*.sim
+mag/**/*.lvs.out
+mag/**/*.log
+mag/**/comp.out
+mag/generated/
+
 pixel.spice
+cells.act
+# Python bytecode caches
+__pycache__/
