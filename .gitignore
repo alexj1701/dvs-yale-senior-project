@@ -37,3 +37,6 @@ pixel.spice
 cells.act
 # Python bytecode caches
 __pycache__/
+
+# RC-extracted netlists written by RC=1 scripts/pex.sh (regenerate after layout changes)
+/*_rc.spice
