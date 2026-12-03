@@ -7,14 +7,15 @@ import "cells/test_ack.act";
 
 defproc pixel (bool? Vpd, Vcasc, Vg_fb, Vipr, Vidiff, reset, VIon, VIoff, Vref, VIoffh, RA, CA, rGND,
                CRes, TX, CSel, enableBinning, VIprMirr, VIprBuff, byp;
-               bool! RR, CRON, CROFF, apsOut) {
+               bool! RR, CRON, CROFF, apsOut, Vpd_bin, Vpr_bin) {
 
     // Internal signals
-    bool VON, VnOFF, Vpd_bin, Vpr_bin, rstMirrAmp, nRstChAmp;
+    // Vpd_bin/Vpr_bin are ports so the binning outputs can reach the neighbouring pixels
+    bool VON, VnOFF, rstMirrAmp, nRstChAmp;
 
     // reset drives both the champ reset (nRstChAmp) and the preamp mirror reset (rstMirrAmp)
     pixel_core pc0(CRes, TX, CSel, Vpd, Vcasc, Vg_fb, Vipr, enableBinning, VIprMirr, rstMirrAmp, byp, VIprBuff,
                    Vidiff, nRstChAmp, VIon, VIoff, apsOut, Vpd_bin, Vpr_bin, VON, VnOFF);
     pixel_logic pl0(reset, Vref, VIoffh, VON, VnOFF, RA, CA, rGND, rstMirrAmp, nRstChAmp, RR, CRON, CROFF);
-    //test_ack ta0(RR, CRON, CROFF, RA, CA);
+    test_ack ta0(RR, CRON, CROFF, RA, CA);
 }
