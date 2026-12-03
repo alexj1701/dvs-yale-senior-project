@@ -9,6 +9,7 @@ Characterization/**/*.csv
 Characterization/**/*.plot
 Characterization/**/*.res
 Characterization/**/*.png
+Characterization/**/*.log
 Characterization/**/sweep_plots/
 
 pixel_versions/**/*.csv
