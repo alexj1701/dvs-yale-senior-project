@@ -1,13 +1,13 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795556062
+timestamp 1795826386
 << metal1 >>
 rect -960 680 580 720
 rect -960 606 -221 646
 rect -314 570 -221 606
 rect -314 551 -254 570
-rect -960 391 -587 431
+rect -958 391 -587 431
 rect -171 413 -137 680
 rect -40 440 0 680
 rect -627 342 -587 391

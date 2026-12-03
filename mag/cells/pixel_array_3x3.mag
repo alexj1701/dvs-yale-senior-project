@@ -1,0 +1,12 @@
+magic
+tech sky130A
+timestamp 1796149369
+use pixel_wired  pixel_wired_0
+array 0 2 6800 0 2 6800
+timestamp 1796149369
+transform 1 0 0 0 1 0
+box 0 0 6800 6800
+<< labels >>
+rlabel space 350 1761 350 1761 1 RA
+port 1 n
+<< end >>

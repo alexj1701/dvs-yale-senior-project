@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795563842
+timestamp 1795828815
 << nwell >>
 rect -60 399 488 571
 << psubdiff >>
@@ -58,10 +58,10 @@ rect 390 655 442 707
 rect -213 561 -161 613
 rect -48 565 4 617
 << metal2 >>
-rect 480 792 486 800
-rect -270 752 486 792
-rect 396 707 436 752
-rect 480 748 486 752
+rect 480 793 486 800
+rect 396 753 486 793
+rect 396 707 436 753
+rect 480 748 486 753
 rect 538 748 544 800
 rect 384 655 390 707
 rect 442 655 448 707
@@ -101,5 +101,4 @@ port 6 n
 rlabel metal1 -185 660 -185 660 1 Vpd
 rlabel metal1 -165 660 -165 660 1 in_50_6
 port 1 n
-rlabel metal2 -270 752 -270 792 3 Vdd!
 << end >>

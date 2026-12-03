@@ -1,0 +1,9 @@
+magic
+tech sky130A
+timestamp 1796150552
+use pixel_array_2x2  pixel_array_2x2_0
+array 0 99 13600 0 99 13600
+timestamp 1796150426
+transform 1 0 0 0 1 0
+box 0 0 13600 13600
+<< end >>
