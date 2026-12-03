@@ -5,6 +5,12 @@ Tests/**/*.res
 Tests/**/*.png
 Tests/**/sweep_plots/
 
+Characterization/**/*.csv
+Characterization/**/*.plot
+Characterization/**/*.res
+Characterization/**/*.png
+Characterization/**/sweep_plots/
+
 pixel_versions/**/*.csv
 pixel_versions/**/*.plot
 pixel_versions/**/*.res
