@@ -16,19 +16,20 @@
 //   CA: 8 in series (4 CRON/CROFF pairs) ~ 4.2 MOhm -> ~0.29 ms with 100 pF   (RA drops first, then CA)
 // These are estimates: to change a hold time, add or remove devices in the stack (each is the same input repeated) or
 // scale the capacitor (keep it well below ~200 pF so it still charges fully).
+
 defproc test_ack (bool? RR, CRON, CROFF; bool! RA, CA) {
 
     bool ra_i, rb, ca_i, cb;
-    pint L    = 1000;      // channel length of the weak pull-down transistors (1000 = 75 um)
-    pint Wup  = 1000;      // width of the wide pull-up transistors (1000 = 75 um, minimum length)
-    pint Cra  = 100000;    // capacitor on ra_i (units of fF: 100000 = 100 pF)
-    pint Cca  = 100000;    // capacitor on ca_i (100 pF)
+    pint L    = 10;      // channel length of the weak pull-down transistors (1000 = 75 um)
+    pint Wup  = 10;      // width of the wide pull-up transistors (1000 = 75 um, minimum length)
+    pint Cra  = 30;    // capacitor on ra_i (units of fF: 100000 = 100 pF)
+    pint Cca  = 30;    // capacitor on ca_i (100 pF)
 
     prs {
         // RA = ~RR, held high for a while after RR is released, then a sharp edge through two inverters
         [keeper=0] ~RR<Wup,2> -> ra_i+
         [keeper=0] RR<10,L> & RR<10,L> & RR<10,L> & RR<10,L> & RR<10,L> -> ra_i-
-        //cap<Cra> (ra_i, GND)
+        cap<Cra> (ra_i, GND)
         ra_i => rb-
         rb => RA-
 
@@ -36,7 +37,7 @@ defproc test_ack (bool? RR, CRON, CROFF; bool! RA, CA) {
         [keeper=0] ~CRON<Wup,2> -> ca_i+
         [keeper=0] ~CROFF<Wup,2> -> ca_i+
         [keeper=0] CRON<10,L> & CROFF<10,L> & CRON<10,L> & CROFF<10,L> & CRON<10,L> & CROFF<10,L> & CRON<10,L> & CROFF<10,L> -> ca_i-
-        //cap<Cca> (ca_i, GND)
+        cap<Cca> (ca_i, GND)
         ca_i => cb-
         cb => CA-
     }
