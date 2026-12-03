@@ -6,6 +6,9 @@
 # Set FLAT=1 to extract the cell flattened (FLAT=1 scripts/lvs.sh preamp). Needed when a transistor in a
 # subcell sits in an isolated p-well (deep n-well) that is wired in the parent: hierarchical extraction
 # cannot connect the subcell's body to the parent's isolated well, flattening can.
+# Set JOINPORTS=1 to treat top-cell ports with the same name as one pin (JOINPORTS=1 FLAT=1 scripts/lvs.sh pixel),
+# e.g. RA pieces that a row rail joins outside the cell. LVS then does not check that join; check it in the
+# row/array LVS. Labels below the top cell are still made unique, so opens inside subcells are still reported.
 # Results: mag/cells/<cell>.ext and <cell>.spice (Magic writes these beside the .mag)
 #          mag/lvs/<cell>/{extract.log,netgen.log,lvs.out}
 # Note: this rewrites <cell>.ext and <cell>.spice from the saved .mag file,
@@ -38,12 +41,15 @@ fi
 FLATCMD=""; TOP="$CELL"
 if [ -n "$FLAT" ]; then FLATCMD="flatten ${CELL}_flat
 load ${CELL}_flat"; TOP="${CELL}_flat"; fi
+JOINCMD=""
+if [ -n "$JOINPORTS" ]; then JOINCMD="extract do unique notopports"; fi
 {
   grep -E '^addpath +\./' "$ROOT/.magicrc" | sed -E "s#^addpath +\./#addpath $ROOT/#"
   cat <<EOF
 load $CELL
 ${FLATCMD}
 select top cell
+${JOINCMD}
 extract all
 ext2spice lvs
 ext2spice
@@ -72,12 +78,15 @@ fi
 # Also dropped: the parasitic pw2dn diodes (Dpw2dn_*), which prs2net adds for transistors whose body is not
 # the plain substrate. Magic does not extract an explicit diode, so the layout can never contain them.
 #
+# Also dropped: the test_ack instance (the handshake testbench that drives RA/CA in simulation). It is
+# not part of the pixel layout, but comment_for_layout.py uncomments it together with the caps.
+#
 # pixel.spice uses Vdd and GND inside subcircuits that don't list them as ports (e.g. pr__stack_33_76_72_4 in
 # the preamp), so netgen would treat each such GND as a net local to that instance. scripts/lvs_power.py
 # adds them as ports to the subcircuits below the one being compared and passes them in. (A .global line
 # does the same, but also adds Vdd/GND pins to the compared cell, which then fails pin matching.)
 {
-grep -v -E '^C_per_node|^Dpw2dn' "$ROOT/pixel.spice" | awk -v capfile="$ROOT/scripts/lvs_caps.txt" '
+grep -v -E '^C_per_node|^Dpw2dn|^x.* test_ack[[:space:]]*$' "$ROOT/pixel.spice" | awk -v capfile="$ROOT/scripts/lvs_caps.txt" '
   BEGIN { while ((getline ln < capfile) > 0) { if (ln ~ /^#/ || ln ~ /^[ \t]*$/) continue
             split(ln, f, " "); w[f[1]] = f[2]; l[f[1]] = f[3]; sw[f[1]] = f[4] } }
   ($1 in w) && NF >= 4 {
@@ -85,8 +94,14 @@ grep -v -E '^C_per_node|^Dpw2dn' "$ROOT/pixel.spice" | awk -v capfile="$ROOT/scr
     print "X" $1, a, b, "sky130_fd_pr__cap_mim_m3_1 w=" w[$1] " l=" l[$1]; next }
   { print }'
 } | python3 "$ROOT/scripts/lvs_power.py" "$SUBCKT" > "$OUT/schematic.spice"
+# The photodiode extracts as a ps2dn diode (anode GND, cathode Vpd). The schematic has no photodiode, so
+# netgen is told to ignore that diode class in the layout, on top of the PDK setup.
+cat > "$OUT/setup.tcl" <<EOF
+source $PDK/netgen/sky130A_setup.tcl
+ignore class "-circuit1 sky130_fd_pr__model__parasitic__diode_ps2dn"
+EOF
 netgen -batch lvs "$TOP.spice $TOP" "$OUT/schematic.spice $SUBCKT" \
-       "$PDK/netgen/sky130A_setup.tcl" "$OUT/lvs.out" > "$OUT/netgen.log" 2>&1 || true
+       "$OUT/setup.tcl" "$OUT/lvs.out" > "$OUT/netgen.log" 2>&1 || true
 
 echo "---- $CELL vs $SUBCKT ----"
 grep -E "Final result|Number of (devices|nets)|Circuit.*pins|do not match|match uniquely" "$OUT/lvs.out" | head -20

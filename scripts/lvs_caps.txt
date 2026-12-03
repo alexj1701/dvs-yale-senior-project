@@ -10,3 +10,4 @@
 # columns: <capacitor name in pixel.spice>  <W in um>  <L in um>  [swap]
 cx3_0 11.85 11.85
 cx4_1 2.05 2.05 swap
+cx6_0 3.81 3.81 swap
