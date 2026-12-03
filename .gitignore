@@ -40,3 +40,6 @@ __pycache__/
 
 # RC-extracted netlists written by RC=1 scripts/pex.sh (regenerate after layout changes)
 /*_rc.spice
+
+# Generated .gds files (for use in external viewing tools)
+*.gds
