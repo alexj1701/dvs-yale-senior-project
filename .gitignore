@@ -53,3 +53,5 @@ __pycache__/
 
 # Generated .gds files (for use in external viewing tools)
 *.gds
+
+report_figs/
