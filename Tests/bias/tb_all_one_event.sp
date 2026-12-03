@@ -22,7 +22,7 @@
 .inc ../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8

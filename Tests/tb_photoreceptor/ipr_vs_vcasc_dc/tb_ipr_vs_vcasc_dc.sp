@@ -11,15 +11,15 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut pixel
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
-.param Vg_fb_val   = .5
-.param Vipr_val    = 1.2
+.param Vg_fb_val   = 0.9
+.param Vipr_val    = 0.74
 .param Vidiff_val  = .40
-.param VIon_val    = .42
-.param VIoff_val   = .38
+.param VIon_val    = .5
+.param VIoff_val   = .3
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -96,7 +96,7 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 xpd Vpd photodiode
 
 * Outer loop: repeat the whole Vipr sweep for each value of Vcasc.
-.step Vcasc_val LIST 0.3 0.4 0.5 0.6 0.7 0.8 1 1.1 1.2
+.step Vcasc_val LIST .7 .725 .75 .775 .8
 .dc vipr0 0.6 1.6 0.01
 * columns: 1 = Vcasc, 2 = Vipr, 3 = Vpr, 4 = Id of M_pr (pull-up pFET, gate = Vipr), 5 = Vpd
 .print dc file=ipr.csv format=csv v(Vcasc) v(Vipr) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8) v(Vpd)

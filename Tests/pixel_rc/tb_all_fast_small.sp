@@ -1,0 +1,108 @@
+* pixel_rc: copy of Tests/bias run on the RC-extracted layout (pixel_rc.spice, made by RC=1 scripts/pex.sh pixel).
+* Differences from Tests/bias: test_ack is instantiated here (the layout does not contain it), the photodiode
+* subckt is not added (the extracted netlist already has the photodiode diode on Vpd), and internal nodes are
+* probed by their extracted net names (e.g. preamp_0.Vpr). Re-extract after layout changes.
+*
+* Small-contrast fast-step test of the full DVS pixel: 1 us edges with 0.05 / 0.1 / 0.2 decade steps, at 10 pA and 1 nA,
+* to look for ringing and settling in Vpr / Vpd and to see how Vdiff and the comparators respond.
+*
+* Same structure and bias values as tb_dvs_handshake_small (full DVS pixel, start-up reset on the forceReset input, off-pixel
+* pull-ups, real photodiode in parallel with the photocurrent source). Events are enabled: RA and CA come from test_ack inside the pixel.
+*
+* Run from this folder:
+*   Xyce tb_all_fast_small.sp
+*   gnuplot tb_all_fast_small.gp      (writes tb_all_fast_small.png)
+
+* options, supplies, models, pixel.spice
+.inc ../../common.inc
+.inc ../../pixel_rc.spice
+
+* pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
+xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
+* handshake testbench (part of the schematic pixel, not of the layout)
+xta0 RR CRON CROFF RA CA test_ack
+
+* ---- bias voltages: edit the .param values here ----
+.param Vcasc_val   = .8
+.param Vg_fb_val   = 1
+.param Vipr_val    = 0.74
+.param Vidiff_val  = .40
+.param VIon_val    = .42
+.param VIoff_val   = .38
+* Vref: gate bias of the weak pFET pull-up in the reset cell
+.param Vref_val    = 1.2
+.param VIoffh_val  = 0.8
+
+vcasc0      Vcasc       GND DC {Vcasc_val}
+vgfb0       Vg_fb       GND DC {Vg_fb_val}
+vipr0       Vipr        GND DC {Vipr_val}
+vidiff0     Vidiff      GND DC {Vidiff_val}
+vion0       VIon        GND DC {VIon_val}
+vioff0      VIoff       GND DC {VIoff_val}
+vref0       Vref        GND DC {Vref_val}
+vioffh0     VIoffh      GND DC {VIoffh_val}
+
+* rGND: ground return of the reset cell's pull-down switches
+.param rGND_val    = 0.15
+vrgnd0      rgnd        GND DC {rGND_val}
+
+* ---- DVS biases ----
+.param VIprMirr_val = 0.35
+.param VIprBuff_val = 0.4
+
+viprmirr0   VIprMirr    GND DC {VIprMirr_val}
+viprbuff0   VIprBuff    GND DC {VIprBuff_val}
+
+* Bypass of the preamp: 0 = use the preamp, 1 = bypass it
+.param byp_val = 0
+
+vbyp0       byp         GND DC {byp_val}
+
+* ---- binning ----
+.param enableBinning_val = 0
+
+vnenbin0    enableBinning GND DC {enableBinning_val}
+
+* ---- APS global shutter ----
+.param CRes_val = 0
+.param TX_val   = 0
+.param CSel_val = 0
+
+vcres0      CRes        GND DC {CRes_val}
+vtx0        TX          GND DC {TX_val}
+vcsel0      CSel        GND DC {CSel_val}
+
+* ---- forced start-up reset on reset ----
+* reset is the pixel's active-high forceReset input: it pulls the internal nRstChAmp low and drives rstMirrAmp high.
+* It is held high from t = 0 (so the DC operating point sees it) to 1 ms, then low. PWL values are literals.
+Vreset reset GND PWL 0 1.8  1m 1.8  1.00001m 0
+
+* ---- off-pixel pull-ups: the handlers only pull RR, CRON and CROFF down ----
+.param Rpu = 100k
+.param Cload = 50f
+Rrr    Vdd RR    {Rpu}
+Rcron  Vdd CRON  {Rpu}
+Rcroff Vdd CROFF {Rpu}
+Crr    RR    GND {Cload}
+Ccron  CRON  GND {Cload}
+Ccroff CROFF GND {Cload}
+
+* ---- photocurrent: small fast steps in log intensity ----
+* V(tri) is in decades above Idark (about 0 at no light): I = Idark * (10^V(tri) - 1), so tri = 3 is 10 pA and 5 is 1 nA.
+* Contrast steps of 0.05, 0.1 and 0.2 decade (about 12%, 26% and 58%); event pixels typically trigger on 10-30%.
+* Every edge takes 1 us and each level is held for 4 ms. Block 1 is at tri = 3, then a slow 5 ms ramp to
+* tri = 5 and block 2 repeats the same steps at 1 nA. Each block: +0.05, -0.05, +0.1, -0.1, +0.2, -0.2 decade.
+.param Idark = 1e-14
+Vtri tri 0 PWL 0m 3  6m 3  6.001m 3.05  10m 3.05  10.001m 3  14m 3  14.001m 3.1  18m 3.1  18.001m 3  22m 3  22.001m 3.2  26m 3.2  26.001m 3  30m 3  35m 5  40m 5  40.001m 5.05  44m 5.05  44.001m 5  48m 5  48.001m 5.1  52m 5.1  52.001m 5  56m 5  56.001m 5.2  60m 5.2  60.001m 5  64m 5  66m 5
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
+* xpd Vpd photodiode   (already in pixel_rc.spice as D0)
+
+* columns: 1 = time, 2 = tri, 3 = i(Bph), 4 = Vpd, 5 = Vpr, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = nRstChAmp, 10 = reset,
+*          11 = RR, 12 = RA, 13 = CA, 14 = rstMirrAmp, 15 = VprAmp, 16 = Vmirr1
+.print tran file=tb_all_fast_small.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:preamp_0.Vpr) v(xpixel:comparators_0.Vdiff) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF) v(xpixel:reset_0.nRstChAmp) v(reset) v(RR) v(RA) v(CA) v(xpixel:reset_0.rstMirrAmp) v(xpixel:preamp_0.out) v(xpixel:preamp_0.Vmirr1)
+
+* Max step 1 us so the 1 us edges and any ringing are resolved.
+.tran 0.1u 66m 0 1u
+
+.end
