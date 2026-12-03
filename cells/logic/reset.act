@@ -33,7 +33,7 @@ defproc reset (bool? forceReset, Vref, RA, CA, rGND; bool! rstMirrAmp, nRstChAmp
         [keeper=0] passn<w,l>(RA, nRstChAmp, b)  // RA and CA in series
         [keeper=0] passn<w,l>(CA, b, rGND)
         [keeper=0] passn<w,l>(forceReset, nRstChAmp, rGND)   // forceReset in parallel
-        //cap<32> (Vdd, nRstChAmp)
+        cap<32> (Vdd, nRstChAmp)
 
     }
 }

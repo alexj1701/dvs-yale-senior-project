@@ -14,10 +14,10 @@ defproc champ (bool? in[3]; bool! out) {
 
     prs {
         //200fF cap
-        //cap<290> (in[0], a)
+        cap<290> (in[0], a)
 
         //7fF cap
-        //cap<10> (a, out)
+        cap<10> (a, out)
 
         // G = nRstChAmp, S = a, D = out
         [keeper=0] passp (in[2], a, out)
