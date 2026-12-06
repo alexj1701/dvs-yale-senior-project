@@ -27,7 +27,7 @@ Ipmos 0 Vmirr1 PWL 0 0  1u 0  1.001u {Icharge}
 Imim  0 mim    PWL 0 0  1u 0  1.001u {Icharge}
 
 * same devices as captester.sp
-Xvar g 0 0 sky130_fd_pr__cap_var_lvt w=4 l=1.5
+Xvar g 0 0 sky130_fd_pr__cap_var_lvt w=5 l=1.6
 Xmim mim 0 sky130_fd_pr__cap_mim_m3_1 w=6.3 l=6.3
 
 * time for each node to reach 0.8 V (written to captran.sp.mt0)

@@ -1,4 +1,10 @@
 * PMOS cap device from the pixel (M8_Npass). The sky130 FETs are subcircuits, so the instance uses an X prefix.
 * Node order for sky130_fd_pr__pfet_01v8: drain gate source bulk
-xM8_Npass Vdd Vmirr1 Vdd Vdd sky130_fd_pr__pfet_01v8 W=10.125 L=3.375 nrs=1 nrd=1 nf=1
+
+*SciDVS PMOS Cap with 3.3v Vdd
+xM8_Npass Vdd1 Vmirr2 Vdd1 Vdd1 sky130_fd_pr__pfet_g5v0d10v5 W=10.125 L=3.375 nrs=1 nrd=1 nf=1
++ AS=3.0375 PS=20.85 AD=3.0375 PD=20.85
+
+* PMOS cap with 1.8v Vdd
+xM9_Npass Vdd Vmirr1 Vdd Vdd sky130_fd_pr__pfet_01v8 W=10.125 L=3.375 nrs=1 nrd=1 nf=1
 + AS=3.0375 PS=20.85 AD=3.0375 PD=20.85

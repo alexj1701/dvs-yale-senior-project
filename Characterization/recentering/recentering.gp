@@ -20,7 +20,7 @@ set key outside right nobox spacing 1.3
 set lmargin at screen 0.09
 set rmargin at screen 0.80
 
-set multiplot title "DVS pixel: small fast steps with handshake, full pixel"
+set multiplot title "DVS pixel: Recentering"
 
 # ---- light level ----
 set tmargin at screen 0.960
