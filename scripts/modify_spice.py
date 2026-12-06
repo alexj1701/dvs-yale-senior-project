@@ -4,8 +4,7 @@
 
 text1 = "xM8_Npass Vmirr1 GND GND sky130_fd_pr__cap_var_lvt w=5 l=1.6"
 text2 = "xM7_Npass Vmirr0 in_52_6 Vmirr1 Vmirr0 sky130_fd_pr__nfet_01v8 W=0.45 L=0.3 nrs=1 nrd=1 nf=1"
-text3 = "Dpw2dn_M7 Vmirr1 Vdd sky130_fd_pr__model__parasitic__diode_pw2dn area=6 pj=10"
-
+text3 = "Dpw2dn_M7 Vmirr0 Vdd sky130_fd_pr__model__parasitic__diode_pw2dn area=7.8 pj=11.2"
 # Read the file into a list of lines
 with open("pixel.spice", "r", encoding="utf-8") as f:
     lines = f.readlines()
