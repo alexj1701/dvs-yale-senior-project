@@ -14,13 +14,13 @@
 * options, supplies, models, pixel.spice
 .inc ../../common.inc
 
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vref VIoffh RA CA RR CRON CROFF pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff VIon VIoff Vref VIoffh RA CA RR CRON CROFF pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1.15
-.param Vipr_val    = .74
-.param Vidiff_val  = .40
+.param VIpr_val    = .74
+.param VIdiff_val  = .40
 .param VIon_val    = .42
 .param VIoff_val   = .38
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -29,8 +29,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vref VIoffh RA CA RR CRON CROFF pi
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}

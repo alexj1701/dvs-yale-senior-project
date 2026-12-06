@@ -1,4 +1,4 @@
-# Plots iph.csv from tb_iph_vs_vipr_dc.sp: one curve per Vipr step (name and values read from the file).
+# Plots iph.csv from tb_iph_vs_vipr_dc.sp: one curve per VIpr step (name and values read from the file).
 # Columns: 1 = stepped bias, 2 = I(Bph), 3 = V(xpixel:vpr), 4 = V(Vpd), 5 = Id of M_pr
 # Panels: Vpr, Vpd, M_pr current vs photocurrent. Vdiff/VON/VnOFF are not plotted: the champ is
 # capacitively coupled to Vpr, so they do not respond in a DC sweep.

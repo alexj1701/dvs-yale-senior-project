@@ -2,7 +2,7 @@
 # Columns: 1 = VIdiff, 2 = Vdiff, 3 = VnRstChAmp, 4 = VON, 5 = VnOFF
 # Panels: Vdiff, and the comparator outputs.
 #
-# The dashed line marks the VIdiff set in the other tests' netlists (Vidiff_val); change vset to move it.
+# The dashed line marks the VIdiff set in the other tests' netlists (VIdiff_val); change vset to move it.
 vset = 0.25
 
 set terminal pngcairo size 1000,900

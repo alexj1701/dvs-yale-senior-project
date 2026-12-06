@@ -1,5 +1,5 @@
-# Plots grid.csv from tb_collapse_grid_dc.sp as a grid of panels: one row per Vipr, one column per Vg_fb.
-# Columns: 1 = Vipr, 2 = Vg_fb, 3 = vtri (decades above 10 fA), 4 = Vpd, 5 = Vpr, 6 = Id of M_pr, 7 = photocurrent
+# Plots grid.csv from tb_collapse_grid_dc.sp as a grid of panels: one row per VIpr, one column per Vg_fb.
+# Columns: 1 = VIpr, 2 = Vg_fb, 3 = vtri (decades above 10 fA), 4 = Vpd, 5 = Vpr, 6 = Id of M_pr, 7 = photocurrent
 # Each panel: Vpd (left axis, blue) and Vpr (right axis, red) against vtri. Read the vtri where Vpd starts to drop.
 set terminal pngcairo size 1500,1100
 set output "grid_plot.png"
@@ -22,13 +22,13 @@ set y2range [1.2:1.85]
 set key off
 set tics font ",8"
 
-set multiplot layout nr, nc title "Vpd (blue, left) and Vpr (red, right) vs vtri, one panel per Vipr / Vg_fb combination" noenhanced
+set multiplot layout nr, nc title "Vpd (blue, left) and Vpr (red, right) vs vtri, one panel per VIpr / Vg_fb combination" noenhanced
 
 do for [i=1:nr] {
   do for [j=1:nc] {
     vi = word(rows, i) + 0
     vg = word(cols, j) + 0
-    set title sprintf("Vipr = %.2f V, Vg_fb = %.2f V", vi, vg) noenhanced font ",10"
+    set title sprintf("VIpr = %.2f V, Vg_fb = %.2f V", vi, vg) noenhanced font ",10"
     if (i == nr) { set xlabel "vtri (decades above 10 fA)" } else { unset xlabel }
     if (j == 1)  { set ylabel "Vpd (V)" } else { unset ylabel }
     if (j == nc) { set y2label "Vpr (V)" } else { unset y2label }

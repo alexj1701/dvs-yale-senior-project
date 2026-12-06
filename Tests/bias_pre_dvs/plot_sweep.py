@@ -48,8 +48,8 @@ REQUIRED = [TIME, TRI, VPD, VPR, VDIFF, VON, VNOFF, VNRST, VRESET]
 BIASES = [
     ("V(VCASC)", "Vcasc"),
     ("V(VG_FB)", "Vg_fb"),
-    ("V(VIPR)", "Vipr"),
-    ("V(VIDIFF)", "Vidiff"),
+    ("V(VIPR)", "VIpr"),
+    ("V(VIDIFF)", "VIdiff"),
     ("V(VION)", "VIon"),
     ("V(VIOFF)", "VIoff"),
     ("V(VREF)", "Vref"),

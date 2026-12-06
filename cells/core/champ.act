@@ -1,7 +1,7 @@
 import globals;
 
 // Change Amplifier
-// in[3] -> in[Vpr, Vidiff, nRstChAmp]
+// in[3] -> in[Vpr, VIdiff, nRstChAmp]
 // out -> Vdiff
 defproc champ (bool? in[3]; bool! out) {
 
@@ -27,7 +27,7 @@ defproc champ (bool? in[3]; bool! out) {
         [keeper=0] passp <wp, lp> (a, Vdd, out)
 
         // NMOS Current sink
-        // Vidiff, out-
+        // VIdiff, out-
         [keeper=0] in[1] <wn, ln> -> out-
 
     }

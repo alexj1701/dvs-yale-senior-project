@@ -11,12 +11,12 @@
 * options, supplies, models, pixel.spice
 .inc ../../../common.inc
 
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vreset Vref VON VnOFF pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff VIon VIoff Vreset Vref VON VnOFF pixel
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 1.15
-.param Vipr_val   = .74
-.param Vidiff_val = .40
+.param VIpr_val   = .74
+.param VIdiff_val = .40
 .param VIon_val   = .48
 .param VIoff_val  = .32
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
@@ -24,8 +24,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vreset Vref VON VnOFF pixel
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -40,6 +40,6 @@ Iph  Vpd GND DC {Idark}
 * sweep VIdiff
 .dc vidiff0 0.2 0.56 0.001
 * columns: 1 = VIdiff, 2 = Vdiff, 3 = VnRstChAmp, 4 = VON, 5 = VnOFF
-.print dc file=window.csv format=csv v(Vidiff) v(xpixel:vdiff) v(xpixel:vnrstchamp) v(VON) v(VnOFF)
+.print dc file=window.csv format=csv v(VIdiff) v(xpixel:vdiff) v(xpixel:vnrstchamp) v(VON) v(VnOFF)
 
 .end

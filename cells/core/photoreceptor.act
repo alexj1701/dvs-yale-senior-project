@@ -1,7 +1,7 @@
 import globals;
 
 // Common-Gate Logarithmic photoreceptor
-// in[4] -> [Vpd, Vcasc, Vg_fb, Vipr]
+// in[4] -> [Vpd, Vcasc, Vg_fb, VIpr]
 // out -> Vpr
 defproc photoreceptor (bool? in[4]; bool! out) {
     
@@ -24,7 +24,7 @@ defproc photoreceptor (bool? in[4]; bool! out) {
         [keeper=0] in[0] <w,l> & in[1] -> out-
 
         // Mpr
-        // ~Vipr -> out+
+        // ~VIpr -> out+
         [keeper=0] ~in[3] <wpr,lpr> -> out+
     }
 }

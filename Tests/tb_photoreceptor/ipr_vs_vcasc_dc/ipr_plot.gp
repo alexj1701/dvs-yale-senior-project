@@ -1,5 +1,5 @@
 # Plots ipr.csv from tb_ipr.sp, one curve per step of the stepped bias (name and values are read from the file).
-# Columns: 1 = stepped bias, 2 = V(Vipr), 3 = V(xpixel:vpr), 4 = Id of xpixel:xpr0:xM0_N, 5 = V(Vpd)
+# Columns: 1 = stepped bias, 2 = V(VIpr), 3 = V(xpixel:vpr), 4 = Id of xpixel:xpr0:xM0_N, 5 = V(Vpd)
 # Panels: pull-up pFET current (log), Vpr, Vpd.
 set terminal pngcairo size 1100,1300
 set output "ipr_plot.png"
@@ -23,7 +23,7 @@ set rmargin at screen 0.78
 # pick out the rows of step i (column 1 matches the stepped value)
 sel(i, col) = (abs($1 - vc(i)) < 1e-6) ? column(col) : NaN
 
-set multiplot title sprintf("Vipr DC sweep, one curve per %s", bname) noenhanced
+set multiplot title sprintf("VIpr DC sweep, one curve per %s", bname) noenhanced
 
 # ---- top: current ----
 set tmargin at screen 0.93
@@ -37,7 +37,7 @@ set grid ytics mytics
 set format x ""
 unset xlabel
 
-# reference currents to read Vipr off the curves
+# reference currents to read VIpr off the curves
 set arrow 1 from graph 0, first 1e-8 to graph 1, first 1e-8 nohead dt 2 lc rgb "#7f7f7f"
 set arrow 2 from graph 0, first 3e-8 to graph 1, first 3e-8 nohead dt 2 lc rgb "#7f7f7f"
 set arrow 3 from graph 0, first 1e-7 to graph 1, first 1e-7 nohead dt 2 lc rgb "#7f7f7f"
@@ -74,7 +74,7 @@ plot for [i=1:n] 'ipr.csv' skip 1 using 2:(sel(i,3)) with lines lw 2 lc i \
 set tmargin at screen 0.31
 set bmargin at screen 0.06
 set title "Vpd"
-set xlabel "Vipr (V)"
+set xlabel "VIpr (V)"
 set ylabel "Vpd (V)"
 set format x "%g"
 set yrange [0:1.9]

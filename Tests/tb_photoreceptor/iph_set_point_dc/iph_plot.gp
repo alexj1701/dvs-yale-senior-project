@@ -1,6 +1,6 @@
 # Plots iph.csv from tb_iph_set_point_dc.sp: Vpr, Vpd and the pull-up pFET current vs photocurrent.
 # Columns: 1 = I(Bph), 2 = V(xpixel:vpr), 3 = V(Vpd), 4 = Id of xpixel:xpr0:xM0_N
-# Bias set point: Vg_fb = 0.7 V, Vipr = 0.74 V, Vcasc = 0.8 V (set in the netlist).
+# Bias set point: Vg_fb = 0.7 V, VIpr = 0.74 V, Vcasc = 0.8 V (set in the netlist).
 set terminal pngcairo size 1000,1200
 
 set output "iph_plot.png"
@@ -14,7 +14,7 @@ set lmargin at screen 0.11
 set rmargin at screen 0.95
 set key top left nobox
 
-set multiplot title "Photocurrent DC sweep (Vg_fb = 0.7 V, Vipr = 0.74 V, Vcasc = 0.8 V)" noenhanced
+set multiplot title "Photocurrent DC sweep (Vg_fb = 0.7 V, VIpr = 0.74 V, Vcasc = 0.8 V)" noenhanced
 
 # ---- top: Vpr ----
 set tmargin at screen 0.93

@@ -1,4 +1,4 @@
-* DC sweep of photocurrent, stepped over Vipr: Vpr, Vpd and M_pr current, full pixel attached.
+* DC sweep of photocurrent, stepped over VIpr: Vpr, Vpd and M_pr current, full pixel attached.
 *
 * Run from this folder:
 *   Xyce tb_iph_vs_vipr_dc.sp
@@ -11,13 +11,13 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 0.5
-.param Vipr_val   = 1.2
-.param Vidiff_val = .40
+.param VIpr_val   = 1.2
+.param VIdiff_val = .40
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
@@ -26,8 +26,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -96,13 +96,13 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 
-* Outer loop: repeat the photocurrent sweep for each value of Vipr.
-.step Vipr_val LIST 0.4 0.5 0.6 0.74 0.9
+* Outer loop: repeat the photocurrent sweep for each value of VIpr.
+.step VIpr_val LIST 0.4 0.5 0.6 0.74 0.9
 
 * Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 0..6 V = 10 fA .. 10 nA.
 * Each point starts from the previous solution, so the sweep direction can matter if the circuit is bistable.
 .dc vtri 0 6 0.1
-* columns: 1 = Vipr, 2 = photocurrent, 3 = Vpr, 4 = Vpd, 5 = Id of M_pr (pull-up pFET, gate = Vipr)
-.print dc file=iph.csv format=csv v(Vipr) i(Bph) v(xpixel:xpc0:vpr) v(Vpd) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)
+* columns: 1 = VIpr, 2 = photocurrent, 3 = Vpr, 4 = Vpd, 5 = Id of M_pr (pull-up pFET, gate = VIpr)
+.print dc file=iph.csv format=csv v(VIpr) i(Bph) v(xpixel:xpc0:vpr) v(Vpd) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)
 
 .end

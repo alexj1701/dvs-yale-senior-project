@@ -16,10 +16,10 @@ The AI was used as a tool for building and running simulation test harnesses, wr
 
 | Area | AI contribution |
 |---|---|
-| Test harnesses | Wrote the Xyce netlists: a shared `common.inc`; DC sweeps of `Vipr`, `Vg_fb` and `Vcasc`; photocurrent DC sweeps; a `Vipr` x `Vg_fb` collapse-point grid; a full-pixel transient harness with a `.step` bias sweep, a start-up and delayed-event reset, and a log-scale photocurrent source; and two fast-step tests (`tb_all_fast`, `tb_all_fast_small`). |
+| Test harnesses | Wrote the Xyce netlists: a shared `common.inc`; DC sweeps of `VIpr`, `Vg_fb` and `Vcasc`; photocurrent DC sweeps; a `VIpr` x `Vg_fb` collapse-point grid; a full-pixel transient harness with a `.step` bias sweep, a start-up and delayed-event reset, and a log-scale photocurrent source; and two fast-step tests (`tb_all_fast`, `tb_all_fast_small`). |
 | Plotting | Wrote the gnuplot scripts for each test and `plot_sweep.py` (one PNG per sweep step). |
 | Running tests | Ran the netlists in the Docker container to check that they worked, and viewed the plots. |
-| Data analysis | Read large CSV outputs and reported numbers, for example the `Vipr` that gives 30, 100 and 240 nA of pull-up current, `Vpr` log slopes, collapse points, oscillation period versus photocurrent, and ringing after fast edges. |
+| Data analysis | Read large CSV outputs and reported numbers, for example the `VIpr` that gives 30, 100 and 240 nA of pull-up current, `Vpr` log slopes, collapse points, oscillation period versus photocurrent, and ringing after fast edges. |
 | Diagnosis support | Offered hypotheses and ran scratch experiments to test them (for example, that the oscillation lives in the photoreceptor and not the champ; the effect of extra capacitance on `Vpr`; the effect of `Mgfb` width). Pointed out discrepancies in the netlist (a 20 pF versus 200 fF champ capacitor, `prs2net` run without `-d`, a stale `pixel.spice`). |
 | Repository work | Organized the tests into `Tests/` and `Tests/tb_photoreceptor/`, updated include paths, wrote the commit, and drafted the pull request text. |
 

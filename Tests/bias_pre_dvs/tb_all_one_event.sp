@@ -17,12 +17,12 @@
 * options, supplies, models, pixel.spice
 .inc ../../common.inc
 
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vreset Vref VON VnOFF pixel 
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff VIon VIoff Vreset Vref VON VnOFF pixel 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 1.15
-.param Vipr_val   = .74
-.param Vidiff_val = .40
+.param VIpr_val   = .74
+.param VIdiff_val = .40
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
@@ -30,8 +30,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff VIon VIoff Vreset Vref VON VnOFF pixel
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -68,7 +68,7 @@ Bph  Vpd GND I={Idark*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, then in .print order; the last seven are the bias voltages (plot_sweep.py uses them to label .step runs)
 *.print tran file=tb_all_one_event.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:vpr) v(xpixel:vdiff) v(VON) v(VnOFF) v(xpixel:vnrstchamp) v(Vreset) v(nev) v(ndly)
-.print tran file=tb_all_one_event.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:vpr) v(xpixel:vdiff) v(VON) v(VnOFF) v(xpixel:vnrstchamp) v(Vreset) v(Vcasc) v(Vg_fb) v(Vipr) v(Vidiff) v(VIon) v(VIoff) v(Vref)
+.print tran file=tb_all_one_event.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:vpr) v(xpixel:vdiff) v(VON) v(VnOFF) v(xpixel:vnrstchamp) v(Vreset) v(Vcasc) v(Vg_fb) v(VIpr) v(VIdiff) v(VIon) v(VIoff) v(Vref)
 * Max step 1 us so the 1 us edges and the event pulses are resolved.
 .tran 0.1u 34m 0 1u
 

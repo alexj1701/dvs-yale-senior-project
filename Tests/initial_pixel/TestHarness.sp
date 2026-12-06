@@ -25,12 +25,12 @@ vpwr1 gnd 0 dc 0.0v
 *
 .inc pixel.spice
 
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff VnRstChAmp VIon VIoff Vreset VON VnOFF pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff VnRstChAmp VIon VIoff Vreset VON VnOFF pixel
 
 vcasc0 Vcasc GND DC .1
 vgfb0 Vg_fb GND DC 1.6
-vipr0 Vipr GND DC .1
-vidiff0 Vidiff GND DC .250
+vipr0 VIpr GND DC .1
+vidiff0 VIdiff GND DC .250
 vnrstchamp0 VnRstChAmp GND DC 0
 vion0 VIon GND DC .275
 vioff0 VIoff GND DC .200
@@ -47,7 +47,7 @@ vtst Vpd 0 PWL 0 0 100m .1
 * Print out the voltages for in and out
 * You can also say v(*) for all the voltages
 *
-.print tran file=test.plot format=gnuplot v(Vpd) v(Vcasc) v(Vg_fb) v(Vipr) v(Vidiff) v(VnRstChAmp) v(VIon) v(VIoff) v(Vreset) v(VON) v(VnOFF) v(xpixel:vdiff)  v(xpixel:vpr)
+.print tran file=test.plot format=gnuplot v(Vpd) v(Vcasc) v(Vg_fb) v(VIpr) v(VIdiff) v(VnRstChAmp) v(VIon) v(VIoff) v(Vreset) v(VON) v(VnOFF) v(xpixel:vdiff)  v(xpixel:vpr)
 
 *
 * Run a transient simulation with 1ps timestep

@@ -1,4 +1,4 @@
-* DC sweep of photocurrent at a fixed bias set point (Vg_fb = 0.7 V, Vipr = 0.74 V, Vcasc = 0.8 V): Vpr, Vpd and M_pr current.
+* DC sweep of photocurrent at a fixed bias set point (Vg_fb = 0.7 V, VIpr = 0.74 V, Vcasc = 0.8 V): Vpr, Vpd and M_pr current.
 *
 * Run from this folder:
 *   Xyce tb_iph_set_point_dc.sp
@@ -11,13 +11,13 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 0.9
-.param Vipr_val    = 0.74
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.74
+.param VIdiff_val  = .40
 .param VIon_val    = .42
 .param VIoff_val   = .38
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -26,8 +26,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -99,7 +99,7 @@ xpd Vpd photodiode
 * Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 1..6 V = 100 fA .. 10 nA.
 * (Starting at 100 fA keeps the first point clear of the fA-scale leakage region right at Idark.)
 .dc vtri 1 6 0.1
-* columns: 1 = photocurrent, 2 = Vpr, 3 = Vpd, 4 = Id of M_pr (pull-up pFET, gate = Vipr)
+* columns: 1 = photocurrent, 2 = Vpr, 3 = Vpd, 4 = Id of M_pr (pull-up pFET, gate = VIpr)
 .print dc file=iph.csv format=csv i(Bph) v(xpixel:xpc0:vpr) v(Vpd) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)
 
 .end

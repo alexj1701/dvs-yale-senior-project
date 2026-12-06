@@ -29,15 +29,15 @@
 .inc ../../pixel_rc.spice
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
 * handshake testbench (part of the schematic pixel, not of the layout)
 xta0 RR CRON CROFF RA CA test_ack
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.9
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.9
+.param VIdiff_val  = .40
 * comparator biases, centred on the settled idle Vdiff of the current extraction (idle 0.960 V just before the step, gain 4.5 V/decade;
 * recompute them with center_thresholds.py after any re-extraction). VIon 0.4308 gives an ON threshold of about 1.5% and VIoff 0.3976 an
 * OFF threshold of about 1.0%; the measured step NCT is 1.6% (ON) and 1.4% (OFF), the OFF side limited by the 16 mV reset step.
@@ -49,8 +49,8 @@ xta0 RR CRON CROFF RA CA test_ack
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}

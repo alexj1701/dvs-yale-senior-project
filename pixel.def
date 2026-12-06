@@ -72,8 +72,8 @@ PINS 24 ;
 - Vpd + NET Vpd + DIRECTION OUTPUT + USE SIGNAL  ;
 - Vcasc + NET Vcasc + DIRECTION INPUT + USE SIGNAL  ;
 - Vg_fb + NET Vg_fb + DIRECTION INPUT + USE SIGNAL  ;
-- Vipr + NET Vipr + DIRECTION INPUT + USE SIGNAL  ;
-- Vidiff + NET Vidiff + DIRECTION INPUT + USE SIGNAL  ;
+- VIpr + NET VIpr + DIRECTION INPUT + USE SIGNAL  ;
+- VIdiff + NET VIdiff + DIRECTION INPUT + USE SIGNAL  ;
 - reset + NET reset + DIRECTION INPUT + USE SIGNAL  ;
 - VIon + NET VIon + DIRECTION INPUT + USE SIGNAL  ;
 - VIoff + NET VIoff + DIRECTION INPUT + USE SIGNAL  ;
@@ -114,8 +114,8 @@ NETS           48 ;
 - Vg__fb
    ( PIN Vg_fb ) ( pc0_apr0_acx0 in_50_6 )
 ;
-- Vipr
-   ( PIN Vipr ) ( pc0_apr0_acx1 in_52_6 )
+- VIpr
+   ( PIN VIpr ) ( pc0_apr0_acx1 in_52_6 )
 ;
 - enableBinning
    ( PIN enableBinning ) ( pc0_abi0_acx0 in_50_6 ) ( pc0_abi0_acx1 in_50_6 )
@@ -132,8 +132,8 @@ NETS           48 ;
 - VIprBuff
    ( PIN VIprBuff ) ( pc0_aob0_acx4 in_50_6 )
 ;
-- Vidiff
-   ( PIN Vidiff ) ( pc0_aca0_acpx0 in_50_6 )
+- VIdiff
+   ( PIN VIdiff ) ( pc0_aca0_acpx0 in_50_6 )
 ;
 - nRstChAmp
    ( pc0_aca0_acx0 in_50_6 ) ( pl0_ar0_acpx0 out ) ( pl0_ar0_acx1 in_50_6 ) ( pl0_ar0_acx4 in_51_6 ) ( pl0_ar0_acx2 in_51_6 ) ( pl0_ar0_acx0 in_50_6 )

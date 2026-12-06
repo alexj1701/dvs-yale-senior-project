@@ -39,13 +39,13 @@
 
 | instance | cell | pin -> net |
 |---|---|---|
-| `pc0_aca0_acpx0` | `_0_0cell_0_0gpd1x0` | `in[0]` -> `Vidiff`, `out` -> `pc0_aVdiff` |
+| `pc0_aca0_acpx0` | `_0_0cell_0_0gpd1x0` | `in[0]` -> `VIdiff`, `out` -> `pc0_aVdiff` |
 | `pc0_aca0_acx0` | `_0_0cell_0_0p1` | `in[0]` -> `nRstChAmp`, `in[1]` -> `pc0_aca0_aa`, `out` -> `pc0_aVdiff` |
 | `pc0_aca0_acx1` | `_0_0cell_0_0p0_37_754_4` | `in[0]` -> `pc0_aca0_aa`, `in[1]` -> `Vdd`, `out` -> `pc0_aVdiff` |
 
 **Port nets** (`<block pin name from pixel.spice>` = `<net in the DEF>`)
 
-- `in_51_6` = `Vidiff` (cpx0.in[0])
+- `in_51_6` = `VIdiff` (cpx0.in[0])
 - `in_52_6` = `nRstChAmp` (cx0.in[0])
 - `out` = `pc0_aVdiff` (cx0.out, cpx0.out, cx1.out)
 
@@ -84,14 +84,14 @@
 | instance | cell | pin -> net |
 |---|---|---|
 | `pc0_apr0_acx0` | `_0_0cell_0_0p0_36_74_4` | `in[0]` -> `Vg__fb`, `in[1]` -> `Vpd`, `out` -> `pc0_aVpr` |
-| `pc0_apr0_acx1` | `_0_0cell_0_0g2n_01ax0` | `in[0]` -> `Vpd`, `in[1]` -> `Vcasc`, `in[2]` -> `Vipr`, `out` -> `pc0_aVpr` |
+| `pc0_apr0_acx1` | `_0_0cell_0_0g2n_01ax0` | `in[0]` -> `Vpd`, `in[1]` -> `Vcasc`, `in[2]` -> `VIpr`, `out` -> `pc0_aVpr` |
 
 **Port nets** (`<block pin name from pixel.spice>` = `<net in the DEF>`)
 
 - `in_50_6` = `Vpd` (cx0.in[1], cx1.in[0])
 - `in_51_6` = `Vcasc` (cx1.in[1])
 - `in_52_6` = `Vg__fb` (cx0.in[0])
-- `in_53_6` = `Vipr` (cx1.in[2])
+- `in_53_6` = `VIpr` (cx1.in[2])
 - `out` = `pc0_aVpr` (cx0.out, cx1.out)
 
 ### pixel_core pc0 / preamp pa0
@@ -178,13 +178,13 @@
 | `Vpd`* | **port Vpd**; aps ap0:cx0.out; aps ap0:cx1.in[1]; binning bi0:cx0.out; photoreceptor pr0:cx0.in[1]; photoreceptor pr0:cx1.in[0] |
 | `Vcasc`* | **port Vcasc**; photoreceptor pr0:cx1.in[1] |
 | `Vg__fb`* | **port Vg_fb**; photoreceptor pr0:cx0.in[0] |
-| `Vipr`* | **port Vipr**; photoreceptor pr0:cx1.in[2] |
+| `VIpr`* | **port VIpr**; photoreceptor pr0:cx1.in[2] |
 | `enableBinning`* | **port enableBinning**; binning bi0:cx0.in[0]; binning bi0:cx1.in[0] |
 | `VIprMirr`* | **port VIprMirr**; preamp pa0:cx4.in[0] |
 | `rstMirrAmp`* | preamp pa0:cx5.in[0]; reset r0:cx1.out; reset r0:cx0.out |
 | `byp`* | **port byp**; preamp pa0:cx2.in[0]; preamp pa0:cx0.in[0] |
 | `VIprBuff`* | **port VIprBuff**; ota_buff ob0:cx4.in[0] |
-| `Vidiff`* | **port Vidiff**; champ ca0:cpx0.in[0] |
+| `VIdiff`* | **port VIdiff**; champ ca0:cpx0.in[0] |
 | `nRstChAmp`* | champ ca0:cx0.in[0]; reset r0:cpx0.out; reset r0:cx1.in[0]; reset r0:cx4.in[1]; reset r0:cx2.in[1]; reset r0:cx0.in[0] |
 | `VIon`* | **port VIon**; comparators ch0:cx0.in[1] |
 | `VIoff`* | **port VIoff**; comparators ch0:cx1.in[1] |

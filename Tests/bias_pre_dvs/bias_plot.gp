@@ -1,5 +1,5 @@
 # Reads bias.plot written by BiasHarness.sp. Column 2 = time, then in .print order:
-#  3 Vcasc  4 Vg_fb  5 Vipr  6 Vidiff  7 VIon  8 VIoff  9 Vreset  10 Vpd
+#  3 Vcasc  4 Vg_fb  5 VIpr  6 VIdiff  7 VIon  8 VIoff  9 Vreset  10 Vpd
 # 11 Vpr  12 Vdiff  13 VON  14 VnOFF  15 i(Bph) photocurrent  16 VnRstChAmp
 set terminal pngcairo size 1200,1800
 set output "bias_plot.png"
@@ -58,8 +58,8 @@ set autoscale y
 set title "Bias voltages and Vpr, Vpd nodes"
 plot 'bias.plot' using ($2*1e3):3  title 'Vcasc'      lw 2, \
      'bias.plot' using ($2*1e3):4  title 'Vg\_fb'     lw 2, \
-     'bias.plot' using ($2*1e3):5  title 'Vipr'       lw 2, \
-     'bias.plot' using ($2*1e3):6  title 'Vidiff'     lw 2, \
+     'bias.plot' using ($2*1e3):5  title 'VIpr'       lw 2, \
+     'bias.plot' using ($2*1e3):6  title 'VIdiff'     lw 2, \
      'bias.plot' using ($2*1e3):7  title 'VIon'       lw 2, \
      'bias.plot' using ($2*1e3):8  title 'VIoff'      lw 2, \
      'bias.plot' using ($2*1e3):10 title 'Vpd (node voltage)' lw 2 dt 2 lc rgb "black", \

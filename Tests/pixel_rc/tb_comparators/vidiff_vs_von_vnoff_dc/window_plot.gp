@@ -6,7 +6,7 @@
 # a light increase lowers Vdiff (ON side), a light decrease raises it (OFF side). The Vdiff change per step
 # comes from the fast-step transient test at the idle level (about 72 mV for 0.05 decade); update these
 # numbers if the circuit changes.
-vset = 0.40          # VIdiff of the idle point (Vidiff_val in the netlist)
+vset = 0.40          # VIdiff of the idle point (VIdiff_val in the netlist)
 d05  = 0.072         # change in Vdiff for 0.05 decade of contrast, in V
 d10  = 0.144         # for 0.1 decade
 d20  = 0.287         # for 0.2 decade

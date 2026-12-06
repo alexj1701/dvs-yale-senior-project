@@ -1,12 +1,12 @@
-# Plots ipr.csv from tb_ipr_vs_vipr.sp: drain current of the Vipr pull-up pFET (left axis, log)
-# and Vpr (right axis) vs Vipr.
-# Columns: 1 = V(Vipr), 2 = V(xpixel:vpr), 3 = Id of xpixel:xpr0:xM0_N (abs() so the sign doesn't matter)
+# Plots ipr.csv from tb_ipr_vs_vipr.sp: drain current of the VIpr pull-up pFET (left axis, log)
+# and Vpr (right axis) vs VIpr.
+# Columns: 1 = V(VIpr), 2 = V(xpixel:vpr), 3 = Id of xpixel:xpr0:xM0_N (abs() so the sign doesn't matter)
 set terminal pngcairo size 1100,700
 set output "ipr_plot.png"
 
 set datafile separator ","
-set title "Pull-up pFET current and Vpr vs Vipr (DC sweep)"
-set xlabel "Vipr (V)"
+set title "Pull-up pFET current and Vpr vs VIpr (DC sweep)"
+set xlabel "VIpr (V)"
 set autoscale xfix
 set ylabel "Drain current (A)"
 set logscale y
@@ -18,7 +18,7 @@ set y2range [0:1.9]
 set y2tics
 set key top right nobox
 
-# reference currents to read Vipr off the curve
+# reference currents to read VIpr off the curve
 set arrow 1 from graph 0, first 1e-8 to graph 1, first 1e-8 nohead dt 2 lc rgb "#7f7f7f"
 set arrow 2 from graph 0, first 3e-8 to graph 1, first 3e-8 nohead dt 2 lc rgb "#7f7f7f"
 set arrow 3 from graph 0, first 1e-7 to graph 1, first 1e-7 nohead dt 2 lc rgb "#7f7f7f"

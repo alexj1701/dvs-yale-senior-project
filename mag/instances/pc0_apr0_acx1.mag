@@ -41,13 +41,13 @@ rlabel poly 236 189 236 189 3 Vcasc
 rlabel poly 134 189 134 189 3 Vpd
 rlabel ndiff 81 99 81 99 3 GND
 rlabel pdiff 613 293 613 293 3 pc0_aVpr
-rlabel poly 478 267 478 267 3 Vipr
+rlabel poly 478 267 478 267 3 VIpr
 rlabel pdiff 425 293 425 293 3 Vdd
 rlabel metal1 721 441 721 441 3 GND
 port 1 e
 rlabel metal1 561 441 561 441 3 Vdd
 port 2 e
-rlabel metal1 401 441 401 441 3 Vipr
+rlabel metal1 401 441 401 441 3 VIpr
 port 3 e
 rlabel metal1 241 441 241 441 3 Vcasc
 port 4 e

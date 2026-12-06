@@ -17,7 +17,7 @@ So this script
 
 PORT NAMING
     one port per signal (the layout only joins them per row or column; the test drives them from one source):
-        Vcasc Vg_fb Vipr Vidiff VIon VIoff Vref VIoffh VIprMirr VIprBuff byp rGND enableBinning CRes TX Csel
+        Vcasc Vg_fb VIpr VIdiff VIon VIoff Vref VIoffh VIprMirr VIprBuff byp rGND enableBinning CRes TX Csel
     per row / per column (genuinely separate lines):  RR_r<row> RA_r<row> apsOut_r<row>   CA_c<col> CRON_c<col> CROFF_c<col>
     per pixel:  Vpd_p<row><col>      reset: reset_p<row><col> when one pixel owns the net, reset_r<row> when a row shares it
     Vpd_bin and Vpr_bin stay inside the subckt (the neighbour-to-neighbour binning nets).
@@ -33,7 +33,7 @@ OUT = os.path.join(HERE, "pixel_array_2x2_pex.spice")
 
 GLOBAL = ["Vcasc", "Vg__fb", "VIpr", "VIdiff", "VIon", "VIoff", "Vref", "VIoffh", "VIprMirr", "VIprBuff", "byp",
           "rGND", "enableBinning", "CRes", "TX", "Csel"]
-PORT_NAME = {"Vg__fb": "Vg_fb", "VIpr": "Vipr", "VIdiff": "Vidiff"}
+PORT_NAME = {"Vg__fb": "Vg_fb"}
 ROW = ["RR", "RA", "apsOut"]
 COL = ["CA", "CRON", "CROFF"]
 INTERNAL = {"Vpd__bin": "Vpd_bin", "Vpr__bin": "Vpr_bin"}

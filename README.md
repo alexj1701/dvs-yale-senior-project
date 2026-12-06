@@ -65,7 +65,7 @@ gnuplot bias_plot.gp         # writes bias_plot.png
 python plot_sweep.py         # used when runnng a sweep; one PNG per .step value, in sweep_plots/
 
 cd ../tb_photoreceptor/ipr_vs_vipr_dc # and other DC tests
-Xyce tb_ipr_vs_vipr_dc.sp    # DC sweep of Vipr; writes ipr.csv
+Xyce tb_ipr_vs_vipr_dc.sp    # DC sweep of VIpr; writes ipr.csv
 gnuplot ipr_plot.gp          # writes ipr_plot.png
 ```
 
@@ -84,10 +84,10 @@ Tests available so far:
 
 | Test | Question it answers |
 |---|---|
-| `tb_photoreceptor/ipr_vs_{vipr,vgfb,vcasc}_dc` | How the pull-up current and `Vpr` vary with `Vipr`, stepped over `Vg_fb` or `Vcasc` |
+| `tb_photoreceptor/ipr_vs_{vipr,vgfb,vcasc}_dc` | How the pull-up current and `Vpr` vary with `VIpr`, stepped over `Vg_fb` or `Vcasc` |
 | `tb_photoreceptor/iph_vs_{vipr,vgfb,vcasc}_dc` | How `Vpr`, `Vpd` and the pull-up current respond to photocurrent (DC), stepped over each bias |
 | `tb_photoreceptor/iph_set_point_dc` | The same photocurrent response at one fixed bias set point |
-| `tb_photoreceptor/collapse_grid_dc` | Where the response runs out of headroom, over a grid of `Vipr` and `Vg_fb` |
+| `tb_photoreceptor/collapse_grid_dc` | Where the response runs out of headroom, over a grid of `VIpr` and `Vg_fb` |
 | `bias/BiasHarness.sp` | Transient behavior over a slow log ramp, and bias sweeps with `.step` |
 | `bias/tb_all_fast`, `tb_all_fast_small` | Ringing and settling after fast photocurrent steps (1 us edges), large and small contrast |
 

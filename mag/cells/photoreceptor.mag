@@ -86,7 +86,7 @@ box -52 -50 119 131
 << labels >>
 rlabel metal1 50 660 50 660 1 Vg_fb
 rlabel metal1 124 661 124 661 1 Vpr
-rlabel metal1 302 662 302 662 1 Vipr
+rlabel metal1 302 662 302 662 1 VIpr
 rlabel via1 399 661 399 661 1 Vdd!
 rlabel metal1 -270 87 -270 120 1 GND!
 rlabel metal1 68 661 68 661 1 in_52_6

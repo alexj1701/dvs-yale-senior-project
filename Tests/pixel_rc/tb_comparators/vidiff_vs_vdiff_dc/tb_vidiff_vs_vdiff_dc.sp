@@ -17,15 +17,15 @@
 .inc ../../../../pixel_rc.spice
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
 * handshake testbench (part of the schematic pixel, not of the layout)
 xta0 RR CRON CROFF RA CA test_ack
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.9
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.9
+.param VIdiff_val  = .40
 .param VIon_val    = .5
 .param VIoff_val   = .3
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -34,8 +34,8 @@ xta0 RR CRON CROFF RA CA test_ack
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -94,6 +94,6 @@ Iph  Vpd GND DC {Idark}
 * sweep vidiff0
 .dc vidiff0 0 0.8 0.01
 * columns: 1 = VIdiff, 2 = Vdiff, 3 = nRstChAmp, 4 = VON, 5 = VnOFF
-.print dc file=vidiff.csv format=csv v(Vidiff) v(xpixel:comparators_0.Vdiff) v(xpixel:reset_0.nRstChAmp) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF)
+.print dc file=vidiff.csv format=csv v(VIdiff) v(xpixel:comparators_0.Vdiff) v(xpixel:reset_0.nRstChAmp) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF)
 
 .end

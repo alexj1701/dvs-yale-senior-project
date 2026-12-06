@@ -2,7 +2,7 @@
 *
 * RC-extracted pixel (pixel_rc.spice). The comparator bias is stepped as an offset from VIdiff: VIon = VIdiff + dOn. The DC tests show that with
 * Vdiff at its reset level the ON comparator balances at VIon = VIdiff, so the offset sets how far Vdiff has to move (how much contrast is
-* needed) before an ON event fires. VIdiff is fixed at Vidiff_val.
+* needed) before an ON event fires. VIdiff is fixed at VIdiff_val.
 *
 * The offsets in the sweep are not symmetric around VIdiff: they centre the comparator thresholds on the SETTLED idle Vdiff (0.907 V) instead
 * of the reset level (0.976 V), which is 69 mV higher because of the step after the reset switch turns off. They were computed from the reset-level
@@ -24,16 +24,16 @@
 .inc ../../../pixel_rc.spice
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel_rc
 * handshake testbench (part of the schematic pixel, not of the layout)
 xta0 RR CRON CROFF RA CA test_ack
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.9
-.param Vidiff_val  = .40
-* comparator bias offsets from VIdiff (V): VIon = Vidiff + dOn, VIoff = Vidiff - dOff. dOn is stepped below; the other is fixed.
+.param VIpr_val    = 0.9
+.param VIdiff_val  = .40
+* comparator bias offsets from VIdiff (V): VIon = VIdiff + dOn, VIoff = VIdiff - dOff. dOn is stepped below; the other is fixed.
 .param dOn  = 0.1
 .param dOff = 0.1
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -42,10 +42,10 @@ xta0 RR CRON CROFF RA CA test_ack
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
-vion0       VIon        GND DC {Vidiff_val + dOn}
-vioff0      VIoff       GND DC {Vidiff_val - dOff}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
+vion0       VIon        GND DC {VIdiff_val + dOn}
+vioff0      VIoff       GND DC {VIdiff_val - dOff}
 vref0       Vref        GND DC {Vref_val}
 vioffh0     VIoffh      GND DC {VIoffh_val}
 
@@ -104,7 +104,7 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 .step dOn LIST 0.0704 0.0815 0.1022 0.1210 0.1453 0.1779
 
 * columns: 1 = time, 2 = tri, 3 = Vdiff, 4 = VON, 5 = VnOFF, 6 = nRstChAmp, 7 = RR, 8 = VIon, 9 = VIoff, 10 = VIdiff
-.print tran file=on_events.csv format=csv v(tri) v(xpixel:comparators_0.Vdiff) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF) v(xpixel:reset_0.nRstChAmp) v(RR) v(VIon) v(VIoff) v(Vidiff)
+.print tran file=on_events.csv format=csv v(tri) v(xpixel:comparators_0.Vdiff) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF) v(xpixel:reset_0.nRstChAmp) v(RR) v(VIon) v(VIoff) v(VIdiff)
 
 .tran 0.1u 22m 0 20u
 

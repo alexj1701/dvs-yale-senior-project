@@ -1,6 +1,6 @@
 # Plots tb_all_one_event.csv from tb_all_one_event.sp: one ON event and one OFF event.
 # Columns: 1 = time, 2 = v(tri), 3 = i(Bph), 4 = Vpd, 5 = Vpr, 6 = Vdiff, 7 = VON, 8 = VnOFF,
-#          9 = nRstChAmp, 10 = reset, 11-19 = bias voltages (Vcasc, Vg_fb, Vipr, Vidiff, VIon, VIoff, Vref, VIprMirr, VIprBuff),
+#          9 = nRstChAmp, 10 = reset, 11-19 = bias voltages (Vcasc, Vg_fb, VIpr, VIdiff, VIon, VIoff, Vref, VIprMirr, VIprBuff),
 #          20 = RR, 21 = RA, 22 = CA, 23 = rstMirrAmp, 24 = VprAmp, 25 = Vmirr1, 26 = CRON, 27 = CROFF
 # Panels (shared time axis): light level, Vpr (with Vpd), Vdiff, comparator outputs, row and column requests, reset signals.
 #

@@ -13,13 +13,13 @@
 .inc ../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.74
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.74
+.param VIdiff_val  = .40
 .param VIon_val    = .42
 .param VIoff_val   = .38
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -28,8 +28,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -54,13 +54,13 @@ vbyp0       byp         GND DC {byp_val}
 * ---- sweep: use ONE .step line, comment out the rest ----
 * Each step is a full transient run. To sweep a different bias, comment out the active
 * line and uncomment the one you want. Edit the list of values as needed.
-*.step Vipr_val LIST 0.3 0.5 0.7 0.9 1.1 1.3
+*.step VIpr_val LIST 0.3 0.5 0.7 0.9 1.1 1.3
 
 *.step Vcasc_val  LIST 0.3 0.5 0.7 0.9 1.1 1.3
 
 *.step Vg_fb_val LIST 1.0 1.1 1.2
 
-*.step Vidiff_val LIST 0.1 0.3 0.5 0.7 0.9 1.1
+*.step VIdiff_val LIST 0.1 0.3 0.5 0.7 0.9 1.1
 
 *.step VIon_val   LIST 0.1 0.2 0.3 0.4 0.5 0.6
 
@@ -120,11 +120,11 @@ xpd Vpd photodiode
 
 * Column order matters: bias_plot.gp reads these by column number.
 * cols 3-10: biases and Vpd; cols 11-14: pixel signals; col 15: photocurrent; col 16: nRstChAmp; col 17: rstMirrAmp
-.print tran file=bias.plot format=gnuplot v(Vcasc) v(Vg_fb) v(Vipr) v(Vidiff) v(VIon) v(VIoff) v(reset) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) i(Bph) v(xpixel:nrstchamp) v(xpixel:rstmirramp)
+.print tran file=bias.plot format=gnuplot v(Vcasc) v(Vg_fb) v(VIpr) v(VIdiff) v(VIon) v(VIoff) v(reset) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) i(Bph) v(xpixel:nrstchamp) v(xpixel:rstmirramp)
 
 * CSV copy for analysis, with the handshake signals (RR, RA, CA);
 * the bias columns at the end identify which .step each row belongs to.
-.print tran file=bias.csv format=csv v(Vpd) i(Bph) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(xpixel:nrstchamp) v(reset) v(RR) v(RA) v(CA) v(Vcasc) v(Vg_fb) v(Vipr) v(Vidiff) v(VIon) v(VIoff)
+.print tran file=bias.csv format=csv v(Vpd) i(Bph) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(xpixel:nrstchamp) v(reset) v(RR) v(RA) v(CA) v(Vcasc) v(Vg_fb) v(VIpr) v(VIdiff) v(VIon) v(VIoff)
 
 .tran 1u 200m 0 20u
 

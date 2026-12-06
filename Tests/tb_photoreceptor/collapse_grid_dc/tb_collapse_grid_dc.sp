@@ -1,4 +1,4 @@
-* Collapse-point grid: photocurrent DC sweep for every combination of Vipr (about 30, 100, 240 nA of Ipr) and Vg_fb. Records Vpd and Vpr.
+* Collapse-point grid: photocurrent DC sweep for every combination of VIpr (about 30, 100, 240 nA of Ipr) and Vg_fb. Records Vpd and Vpr.
 *
 * Run from this folder:
 *   Xyce tb_collapse_grid_dc.sp
@@ -11,13 +11,13 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 1.15
-.param Vipr_val   = .74
-.param Vidiff_val = .40
+.param VIpr_val   = .74
+.param VIdiff_val = .40
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
@@ -26,8 +26,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -97,14 +97,14 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 xpd Vpd photodiode
 
 * Two active .step lines nest, so every combination runs (9 photocurrent sweeps).
-* Vipr values give M_pr about 30 / 100 / 240 nA (measured at Vcasc = 0.8 V, Vg_fb = 1.15 V).
-.step Vipr_val  LIST 0.87 0.80 0.74
+* VIpr values give M_pr about 30 / 100 / 240 nA (measured at Vcasc = 0.8 V, Vg_fb = 1.15 V).
+.step VIpr_val  LIST 0.87 0.80 0.74
 .step Vg_fb_val LIST 0.95 1.0 1.1
 *.step Vcasc_val LIST 0.6 0.7 0.8
 
 * Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 0..6 V = 10 fA .. 10 nA.
 .dc vtri 0 6 0.05
-* columns: 1 = Vipr, 2 = Vg_fb, 3 = vtri (decades above 10 fA), 4 = Vpd, 5 = Vpr, 6 = Id of M_pr, 7 = photocurrent
-.print dc file=grid.csv format=csv v(Vipr) v(Vg_fb) v(tri) v(Vpd) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8) i(Bph)
+* columns: 1 = VIpr, 2 = Vg_fb, 3 = vtri (decades above 10 fA), 4 = Vpd, 5 = Vpr, 6 = Id of M_pr, 7 = photocurrent
+.print dc file=grid.csv format=csv v(VIpr) v(Vg_fb) v(tri) v(Vpd) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8) i(Bph)
 
 .end

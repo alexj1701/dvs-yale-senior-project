@@ -19,7 +19,7 @@
 .inc ../test_ack_sep.spice
 
 * port order is the (sorted) port list of the subckt in pixel_array_2x2_pex.spice
-xarr CA_c0 CA_c1 CROFF_c0 CROFF_c1 CRON_c0 CRON_c1 CRes Csel RA_r0 RA_r1 RR_r0 RR_r1 TX VIoff VIoffh VIon VIprBuff VIprMirr Vcasc Vg_fb Vidiff Vipr Vpd_p00 Vpd_p01 Vpd_p10 Vpd_p11 Vref apsOut_r0 apsOut_r1 byp enableBinning rGND reset_p00 reset_p01 reset_r1 pixel_array_2x2
+xarr CA_c0 CA_c1 CROFF_c0 CROFF_c1 CRON_c0 CRON_c1 CRes Csel RA_r0 RA_r1 RR_r0 RR_r1 TX VIoff VIoffh VIon VIprBuff VIprMirr Vcasc Vg_fb VIdiff VIpr Vpd_p00 Vpd_p01 Vpd_p10 Vpd_p11 Vref apsOut_r0 apsOut_r1 byp enableBinning rGND reset_p00 reset_p01 reset_r1 pixel_array_2x2
 * handshake testbench on its own supply
 xta0 RR_r0 CRON_c0 CROFF_c0 RA_r0 CA_c0 vddta test_ack_sep
 vta0 vddta 0 dc 1.8v
@@ -27,8 +27,8 @@ vta0 vddta 0 dc 1.8v
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.74
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.74
+.param VIdiff_val  = .40
 .param VIon_val    = .5
 .param VIoff_val   = .3
 .param Vref_val    = 1.2
@@ -46,8 +46,8 @@ vta0 vddta 0 dc 1.8v
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}

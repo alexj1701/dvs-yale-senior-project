@@ -1,4 +1,4 @@
-* DC sweep of Vipr: drain current of the pull-up pFET (M_pr) and Vpr, full pixel attached.
+* DC sweep of VIpr: drain current of the pull-up pFET (M_pr) and Vpr, full pixel attached.
 *
 * Run from this folder:
 *   Xyce tb_ipr_vs_vipr.sp
@@ -11,13 +11,13 @@
 *.options device gmin=1e-12
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 1.15
-.param Vipr_val   = .74
-.param Vidiff_val = .40
+.param VIpr_val   = .74
+.param VIdiff_val = .40
 .param VIon_val   = .42
 .param VIoff_val  = .38
 * Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
@@ -26,8 +26,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -96,7 +96,7 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 xpd Vpd photodiode
 
 .dc vipr0 0.6 1.6 0.01
-* columns: 1 = Vipr, 2 = Vpr, 3 = Id of M_pr (pull-up pFET, gate = Vipr)
-.print dc file=ipr.csv format=csv v(Vipr) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)
+* columns: 1 = VIpr, 2 = Vpr, 3 = Id of M_pr (pull-up pFET, gate = VIpr)
+.print dc file=ipr.csv format=csv v(VIpr) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)
 
 .end

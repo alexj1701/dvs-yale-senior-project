@@ -22,13 +22,13 @@
 .inc ../../common.inc
 
 * pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
-xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param Vipr_val    = 0.74
-.param Vidiff_val  = .40
+.param VIpr_val    = 0.74
+.param VIdiff_val  = .40
 .param VIon_val    = .42
 .param VIoff_val   = .38
 * Vref: gate bias of the weak pFET pull-up in the reset cell
@@ -37,8 +37,8 @@ xpixel Vpd Vcasc Vg_fb Vipr Vidiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
-vipr0       Vipr        GND DC {Vipr_val}
-vidiff0     Vidiff      GND DC {Vidiff_val}
+vipr0       VIpr        GND DC {VIpr_val}
+vidiff0     VIdiff      GND DC {VIdiff_val}
 vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
@@ -101,9 +101,9 @@ xpd Vpd photodiode
 
 * columns: 1 = time, then in .print order; columns 11 to 19 are the bias voltages (plot_sweep.py uses them to label .step runs)
 *   1 = time, 2 = tri, 3 = i(Bph), 4 = Vpd, 5 = Vpr, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = nRstChAmp, 10 = reset,
-*   11 = Vcasc, 12 = Vg_fb, 13 = Vipr, 14 = Vidiff, 15 = VIon, 16 = VIoff, 17 = Vref, 18 = VIprMirr, 19 = VIprBuff,
+*   11 = Vcasc, 12 = Vg_fb, 13 = VIpr, 14 = VIdiff, 15 = VIon, 16 = VIoff, 17 = Vref, 18 = VIprMirr, 19 = VIprBuff,
 *   20 = RR, 21 = RA, 22 = CA, 23 = rstMirrAmp, 24 = VprAmp, 25 = Vmirr1, 26 = CRON, 27 = CROFF
-.print tran file=tb_all_one_event.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(xpixel:nrstchamp) v(reset) v(Vcasc) v(Vg_fb) v(Vipr) v(Vidiff) v(VIon) v(VIoff) v(Vref) v(VIprMirr) v(VIprBuff) v(RR) v(RA) v(CA) v(xpixel:rstmirramp) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:xpa0:vmirr1) v(CRON) v(CROFF)
+.print tran file=tb_all_one_event.csv format=csv v(tri) i(Bph) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(xpixel:nrstchamp) v(reset) v(Vcasc) v(Vg_fb) v(VIpr) v(VIdiff) v(VIon) v(VIoff) v(Vref) v(VIprMirr) v(VIprBuff) v(RR) v(RA) v(CA) v(xpixel:rstmirramp) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:xpa0:vmirr1) v(CRON) v(CROFF)
 
 * Max step 1 us so the 1 us edges and the event pulses are resolved.
 .tran 0.1u 10m 0 10u
