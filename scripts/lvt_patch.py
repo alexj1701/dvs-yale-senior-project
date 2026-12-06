@@ -1,4 +1,4 @@
-# script to quickly comment or uncomment the caps from the act files 
+# script to quickly add or remove device flavors from the preamp act file
 # as they are not defined devices when generating rect files
 
 from pathlib import Path
