@@ -10,6 +10,8 @@ Characterization/**/*.plot
 Characterization/**/*.res
 Characterization/**/*.png
 Characterization/**/*.log
+Characterization/**/*.bak
+Characterization/**/*.mt*
 Characterization/**/sweep_plots/
 
 pixel_versions/**/*.csv
