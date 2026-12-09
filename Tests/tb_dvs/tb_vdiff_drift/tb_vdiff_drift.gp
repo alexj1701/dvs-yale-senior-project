@@ -9,7 +9,7 @@
 # Choose the window by:  gnuplot -e "tw0=20; tw1=60" tb_vdiff_drift.gp
 #
 # Run:  gnuplot tb_vdiff_drift.gp
-vals = "27 55 85"
+vals = "27"
 if (!exists("tw0")) tw0 = 20
 if (!exists("tw1")) tw1 = 95
 if (!exists("t0")) t0 = 0
@@ -46,7 +46,7 @@ set rmargin at screen 0.82
 sel(k, v) = (abs($2*1e3 - real(word(vals, k))) < 1e-3 ? v : 1/0)
 lbl(k) = sprintf("%s C", word(vals, k))
 
-set multiplot title "Vdiff drift at constant light (3 decades, 10 pA), no events, full pixel"
+set multiplot title "Vdiff drift at constant light (14 pA), no events, RC-extracted pixel, tb_nct biases"
 
 # ---- Vdiff ----
 set tmargin at screen 0.940

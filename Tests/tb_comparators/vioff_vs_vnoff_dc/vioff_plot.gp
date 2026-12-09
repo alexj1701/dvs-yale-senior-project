@@ -1,5 +1,5 @@
 # Plots vioff.csv from tb_vioff_vs_vnoff_dc.sp: VnOFF as VIoff is swept, at a fixed VIdiff (champ held in reset).
-# Columns: 1 = VIoff, 2 = VnOFF, 3 = Vdiff, 4 = VnRstChAmp
+# Columns: 1 = VIoff, 2 = VnOFF, 3 = Vdiff, 4 = nRstChAmp
 # Vdiff is plotted as a sanity check: it should stay flat, since VIoff only drives comparator gates.
 #
 # The dashed vertical line marks the VIoff set in the netlist (VIoff_val); change vset to move it.

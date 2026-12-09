@@ -5,8 +5,8 @@
 *
 * DVS version of tb_pixel_handshake_small: small-step test of the full DVS pixel (preamp, OTA buffer, binning
 * and APS inputs included) with the AER handshake (RA, CA) after each step.
-* Light steps up 0.2 decade at a time from tri = 0 to 6 (steps at 10, 20, ... 300 ms), then back down 0.2 decade at a time
-* to 0 (steps at 310, 320, ... 610 ms), with 1 us edges and a 10 ms hold at each level. V(tri) is in decades above Idark.
+* Light steps up 0.2 decade at a time from tri = 0 to 6 (steps at 10, 20, ... 300 ms), then to 6.2 (310 ms) and 6.3 (320 ms),
+* back to 6.2 (330 ms) and down 0.2 decade at a time to 0 (steps at 340, 350, ... 640 ms), with 1 us edges and a 10 ms hold at each level. V(tri) is in decades above Idark.
 *
 * RA and CA are produced inside the pixel by test_ack from the pixel's own requests (RR, CRON, CROFF). The start-up
 * reset is the pixel's active-high forceReset input (reset), held high from t = 0 to 1 ms.
@@ -29,8 +29,8 @@ xta0 RR CRON CROFF RA CA test_ack
 .param Vg_fb_val   = 1
 .param VIpr_val    = 0.9
 .param VIdiff_val  = .40
-.param VIon_val    = .5
-.param VIoff_val   = .3
+.param VIon_val    = 0.4749
+.param VIoff_val   = 0.3431
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -89,10 +89,10 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: 0.2 decade steps, 0 -> 6 and back down to 0, 1 us edges, 10 ms hold per step ----
-.param Idark = 1e-14
-Vtri tri 0 PWL  0 0  10m 0  10.001m 0.2  20m 0.2  20.001m 0.4  30m 0.4  30.001m 0.6  40m 0.6  40.001m 0.8  50m 0.8  50.001m 1  60m 1 60.001m 1.2  70m 1.2  70.001m 1.4  80m 1.4  80.001m 1.6  90m 1.6  90.001m 1.8  100m 1.8  100.001m 2  110m 2  110.001m 2.2  120m 2.2 120.001m 2.4  130m 2.4  130.001m 2.6  140m 2.6  140.001m 2.8  150m 2.8  150.001m 3  160m 3  160.001m 3.2  170m 3.2  170.001m 3.4 180m 3.4  180.001m 3.6  190m 3.6  190.001m 3.8  200m 3.8  200.001m 4  210m 4  210.001m 4.2  220m 4.2  220.001m 4.4  230m 4.4 230.001m 4.6  240m 4.6  240.001m 4.8  250m 4.8  250.001m 5  260m 5  260.001m 5.2  270m 5.2  270.001m 5.4  280m 5.4  280.001m 5.6 290m 5.6  290.001m 5.8  300m 5.8  300.001m 6  310m 6  310.001m 5.8  320m 5.8  320.001m 5.6  330m 5.6  330.001m 5.4  340m 5.4 340.001m 5.2  350m 5.2  350.001m 5  360m 5  360.001m 4.8  370m 4.8  370.001m 4.6  380m 4.6  380.001m 4.4  390m 4.4  390.001m 4.2 400m 4.2  400.001m 4  410m 4  410.001m 3.8  420m 3.8  420.001m 3.6  430m 3.6  430.001m 3.4  440m 3.4  440.001m 3.2  450m 3.2 450.001m 3  460m 3  460.001m 2.8  470m 2.8  470.001m 2.6  480m 2.6  480.001m 2.4  490m 2.4  490.001m 2.2  500m 2.2  500.001m 2  510m 2 510.001m 1.8  520m 1.8  520.001m 1.6  530m 1.6  530.001m 1.4  540m 1.4  540.001m 1.2  550m 1.2  550.001m 1  560m 1  560.001m 0.8 570m 0.8  570.001m 0.6  580m 0.6  580.001m 0.4  590m 0.4  590.001m 0.2  600m 0.2  600.001m 0  610m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+* ---- photocurrent: 0.2 decade steps, 0 -> 6, then 6.2 and 6.3, and back down to 0, 1 us edges, 10 ms hold per step ----
+.param Iph0 = 10f
+Vtri tri 0 PWL  0 0  10m 0  10.001m 0.2  20m 0.2  20.001m 0.4  30m 0.4  30.001m 0.6  40m 0.6  40.001m 0.8  50m 0.8  50.001m 1  60m 1  60.001m 1.2  70m 1.2  70.001m 1.4  80m 1.4  80.001m 1.6  90m 1.6  90.001m 1.8  100m 1.8  100.001m 2  110m 2  110.001m 2.2  120m 2.2  120.001m 2.4  130m 2.4  130.001m 2.6  140m 2.6  140.001m 2.8  150m 2.8  150.001m 3  160m 3  160.001m 3.2  170m 3.2  170.001m 3.4  180m 3.4  180.001m 3.6  190m 3.6  190.001m 3.8  200m 3.8  200.001m 4  210m 4  210.001m 4.2  220m 4.2  220.001m 4.4  230m 4.4  230.001m 4.6  240m 4.6  240.001m 4.8  250m 4.8  250.001m 5  260m 5  260.001m 5.2  270m 5.2  270.001m 5.4  280m 5.4  280.001m 5.6  290m 5.6  290.001m 5.8  300m 5.8  300.001m 6  310m 6  310.001m 6.2  320m 6.2  320.001m 6.3  330m 6.3  330.001m 6.2  340m 6.2  340.001m 6  350m 6  350.001m 5.8  360m 5.8  360.001m 5.6  370m 5.6  370.001m 5.4  380m 5.4  380.001m 5.2  390m 5.2  390.001m 5  400m 5  400.001m 4.8  410m 4.8  410.001m 4.6  420m 4.6  420.001m 4.4  430m 4.4  430.001m 4.2  440m 4.2  440.001m 4  450m 4  450.001m 3.8  460m 3.8  460.001m 3.6  470m 3.6  470.001m 3.4  480m 3.4  480.001m 3.2  490m 3.2  490.001m 3  500m 3  500.001m 2.8  510m 2.8  510.001m 2.6  520m 2.6  520.001m 2.4  530m 2.4  530.001m 2.2  540m 2.2  540.001m 2  550m 2  550.001m 1.8  560m 1.8  560.001m 1.6  570m 1.6  570.001m 1.4  580m 1.4  580.001m 1.2  590m 1.2  590.001m 1  600m 1  600.001m 0.8  610m 0.8  610.001m 0.6  620m 0.6  620.001m 0.4  630m 0.4  630.001m 0.2  640m 0.2  640.001m 0  650m 0
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 * xpd Vpd photodiode   (already in pixel_rc.spice as D0)
 
@@ -100,7 +100,11 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 *          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp
 .print tran file=tb_dvs_handshake_small.csv format=csv v(tri) v(Vpd) v(xpixel:preamp_0.Vpr) v(xpixel:comparators_0.Vdiff) v(xpixel:on_handler_0.VON) v(xpixel:off_handler_0.VnOFF) v(reset) v(RR) v(CRON) v(CROFF) v(RA) v(CA) v(xpixel:preamp_0.out) v(xpixel:VprBuff) v(xpixel:reset_0.rstMirrAmp) v(xpixel:reset_0.nRstChAmp) v(xpixel:preamp_0.Vmirr1)
 
+.measure tran Qpix INTEG I(vpwr0) FROM=2m TO=50m
+.measure tran Iavg PARAM {-Qpix/48m}
+.measure tran Pavg PARAM {1.8*Iavg}
+
 * Max step 1 us so the 1 us edges and the event pulses are resolved.
-.tran 0.1u 620m 0 20u
+.tran 0.1u 660m 0 20u
 
 .end

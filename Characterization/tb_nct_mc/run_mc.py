@@ -36,6 +36,8 @@ ap.add_argument("--null-win", type=float, default=200.0, help="window of the C =
 ap.add_argument("--vioff", type=float, help="override VIoff_val of tb_nct.sp (V)")
 ap.add_argument("--vion", type=float, help="override VIon_val of tb_nct.sp (V)")
 ap.add_argument("--out", default="mc_results.csv")
+ap.add_argument("--force", action="store_true", help="overwrite the --out file if it already exists")
+ap.add_argument("--timeout", type=float, default=7200, help="kill a Xyce job that runs longer than this, seconds")
 args = ap.parse_args()
 
 XYCE = os.environ.get("XYCE", "Xyce")
@@ -43,6 +45,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 WORK = "/tmp/nct_mc_%d" % os.getpid()
 STEP_MS = 20.0
+OUT = os.path.join(HERE, args.out)
+if os.path.exists(OUT) and not args.force:
+    sys.exit("%s already exists: pass --out for a new file, or --force to overwrite it" % OUT)
 os.makedirs(WORK)
 
 
@@ -66,6 +71,10 @@ for name, val in (("VIon_val", args.vion), ("VIoff_val", args.vioff)):
     if val is not None:
         template, n = re.subn(r"^.param %s .*$" % name, ".param %s = %g" % (name, val), template, flags=re.M)
         assert n == 1, name
+# everything the substitutions below rely on must still be in tb_nct.sp (on non-comment lines)
+code_lines = [l for l in template.split("\n") if not l.startswith("*")]
+for needle in (".inc ../../common.inc", ".inc ../../pixel_rc.spice", "file=nct_run.csv", "SLEVEL", "TSTEPA", "TSTEPB", "TSTOP"):
+    assert any(needle in l for l in code_lines), "tb_nct.sp no longer contains %r; update run_mc.py" % needle
 
 
 def netlist(tag, pol, c, nsamp):
@@ -148,7 +157,12 @@ def run(job):
     path, win = netlist(tag, pol, c, nsamp)
     start = time.time()
     with open("%s/%s.log" % (WORK, tag), "w") as log:
-        code = subprocess.call([XYCE, "-randseed", str(args.seed + batch), path], stdout=log, stderr=subprocess.STDOUT)
+        try:
+            code = subprocess.call([XYCE, "-randseed", str(args.seed + batch), path], stdout=log, stderr=subprocess.STDOUT,
+                                   timeout=args.timeout)
+        except subprocess.TimeoutExpired:      # subprocess kills the child before raising
+            code = -1
+            log.write("\nrun_mc.py: killed after %.0f s\n" % args.timeout)
     out = []
     wave = "%s/%s.csv" % (WORK, tag)
     if os.path.exists(wave):
@@ -174,19 +188,20 @@ jobs = [(b, pol, c, n) for pol, c in runs for b, n in batches]
 print("%d pixels, %d contrasts, %d jobs, %d in parallel; logs in %s" % (args.pixels, len(runs), len(jobs), args.jobs, WORK), flush=True)
 t0 = time.time()
 failed = 0
-with open(os.path.join(HERE, args.out), "w", newline="") as f:
+with open(OUT, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow("pixel pol C state latency_ms idle_vdiff events on_events window_ms".split())
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
         futures = [ex.submit(run, j) for j in jobs]
         for done, fut in enumerate(as_completed(futures), 1):
             job, tag, code, out, secs = fut.result()
-            w.writerows(out)
-            f.flush()
             if code != 0 or len(out) != job[3]:
+                # nothing from a failed job goes into the csv, so every pixel has the same set of contrasts
                 failed += 1
-                print("PROBLEM %s: exit %d, %d of %d pixels scored (see %s/%s.log)" % (tag, code, len(out), job[3], WORK, tag), flush=True)
+                print("PROBLEM %s: exit %d, %d of %d pixels scored, none written (see %s/%s.log)" % (tag, code, len(out), job[3], WORK, tag), flush=True)
             else:
+                w.writerows(out)
+                f.flush()
                 os.remove("%s/%s.log" % (WORK, tag))
                 os.remove("%s/%s.sp" % (WORK, tag))
             print("[%d/%d] %-18s %5.0f s   (elapsed %.1f min)" % (done, len(jobs), tag, secs, (time.time() - t0) / 60), flush=True)

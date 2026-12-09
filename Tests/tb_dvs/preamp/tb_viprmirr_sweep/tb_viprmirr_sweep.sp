@@ -39,7 +39,7 @@ vioffh0     VIoffh      GND DC {VIoffh_val}
 
 * rGND: ground return of the reset cell's pull-down switches
 *0.15
-.param rGND_val    = 0
+.param rGND_val    = .15
 vrgnd0      rgnd        GND DC {rGND_val}
 
 * ---- DVS biases (preamplifier) ----
@@ -58,7 +58,7 @@ vbyp0       byp         GND DC {byp_val}
 
 * ---- sweep: VIprMirr_val ----
 * Edit the list of values as needed.
-.step VIprMirr_val LIST 0.2 0.3 0.35
+.step VIprMirr_val LIST 0.3 .325 0.35 .4
 
 * ---- binning ----
 .param enableBinning_val = 0
@@ -101,6 +101,6 @@ xpd Vpd photodiode
 * columns: 1 = time, 2 = VIprMirr (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output)
 .print tran file=tb_viprmirr_sweep.csv format=csv v(VIprMirr) v(Vpd) v(xpixel:xpc0:vpr) v(xpixel:xpc0:vpramp) v(xpixel:xpc0:vdiff) v(xpixel:von) v(xpixel:vnoff) v(reset) id(xpixel:xpc0:xpa0:xM6_Npass:msky130_fd_pr__nfet_01v8) v(xpixel:rstmirramp) v(xpixel:nrstchamp) v(RA) v(CA) v(xpixel:xpc0:xpa0:vmirr1) id(xpixel:xpc0:xpa0:xM3_Npass:msky130_fd_pr__pfet_01v8) v(xpixel:xpc0:vprbuff)
 
-.tran 1u 100m 0 20u
+.tran 1u 100m 0 40u
 
 .end

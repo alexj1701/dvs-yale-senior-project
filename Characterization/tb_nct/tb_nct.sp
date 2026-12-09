@@ -41,8 +41,8 @@ xta0 RR CRON CROFF RA CA test_ack
 * comparator biases, centred on the settled idle Vdiff of the current extraction (idle 0.960 V just before the step, gain 4.5 V/decade;
 * recompute them with center_thresholds.py after any re-extraction). VIon 0.4308 gives an ON threshold of about 1.5% and VIoff 0.3976 an
 * OFF threshold of about 1.0%; the measured step NCT is 1.6% (ON) and 1.4% (OFF), the OFF side limited by the 16 mV reset step.
-.param VIon_val    = 0.4308
-.param VIoff_val   = 0.3976
+.param VIon_val    = 0.4243
+.param VIoff_val   = 0.385
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -101,7 +101,8 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: baseline Iph0, light protocol on V(tri) in decades of change ----
-.param Iph0 = 20p
+* 40 lux in SciDVS translated to an estimated 450pA for this pixel
+.param Iph0 = 14p
 * 60% reset pulse at 10-15 ms, test step at 30 ms to SLEVEL decades (run_nct.sh fills SLEVEL and TSTOP)
 Vtri tri 0 PWL  0 0  10m 0  10.001m 0.2041  15m 0.2041  15.001m 0  TSTEPA 0  TSTEPB SLEVEL  TSTOP SLEVEL
 Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}

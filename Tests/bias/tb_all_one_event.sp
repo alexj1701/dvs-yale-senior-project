@@ -95,7 +95,7 @@ Ccroff CROFF GND {Cload}
 * ---- photocurrent: one step up, one step down, 1 us edges ----
 .param Idark = 1e-14
 Vtri tri 0 PWL 0 3  6m 3  6.001m 3.07  20m 3.07  20.001m 3  34m 3
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585))}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

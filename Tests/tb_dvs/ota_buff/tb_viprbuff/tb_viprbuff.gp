@@ -1,16 +1,16 @@
 # Plots tb_viprbuff.csv from tb_viprbuff.sp: one curve per VIprBuff step, VIprMirr = 0.35 V, light at 3 decades, ramping up 0.0074 decade from 10 to 12 ms.
-# Columns: 1 = time, 2 = VIprBuff, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM1_Npass (negative: netlist drain is GND), plotted as -id,
+# Columns: 1 = time, 2 = VIprBuff, 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = id of xM6_Npass (negative: netlist drain is GND), plotted as -id,
 #          11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1, 16 = id of xM3_Npass (plotted as |id|),
-#          17 = VprBuff, 18 = id of the OTA tail current source xob0 xM0_Npass (plotted as |id|),
+#          17 = VprBuff, 18 = id of the OTA tail current source xob0 xM4_Npass (plotted as |id|),
 #          19 = node a in the OTA buffer
 #
 # vals must list the same VIprBuff values as the .step line in tb_viprbuff.sp.
 #
 # Full run:  gnuplot tb_viprbuff.gp
 # Zoom:      gnuplot -e "t0=0; t1=5; out='tb_viprbuff_zoom.png'" tb_viprbuff.gp
-vals = "0.1 0.2 0.3 0.4"
+vals = "0 0.05"
 if (!exists("t0")) t0 = 0
-if (!exists("t1")) t1 = 20
+if (!exists("t1")) t1 = 30
 if (!exists("out")) out = "tb_viprbuff.png"
 
 set terminal pngcairo size 1200,4900
@@ -63,7 +63,7 @@ plot for [i=1:words(vals)] 'tb_viprbuff.csv' skip 1 using ($1*1e3):(step(i, 15))
 # ---- IprMirr ----
 set tmargin at screen 0.647
 set bmargin at screen 0.598
-set title "IprMirr (xM1_Npass, solid) and xM3_Npass current (dashed)"
+set title "IprMirr (xM6_Npass, solid) and xM3_Npass current (dashed)"
 set ylabel "Current (A)"
 set format y "%.2e"
 plot for [i=1:words(vals)] 'tb_viprbuff.csv' skip 1 using ($1*1e3):(-step(i, 10)) lw 2 lc i title "IprMirr, ".lbl(i), \
@@ -73,7 +73,7 @@ set format y "% h"
 # ---- OTA tail current ----
 set tmargin at screen 0.568
 set bmargin at screen 0.520
-set title "OTA tail current (xob0 xM0_Npass)"
+set title "OTA tail current (xob0 xM4_Npass)"
 set ylabel "Current (A)"
 set format y "%.2e"
 plot for [i=1:words(vals)] 'tb_viprbuff.csv' skip 1 using ($1*1e3):(abs(step(i, 18))) lw 2 title lbl(i)

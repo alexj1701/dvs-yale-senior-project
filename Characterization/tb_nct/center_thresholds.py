@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Computes the VIon / VIoff biases that put the comparator thresholds at chosen NCT values around the settled idle Vdiff.
 
-Method (see tb_comparators and tb_on_events): a comparator flips when Vdiff equals R(bias), the reset level that a VIdiff equal to that
-bias would give (tb_comparators/vidiff_vs_vdiff_dc/vidiff.csv). So a threshold at Vdiff = X needs bias = R^-1(X). The thresholds are
+Method (see Tests/pixel_rc/tb_comparators and tb_on_events): a comparator flips when Vdiff equals R(bias), the reset level that a VIdiff equal to that
+bias would give (Tests/pixel_rc/tb_comparators/vidiff_vs_vdiff_dc/vidiff.csv). So a threshold at Vdiff = X needs bias = R^-1(X). The thresholds are
 placed around the idle Vdiff just before the test step, at a distance of gain * (decades of contrast).
 
 Inputs, from a run of run_nct.sh with the current biases (re-run it after any re-extraction):
@@ -46,7 +46,7 @@ jump = idle - at(on, STEP_MS + 0.4)       # 0.4 ms after the step: the front end
 gain = jump / math.log10(1.005)
 drift = slope(null, STEP_MS + 2, STEP_MS + 18) * 1e3          # mV/ms
 
-rv = load("../tb_comparators/vidiff_vs_vdiff_dc/vidiff.csv")   # columns: VIdiff, Vdiff reset level
+rv = load("../../Tests/pixel_rc/tb_comparators/vidiff_vs_vdiff_dc/vidiff.csv")   # columns: VIdiff, Vdiff reset level
 V = [r[0] for r in rv]
 R = [r[1] for r in rv]
 

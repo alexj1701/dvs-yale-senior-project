@@ -14,15 +14,15 @@
 xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 
 * ---- bias voltages: edit the .param values here ----
-.param Vcasc_val  = .8
-.param Vg_fb_val  = 1.15
-.param VIpr_val   = .74
-.param VIdiff_val = .40
-.param VIon_val   = .42
-.param VIoff_val  = .38
-* Vref: gate bias of the weak pFET in the reset cell's pull-up (1.4 V = weakly inverted)
+.param Vcasc_val   = .8
+.param Vg_fb_val   = 1
+.param VIpr_val    = 0.9
+.param VIdiff_val  = .40
+.param VIon_val    = .5
+.param VIoff_val   = .3
+* Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
-.param VIoffh_val = 0.8
+.param VIoffh_val  = 0.8
 
 vcasc0      Vcasc       GND DC {Vcasc_val}
 vgfb0       Vg_fb       GND DC {Vg_fb_val}
@@ -97,8 +97,8 @@ Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
 xpd Vpd photodiode
 
 * Outer loop: repeat the photocurrent sweep for each value of Vcasc.
-.step Vcasc_val LIST 0.3 0.4 0.5 0.6 0.7 0.8 0.9
-*.step Vcasc_val LIST 0.74 0.76 0.78 0.8 0.82 0.84 0.86
+*.step Vcasc_val LIST 0.3 0.4 0.5 0.6 0.7 0.8 0.9
+.step Vcasc_val LIST 0.74 0.76 0.78 0.8 0.82 0.84 0.86
 
 * Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 0..6 V = 10 fA .. 10 nA.
 * Each point starts from the previous solution, so the sweep direction can matter if the circuit is bistable.

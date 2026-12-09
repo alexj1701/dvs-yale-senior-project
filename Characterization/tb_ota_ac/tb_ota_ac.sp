@@ -99,8 +99,6 @@ Ccroff CROFF GND {Cload}
 .param tri_val = 3
 Bph  Vpd GND I={Idark*(exp(tri_val*2.302585) - 1)}
 Iac  Vpd GND DC 0 AC 1p
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
 
 * ---- sweep: VIprBuff_val (V). Edit the list as needed. ----
 .step VIprBuff_val LIST 0 0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4

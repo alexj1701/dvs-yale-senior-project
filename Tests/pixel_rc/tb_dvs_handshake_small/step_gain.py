@@ -44,7 +44,7 @@ with open(path, newline="") as f:
 plateaus = []
 cur_level = None
 for i, tri in enumerate(data["tri"]):
-    level = round(tri / 0.2) * 0.2
+    level = round(tri / 0.1) * 0.1
     if abs(tri - level) > TRI_TOL:
         continue                           # mid-edge sample
     if cur_level is None or abs(level - cur_level) > 1e-6:

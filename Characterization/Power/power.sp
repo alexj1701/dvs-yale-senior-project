@@ -1,14 +1,15 @@
-* Bright-level triangle test of the full DVS pixel (preamp, OTA buffer, binning and APS inputs included) with the AER handshake
-* (RA, CA). The light is held at 5.8 decades until 10 ms, ramps up to 6 decades at 20 ms, and back down to 5.8 at 30 ms.
-* V(tri) is in decades above Idark.
-* Copied from tb_dr (now renamed tb_bright).
-*
-* RA and CA are produced inside the pixel by test_ack from the pixel's own requests (RR, CRON, CROFF). The start-up
-* reset is the pixel's active-high forceReset input (reset), held high from t = 0 to 1 ms.
+* Average power of the full DVS pixel (RC-extracted) in three cases, run one after another by .step data=cases:
+*   run 1  idle:        20 pA, no light change
+*   run 2  low light:    1 fA (plus the diode leakage), steep ramp up 3 decades (10 to 30 ms) and back down (30 to 50 ms)
+*   run 3  bright:      20 pA, the same ramp
+* The ramps are there to produce as many events as possible. Edit the light levels and ramp heights in the .data table below.
+* Each run is 50 ms. Power is averaged from 5 ms to 50 ms, after the start-up reset has settled.
+* RA and CA are produced by test_ack from the pixel's own requests (RR, CRON, CROFF).
+* NOTE: test_ack and the RR/CRON/CROFF pull-ups are on the pixel's Vdd here, so their current is included in I(vpwr0).
 *
 * Run from this folder (as the container user):
-*   Xyce tb_bright.sp
-*   gnuplot tb_bright.gp      (writes tb_bright.png)
+*   Xyce power.sp          (average power of each run is also in power.sp.mt0, .mt1, .mt2)
+*   gnuplot power.gp       (writes power.png and prints the average power and event count of each run)
 
 * options, supplies, models, pixel.spice
 .inc ../../common.inc
@@ -29,11 +30,11 @@ vta0 vddta 0 dc 1.8v
 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
-.param Vg_fb_val   = 0.9
+.param Vg_fb_val   = 1
 .param VIpr_val    = 0.9
 .param VIdiff_val  = .40
-.param VIon_val    = .5
-.param VIoff_val   = .3
+.param VIon_val    = 0.4749
+.param VIoff_val   = 0.3431
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -92,18 +93,31 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: triangle 5.8 -> 6 -> 5.8 decades (0.02 decade/ms), held at 5.8 for the first 10 ms and after 30 ms ----
-.param Idark = 1e-14
-Vtri tri 0 PWL 0 0 10m 0  25m .25 50m 0 
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+* ---- photocurrent: Iph0, ramped up by dstep decades and back down ----
+* V(tri) is only the ramp shape (0 until 10 ms, 1 at 30 ms, 0 at 50 ms), so the PWL stays literal; dstep sets the height in decades.
+* Bph is the light-generated current only. The photodiode's own leakage (about 84 fA, Tests/photodiode_leakage) comes from
+* D0 in pixel_rc.spice, so do not add it here.
+.param Iph0 = 100f
+.param dstep = 0
+Vtri tri 0 PWL 0 0  10m 0  30m 1  50m 0
+Bph  Vpd GND I={Iph0*exp(dstep*V(tri)*2.302585)}
 
-.measure tran Qpix INTEG I(vpwr0) FROM=2m TO=50m
-.measure tran Iavg PARAM {-Qpix/48m}
+* ---- the three cases (one run per row, in this order). power.gp expects the same order. ----
+.data cases
++ Iph0   dstep
++ 20p    0
++ 1f     3
++ 20p    3
+.enddata
+.step data=cases
+
+* supply charge from 5 ms to 50 ms, then average current and power over that 45 ms
+.measure tran Qpix INTEG I(vpwr0) FROM=5m TO=50m
+.measure tran Iavg PARAM {-Qpix/45m}
 .measure tran Pavg PARAM {1.8*Iavg}
 
-.print tran file=power.csv format=csv v(tri) v(vdd) I(vpwr0) {-I(vpwr0)}
+* columns: 1 = time, 2 = photocurrent, 3 = Vdd, 4 = I(vpwr0), 5 = -I(vpwr0), 6 = CA (used to count events)
+.print tran file=power.csv format=csv I(Bph) v(vdd) I(vpwr0) {-I(vpwr0)} v(CA)
 .tran 0.1u 50m 0 20u
 
 .end

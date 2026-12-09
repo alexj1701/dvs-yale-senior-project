@@ -1,6 +1,6 @@
-# Plots window.csv from tb_vidiff_vs_von_vnoff_dc.sp: VON, VnOFF and VnRstChAmp against Vdiff,
+# Plots window.csv from tb_vidiff_vs_von_vnoff_dc.sp: VON, VnOFF and nRstChAmp against Vdiff,
 # with the champ held in reset and VIdiff swept over a narrow window.
-# Columns: 1 = VIdiff, 2 = Vdiff, 3 = VnRstChAmp, 4 = VON, 5 = VnOFF
+# Columns: 1 = VIdiff, 2 = Vdiff, 3 = nRstChAmp, 4 = VON, 5 = VnOFF
 #
 # The solid vertical line is Vdiff at the idle VIdiff (vset). The dotted lines are contrast steps away from it:
 # a light increase lowers Vdiff (ON side), a light decrease raises it (OFF side). The Vdiff change per step
@@ -53,15 +53,15 @@ unset xlabel
 plot 'window.csv' skip 1 using 2:4 lw 2 lc rgb "#9467bd" title "VON", \
      'window.csv' skip 1 using 2:5 lw 2 dt 2 lc rgb "#17becf" title "VnOFF"
 
-# ---- VnRstChAmp ----
+# ---- nRstChAmp ----
 unset label
 set tmargin at screen 0.40
 set bmargin at screen 0.08
 set xlabel "Vdiff (V)"
-set ylabel "VnRstChAmp (V)"
+set ylabel "nRstChAmp (V)"
 set format x "%g"
 set yrange [0:1.9]
-plot 'window.csv' skip 1 using 2:3 lw 2 lc rgb "#8c564b" title "VnRstChAmp"
+plot 'window.csv' skip 1 using 2:3 lw 2 lc rgb "#8c564b" title "nRstChAmp"
 
 unset multiplot
 set output

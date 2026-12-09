@@ -1,6 +1,6 @@
 * DC sweep of VIdiff over a narrow window: Vdiff (the champ's reset level) is moved up and down around its
-* set-point value by a few contrast steps, to see how VON, VnOFF and VnRstChAmp respond, full pixel attached.
-* The champ is held in reset (Vreset fixed at 1.8 V), so Vdiff is the reset level set by VIdiff.
+* set-point value by a few contrast steps, to see how VON, VnOFF and nRstChAmp respond, full pixel attached.
+* The champ is held in reset (reset fixed at 1.8 V), so Vdiff is the reset level set by VIdiff.
 * Plot against Vdiff: 1 contrast step of 0.05 decade is about 72 mV of Vdiff at the idle level (measured in
 * the fast-step transient test, champ gain about -22), so the window below spans roughly +/-4 steps.
 *
@@ -11,7 +11,8 @@
 * options, supplies, models, pixel.spice
 .inc ../../../common.inc
 
-xpixel Vpd Vcasc Vg_fb VIpr VIdiff VIon VIoff Vreset Vref VON VnOFF pixel
+* pin order follows the pixel subckt in pixel.act (reset is the active-high forceReset input)
+xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes TX CSel enableBinning VIprMirr VIprBuff byp RR CRON CROFF apsOut Vpd_bin Vpr_bin pixel
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val  = .8
 .param Vg_fb_val  = 1.15
@@ -30,8 +31,46 @@ vion0       VIon        GND DC {VIon_val}
 vioff0      VIoff       GND DC {VIoff_val}
 vref0       Vref        GND DC {Vref_val}
 
-* Vreset held high: champ in reset (VnRstChAmp low)
-vreset0     Vreset      GND DC 1.8
+* reset held high: champ in reset (nRstChAmp low)
+Vreset      reset       GND DC 1.8
+
+* ---- remaining pixel inputs (the pixel has the handshake testbench test_ack inside it) ----
+.param VIoffh_val  = 0.8
+vioffh0     VIoffh      GND DC {VIoffh_val}
+
+* rGND: ground return of the reset cell's pull-down switches
+.param rGND_val    = 0
+vrgnd0      rgnd        GND DC {rGND_val}
+
+* DVS biases
+.param VIprMirr_val = 0.35
+.param VIprBuff_val = 0.4
+viprmirr0   VIprMirr    GND DC {VIprMirr_val}
+viprbuff0   VIprBuff    GND DC {VIprBuff_val}
+
+* Bypass of the preamp: 0 = use the preamp, 1 = bypass it
+.param byp_val = 0
+vbyp0       byp         GND DC {byp_val}
+
+* DC convergence aids: binning, TX and CSel at 1.8 V so no node floats (no effect on the comparators). CRes stays 0.
+.param enableBinning_val = 1.8
+.param CRes_val = 0
+.param TX_val   = 1.8
+.param CSel_val = 1.8
+vnenbin0    enableBinning GND DC {enableBinning_val}
+vcres0      CRes        GND DC {CRes_val}
+vtx0        TX          GND DC {TX_val}
+vcsel0      CSel        GND DC {CSel_val}
+
+* off-pixel pull-ups: the handlers only pull RR, CRON and CROFF down
+.param Rpu = 100k
+.param Cload = 50f
+Rrr    Vdd RR    {Rpu}
+Rcron  Vdd CRON  {Rpu}
+Rcroff Vdd CROFF {Rpu}
+Crr    RR    GND {Cload}
+Ccron  CRON  GND {Cload}
+Ccroff CROFF GND {Cload}
 
 * dark current on the photodiode node, so Vpd has a DC path
 .param Idark = 1e-14
@@ -39,7 +78,7 @@ Iph  Vpd GND DC {Idark}
 
 * sweep VIdiff
 .dc vidiff0 0.2 0.56 0.001
-* columns: 1 = VIdiff, 2 = Vdiff, 3 = VnRstChAmp, 4 = VON, 5 = VnOFF
-.print dc file=window.csv format=csv v(VIdiff) v(xpixel:vdiff) v(xpixel:vnrstchamp) v(VON) v(VnOFF)
+* columns: 1 = VIdiff, 2 = Vdiff, 3 = nRstChAmp, 4 = VON, 5 = VnOFF
+.print dc file=window.csv format=csv v(VIdiff) v(xpixel:xpc0:vdiff) v(xpixel:nrstchamp) v(xpixel:von) v(xpixel:vnoff)
 
 .end

@@ -6,7 +6,7 @@
 #
 # Full run:  gnuplot tb_viprmirr_sweep.gp
 # Zoom:      gnuplot -e "t0=0; t1=5; out='tb_viprmirr_sweep_zoom.png'" tb_viprmirr_sweep.gp
-vals = "0.2 0.3 0.35"
+vals = "0.3 .325 0.35 .4"
 if (!exists("t0")) t0 = 0
 if (!exists("t1")) t1 = 100
 if (!exists("out")) out = "tb_viprmirr_sweep.png"
@@ -25,6 +25,19 @@ set rmargin at screen 0.80
 # keep only the rows that belong to step i (column 2 holds the step's VIprMirr value)
 step(i, c) = (abs(column(2) - real(word(vals, i))) < 1e-4 ? column(c) : 1/0)
 lbl(i) = sprintf("VIprMirr = %s V", word(vals, i))
+
+# y range of the current panel that leaves out the spikes on events: the span of the steady-state (quartile) values of every
+# step, for both curves, padded by 15 %. Quartiles are not moved by the short spikes.
+ilo = 1e30; ihi = -1e30
+do for [i=1:words(vals)] {
+    stats 'tb_viprmirr_sweep.csv' skip 1 using (-step(i, 10)) nooutput
+    ilo = (STATS_lo_quartile < ilo) ? STATS_lo_quartile : ilo
+    ihi = (STATS_up_quartile > ihi) ? STATS_up_quartile : ihi
+    stats 'tb_viprmirr_sweep.csv' skip 1 using (abs(step(i, 16))) nooutput
+    ilo = (STATS_lo_quartile < ilo) ? STATS_lo_quartile : ilo
+    ihi = (STATS_up_quartile > ihi) ? STATS_up_quartile : ihi
+}
+ipad = 0.15 * (ihi - ilo)
 
 set multiplot title "VIprMirr sweep, light 3 decades (10 pA), +0.0074 decade ramp 10-12 ms, full pixel"
 
@@ -58,9 +71,11 @@ set bmargin at screen 0.525
 set title "IprMirr (xM6_Npass, solid) and xM3_Npass current (dashed)"
 set ylabel "Current (A)"
 set format y "%.2e"
+set yrange [ilo - ipad : ihi + ipad]
 plot for [i=1:words(vals)] 'tb_viprmirr_sweep.csv' skip 1 using ($1*1e3):(-step(i, 10)) lw 2 lc i title "IprMirr, ".lbl(i), \
      for [i=1:words(vals)] 'tb_viprmirr_sweep.csv' skip 1 using ($1*1e3):(abs(step(i, 16))) lw 2 dt 2 lc i title "xM3_Npass, ".lbl(i)
 set format y "% h"
+set autoscale y
 
 # ---- Vdiff ----
 set tmargin at screen 0.485

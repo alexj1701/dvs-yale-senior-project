@@ -1,5 +1,5 @@
 # Plots vidiff.csv from tb_vidiff_vs_vdiff_dc.sp (champ held in reset, VIdiff swept).
-# Columns: 1 = VIdiff, 2 = Vdiff, 3 = VnRstChAmp, 4 = VON, 5 = VnOFF
+# Columns: 1 = VIdiff, 2 = Vdiff, 3 = nRstChAmp, 4 = VON, 5 = VnOFF
 # Panels: Vdiff, and the comparator outputs.
 #
 # The dashed line marks the VIdiff set in the other tests' netlists (VIdiff_val); change vset to move it.

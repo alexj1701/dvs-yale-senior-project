@@ -33,7 +33,7 @@ phase(i) = sel(i) ? wrap($5 - $7) : 1/0
 fcs(i) = system(sprintf("awk -F, -v v=%s 'NR>1 && ($2-v)<1e-4 && (v-$2)<1e-4 { g=20*log($4/$6)/log(10); f=$1; if (!n) { g0=g; n=1 } else if (!done && g < g0-3) { lf1=log(pf)/log(10); lf2=log(f)/log(10); x=lf1+(pg-(g0-3))/(pg-g)*(lf2-lf1); print 10^x; done=1 } pf=f; pg=g }' tb_ota_ac.csv", word(vals, i)))
 fcut(i) = strlen(fcs(i)) > 0 ? real(fcs(i)) : NaN
 
-set multiplot title "OTA buffer in the RC-extracted pixel: AC response vs VIprBuff (H = VprBuff / VprAmp)"
+set multiplot title "OTA buffer in the RC-extracted pixel: AC response vs VIprBuff"
 
 # ---- gain ----
 set tmargin at screen 0.94
@@ -76,11 +76,18 @@ set title "OTA buffer f_{cut} (-3 dB) vs VIprBuff (dashed: sciDVS lowest f_{cut}
 set ylabel "f_{cut} (Hz)"
 set xlabel "VIprBuff (V)"
 unset logscale x
-set xrange [*:*]
+# room on both sides so the end-point value labels are not clipped
+set xrange [-0.05:0.42]
+set xtics 0,0.05,0.4
+# reset the y range left over from the phase panel (it cut off the high-bias points)
+set yrange [*:*]
 set logscale y
 set format y "10^{%L}"
 set format x "%g"
+# value of f_cut written next to each point (above-left, clear of the rising line)
+hz(f) = f >= 1000 ? sprintf("%.3g kHz", f/1000) : sprintf("%.3g Hz", f)
 plot $FC using 1:2 with linespoints lw 2 pt 7 title "f_{cut} (AC)", \
+     $FC using 1:2:(hz($2)) with labels right offset -0.7,0.6 notitle, \
      3.5 with lines dt 2 lc rgb "red" title "3.5 Hz"
 
 unset multiplot

@@ -1,5 +1,5 @@
 # Plots vion.csv from tb_vion_vs_von_dc.sp: VON as VIon is swept, at a fixed VIdiff (champ held in reset).
-# Columns: 1 = VIon, 2 = VON, 3 = Vdiff, 4 = VnRstChAmp
+# Columns: 1 = VIon, 2 = VON, 3 = Vdiff, 4 = nRstChAmp
 # Vdiff is plotted as a sanity check: it should stay flat, since VIon only drives comparator gates.
 #
 # The dashed vertical line marks the VIon set in the netlist (VIon_val); change vset to move it.

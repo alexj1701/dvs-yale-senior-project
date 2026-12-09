@@ -19,10 +19,10 @@ xpixel Vpd Vcasc Vg_fb VIpr VIdiff reset VIon VIoff Vref VIoffh RA CA rgnd CRes 
 * ---- bias voltages: edit the .param values here ----
 .param Vcasc_val   = .8
 .param Vg_fb_val   = 1
-.param VIpr_val    = 0.74
+.param VIpr_val    = 0.9
 .param VIdiff_val  = .40
-.param VIon_val    = .42
-.param VIoff_val   = .38
+.param VIon_val    = 0.4749
+.param VIoff_val   = 0.3431
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
