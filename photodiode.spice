@@ -1,7 +1,7 @@
 * SPICE3 file created from mag/ext/photodiode.ext - technology: sky130A
 
 .subckt photodiode tap
-D0 GND tap sky130_fd_pr__model__parasitic__diode_ps2dn area=361
+D0 GND tap sky130_fd_pr__model__parasitic__diode_ps2dn area=361 pj=76
 *C0 Vdd w_n500_n500# 42.907f
 C1 Vdd GND 72.7774f
 .ends
