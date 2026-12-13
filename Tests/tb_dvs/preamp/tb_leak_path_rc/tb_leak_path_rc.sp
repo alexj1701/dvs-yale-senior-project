@@ -1,7 +1,7 @@
 * Leakage path finder for the preamp mirror hold node Vmirr1, run on the full RC-extracted pixel (pixel_rc.spice).
 * pixel_rc version of ../tb_leak_path.
 *
-* The light is held dark (0 decades above Idark = 10 fA) for the whole run, so no events are triggered. After the start-up reset
+* The light is held dark (0 decades above Iph0 = 10 fA) for the whole run, so no events are triggered. After the start-up reset
 * (0 to 1 ms) and the release of the reset cell (finished by about 12 ms) Vmirr1 floats on the hold capacitor and slowly droops.
 * This test prints the terminal currents of every device connected to Vmirr1 so the droop can be split by path:
 *   X38  reset switch (NMOS, xM7 in pixel.spice): id, is, ib, ig. In the extracted netlist the drain is on Vmirr1, so id is the
@@ -100,9 +100,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: dark (0 decades) for the whole run ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 DC 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * the photodiode diode is already in pixel_rc.spice (D0), in parallel with the source above
 
 * ---- temperature ----

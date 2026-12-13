@@ -1,5 +1,5 @@
 * Drift test: same circuit, bias and light ramp as tb_viprmirr_sweep, but with VIprMirr held at 0.3 V (no .step).
-* Light is held at 3 decades above Idark (10 pA), then ramped up 0.03 decade from 10 to 12 ms, and held to 100 ms.
+* Light is held at 3 decades above Iph0 (10 pA), then ramped up 0.03 decade from 10 to 12 ms, and held to 100 ms.
 * Recorded: VprBuff, VprAmp, Vmirr1 (preamp mirror gate) and X (the node "a" between the two change-amplifier caps, cx3_0 and cx4_1).
 *
 * reset is forced high from t = 0 to 1 ms (start-up reset), then released to the reset cell and the pixel settles at the initial
@@ -89,14 +89,12 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)); 3 decades = 10 pA ----
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); 3 decades = 10 pA ----
 * Starts at 3 decades and ramps linearly up to 3.0074 from 10 ms (halfway through the 20 ms run) to 12 ms. PWL values are literals:
 * edit the time,decade pairs below to change the ramp.
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 3  10m 3  12m 3.03  20m 3.03 100m 3.03
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = VprBuff, 3 = VprAmp, 4 = Vmirr1, 5 = X (node a in champ, between cx3_0 and cx4_1)
 .print tran file=tb_drift.csv format=csv v(xpixel:vprbuff) v(xpixel:preamp_0.out) v(xpixel:preamp_0.vmirr1) v(xpixel:champ_0.a)

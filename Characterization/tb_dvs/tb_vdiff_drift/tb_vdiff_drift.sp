@@ -1,5 +1,5 @@
 * Vdiff drift test: how the change amplifier output Vdiff drifts while the light is held constant, at several temperatures.
-* Same circuit and biases as tb_drift (VIprMirr = 0.3 V, light held at 3 decades above Idark = 10 pA), but with no light ramp, so any movement of
+* Same circuit and biases as tb_drift (VIprMirr = 0.3 V, light held at 3 decades above Iph0 = 10 pA), but with no light ramp, so any movement of
 * Vdiff after the start-up reset is drift. Recorded: Vdiff, VON, VnOFF (to see when the comparators trip), VprAmp, Vmirr1 (the hold node that causes it)
 * and X (champ node a).
 *
@@ -93,12 +93,10 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)); held at 3 decades = 10 pA for the whole run ----
-.param Idark = 1e-14
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); held at 3 decades = 10 pA for the whole run ----
+.param Iph0 = 1e-14
 Vtri tri 0 DC 3
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * ---- temperature ----
 * TEMP is stepped directly. The B source carries the current temperature into the CSV as TEMP/1000 volts (27 C = 0.027 V),

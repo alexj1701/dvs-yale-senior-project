@@ -88,8 +88,8 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * dark current on the photodiode node, so Vpd has a DC path (the photodiode diode itself is in pixel_rc.spice)
-.param Idark = 1e-14
-Iph  Vpd GND DC {Idark}
+.param Iph0 = 1e-14
+Iph  Vpd GND DC {Iph0}
 
 * sweep vioff0
 .dc vioff0 0 0.8 0.005

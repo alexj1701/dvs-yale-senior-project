@@ -9,7 +9,7 @@
 * Same structure and bias values as tb_dvs_handshake_small (full DVS pixel, start-up reset on the forceReset input, off-pixel
 * pull-ups, real photodiode in parallel with the photocurrent source). RA and CA come from test_ack inside the pixel.
 *
-* Light level: V(tri) is in decades above Idark (about 0 at no light; I = Idark * (10^V(tri) - 1)); tri = 3 is 10 pA.
+* Light level: V(tri) is in decades above Iph0 (about 0 at no light; I = Iph0 * (10^V(tri) - 1)); tri = 3 is 10 pA.
 *   0 - 6 ms    : settle at tri = 3 (the start-up pulse resets the champ at the beginning)
 *   6 ms        : step UP   by 0.07 decade (about +17.4%) in 1 us   -> expected ON event
 *   6 - 20 ms   : hold; the event resets the champ at the new level
@@ -101,9 +101,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: one step up, one step down, 1 us edges ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 3  6m 3  6.001m 3.07  20m 3.07  20.001m 3  34m 3
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 * xpd Vpd photodiode   (already in pixel_rc.spice as D0)
 

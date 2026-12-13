@@ -5,14 +5,16 @@
 # Options:  WIN_MS=200 sh run_nct.sh            (response window after the step in ms; default 20)
 #           NULL_WIN_MS=200 sh run_nct.sh      (window for the C = 0 run only; default 200, the paper's response window)
 #           STEP_MS=20 sh run_nct.sh            (time of the test step in ms; default 20. The pulse ends at 15 ms, so STEP_MS - 15 is the wait.)
+#           ON_C="" OFF_C="0.05 0.06 0.08 0.1" NULL=0 KEEP=1 sh run_nct.sh   (only these contrasts; NULL=0 skips the C = 0 run;
+#                                                                      KEEP=1 keeps the other nct_*.csv instead of deleting them)
 #           VION=0.4308 VIOFF=0.3909 sh run_nct.sh   (override the comparator biases in tb_nct.sp; see center_thresholds.py)
 XYCE=${XYCE:-Xyce}
 WIN_MS=${WIN_MS:-20}
 NULL_WIN_MS=${NULL_WIN_MS:-200}
 STEP_MS=${STEP_MS:-20}
 # contrasts to test (fractions: 0.02 = 2%). The null run (C = 0) is run once.
-ON_C="0.005 0.0075 0.01 0.0125 0.015 0.0155 0.016 0.0165 0.017 0.0175 0.02 0.025 0.03 0.04"
-OFF_C="0.005 0.0075 0.01 0.0125 0.013 0.0135 0.014 0.0145 0.015 0.0175 0.02 0.025 0.03 0.04"
+ON_C=${ON_C-"0.005 0.0075 0.01 0.0125 0.015 0.0155 0.016 0.0165 0.017 0.0175 0.02 0.025 0.03 0.04"}
+OFF_C=${OFF_C-"0.005 0.0075 0.01 0.0125 0.013 0.0135 0.014 0.0145 0.015 0.0175 0.02 0.025 0.03 0.04"}
 
 # run to the end of the window plus 1 ms
 TSTOP_MS=$(awk -v s="$STEP_MS" -v w="$WIN_MS" 'BEGIN { printf "%.4f", s + w + 1 }')
@@ -32,10 +34,11 @@ run_one() {
   rm -f "nct_${tag}.sp" "nct_${tag}.sp.res"
 }
 
-rm -f nct_*.csv nct_summary.csv
+if [ -z "$KEEP" ]; then rm -f nct_*.csv; fi
+rm -f nct_summary.csv
 for c in $ON_C;  do run_one on  "$c" & done
 for c in $OFF_C; do run_one off "$c" & done
-run_one null 0 &
+[ "${NULL:-1}" = 0 ] || run_one null 0 &
 wait
 rm -f nct_*.log
 echo "all runs finished (step at $STEP_MS ms, window $WIN_MS ms, null window $NULL_WIN_MS ms)"

@@ -4,7 +4,7 @@ X0 GND Vpd_p00 pixel_wired_0_0_0.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_m
 X1 pixel_wired_0_0_0.pixel_0.preamp_0.in_50_6 VIpr vdd vdd sky130_fd_pr__pfet_01v8 ad=0.11925 pd=1.43 as=0.11925 ps=1.43 w=0.45 l=0.675 nrs=1 nrd=1
 X2 pixel_wired_0_0_0.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_mod_0.a_972_33_ Vcasc pixel_wired_0_0_0.pixel_0.preamp_0.in_50_6 GND sky130_fd_pr__nfet_01v8 ad=0.04725 pd=0.66 as=0.11925 ps=1.43 w=0.45 l=0.3 nrs=1 nrd=1
 X3 Vpd_p00 Vg_fb pixel_wired_0_0_0.pixel_0.preamp_0.in_50_6 vdd sky130_fd_pr__pfet_01v8 ad=0.1305 pd=1.48 as=0.11925 ps=1.43 w=0.45 l=0.3 nrs=1 nrd=1
-D0 GND Vpd_p00 sky130_fd_pr__model__parasitic__diode_ps2dn area=361
+D0 GND Vpd_p00 sky130_fd_pr__model__parasitic__diode_ps2dn area=361 pj=76
 X4 pixel_wired_0_0_0.pixel_0.reset_0.ab CA_c0 rGND GND sky130_fd_pr__nfet_01v8 ad=0.11925 pd=1.43 as=0.11925 ps=1.43 w=0.45 l=0.6 nrs=1 nrd=1
 X5 pixel_wired_0_0_0.pixel_0.champ_0.in_52_6 reset_p00 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0.4771 ps=5.74 w=0.45 l=0.6 nrs=1 nrd=1
 X6 pixel_wired_0_0_0.pixel_0.champ_0.in_52_6 RA_r0 pixel_wired_0_0_0.pixel_0.reset_0.ab GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.23855 ps=2.87 w=0.45 l=0.6 nrs=1 nrd=1
@@ -58,7 +58,7 @@ X53 GND Vpd_p10 pixel_wired_0_1_0.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_
 X54 pixel_wired_0_1_0.pixel_0.preamp_0.in_50_6 VIpr vdd vdd sky130_fd_pr__pfet_01v8 ad=1.19265 pd=12.21 as=0 ps=0 w=0.45 l=0.675 nrs=1 nrd=1
 X55 pixel_wired_0_1_0.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_mod_0.a_972_33_ Vcasc pixel_wired_0_1_0.pixel_0.preamp_0.in_50_6 GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.11928 ps=1.435 w=0.45 l=0.3 nrs=1 nrd=1
 X56 Vpd_p10 Vg_fb pixel_wired_0_1_0.pixel_0.preamp_0.in_50_6 vdd sky130_fd_pr__pfet_01v8 ad=0.13052 pd=1.485 as=0 ps=0 w=0.45 l=0.3 nrs=1 nrd=1
-D1 GND Vpd_p10 sky130_fd_pr__model__parasitic__diode_ps2dn area=361
+D1 GND Vpd_p10 sky130_fd_pr__model__parasitic__diode_ps2dn area=361 pj=76
 X57 pixel_wired_0_1_0.pixel_0.reset_0.ab CA_c0 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0.4771 ps=5.74 w=0.45 l=0.6 nrs=1 nrd=1
 X58 pixel_wired_0_1_0.pixel_0.champ_0.in_52_6 reset_r1 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
 X59 pixel_wired_0_1_0.pixel_0.champ_0.in_52_6 RA_r1 pixel_wired_0_1_0.pixel_0.reset_0.ab GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
@@ -112,7 +112,7 @@ X106 GND Vpd_p01 pixel_wired_0_0_1.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0
 X107 pixel_wired_0_0_1.pixel_0.preamp_0.in_50_6 VIpr vdd vdd sky130_fd_pr__pfet_01v8 ad=1.19265 pd=12.21 as=0 ps=0 w=0.45 l=0.675 nrs=1 nrd=1
 X108 pixel_wired_0_0_1.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_mod_0.a_972_33_ Vcasc pixel_wired_0_0_1.pixel_0.preamp_0.in_50_6 GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.11928 ps=1.435 w=0.45 l=0.3 nrs=1 nrd=1
 X109 Vpd_p01 Vg_fb pixel_wired_0_0_1.pixel_0.preamp_0.in_50_6 vdd sky130_fd_pr__pfet_01v8 ad=0.13052 pd=1.485 as=0 ps=0 w=0.45 l=0.3 nrs=1 nrd=1
-D2 GND Vpd_p01 sky130_fd_pr__model__parasitic__diode_ps2dn area=361
+D2 GND Vpd_p01 sky130_fd_pr__model__parasitic__diode_ps2dn area=361 pj=76
 X110 pixel_wired_0_0_1.pixel_0.reset_0.ab CA_c1 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
 X111 pixel_wired_0_0_1.pixel_0.champ_0.in_52_6 reset_p01 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
 X112 pixel_wired_0_0_1.pixel_0.champ_0.in_52_6 RA_r0 pixel_wired_0_0_1.pixel_0.reset_0.ab GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
@@ -166,7 +166,7 @@ X159 GND Vpd_p11 pixel_wired_0_1_1.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0
 X160 pixel_wired_0_1_1.pixel_0.preamp_0.in_50_6 VIpr vdd vdd sky130_fd_pr__pfet_01v8 ad=1.19265 pd=12.21 as=0 ps=0 w=0.45 l=0.675 nrs=1 nrd=1
 X161 pixel_wired_0_1_1.pixel_0.photoreceptor_0._0_0cell_0_0g2n_01ax0_mod_0.a_972_33_ Vcasc pixel_wired_0_1_1.pixel_0.preamp_0.in_50_6 GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0.11928 ps=1.435 w=0.45 l=0.3 nrs=1 nrd=1
 X162 Vpd_p11 Vg_fb pixel_wired_0_1_1.pixel_0.preamp_0.in_50_6 vdd sky130_fd_pr__pfet_01v8 ad=0.13052 pd=1.485 as=0 ps=0 w=0.45 l=0.3 nrs=1 nrd=1
-D3 GND Vpd_p11 sky130_fd_pr__model__parasitic__diode_ps2dn area=361
+D3 GND Vpd_p11 sky130_fd_pr__model__parasitic__diode_ps2dn area=361 pj=76
 X163 pixel_wired_0_1_1.pixel_0.reset_0.ab CA_c1 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
 X164 pixel_wired_0_1_1.pixel_0.champ_0.in_52_6 reset_r1 rGND GND sky130_fd_pr__nfet_01v8 ad=0.23855 pd=2.87 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1
 X165 pixel_wired_0_1_1.pixel_0.champ_0.in_52_6 RA_r1 pixel_wired_0_1_1.pixel_0.reset_0.ab GND sky130_fd_pr__nfet_01v8 ad=0 pd=0 as=0 ps=0 w=0.45 l=0.6 nrs=1 nrd=1

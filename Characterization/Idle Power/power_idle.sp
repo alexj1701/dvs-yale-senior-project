@@ -90,15 +90,13 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 
-* constant light: tri held at a fixed level (decades above Idark);
+* constant light: tri held at a fixed level (decades above Iph0);
 Vtri tri 0 DC 2
 
 
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 .print tran file=power_idle.csv format=csv v(tri) v(vdd) I(vpwr0) {-I(vpwr0)} I(vta0) {-I(vta0)}
 .tran 0.1u 5m 0 20u

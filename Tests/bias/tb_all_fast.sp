@@ -83,12 +83,12 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: fast steps in log intensity ----
-* V(tri) is in decades above Idark (about 0 at no light): I = Idark * (10^V(tri) - 1), so tri = 3 is 10 pA, 4 is 100 pA, 6 is 10 nA.
+* V(tri) is in decades above Iph0 (about 0 at no light): I = Iph0 * (10^V(tri) - 1), so tri = 3 is 10 pA, 4 is 100 pA, 6 is 10 nA.
 * Every edge takes 1 us; each level is held for 10 ms. Sequence (tri):
 *   3 (settle) -> 4 -> 3 -> 5 -> 3 -> 6 -> 3   i.e. +1, -1, +2, -2, +3, -3 decades
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 3  12m 3  12.001m 4  22m 4  22.001m 3  32m 3  32.001m 5  42m 5  42.001m 3  52m 3  52.001m 6  62m 6  62.001m 3  72m 3
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

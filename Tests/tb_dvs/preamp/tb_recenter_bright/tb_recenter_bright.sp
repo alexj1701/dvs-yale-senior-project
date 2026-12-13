@@ -1,6 +1,6 @@
 * Recentering test of the full DVS pixel at a bright (5.8 decades) light level: shows the current into the preamp mirror capacitor (xM8 on Vmirr1, measured as the drain current of the reset switch xM7_Npass)
-* and how long VprAmp and Vdiff take to recenter after one event. The light is held at 5.8 decades above Idark, then given one
-* small step (+0.03 decade over 0.2 ms, one ON event) at 20 ms and held. V(tri) is in decades above Idark.
+* and how long VprAmp and Vdiff take to recenter after one event. The light is held at 5.8 decades above Iph0, then given one
+* small step (+0.03 decade over 0.2 ms, one ON event) at 20 ms and held. V(tri) is in decades above Iph0.
 * Edit the PWL below to change the level, the time or the size of the event step.
 *
 * RA and CA come from the test_ack cell inside the pixel. reset is forced high from t = 0 to 1 ms (start-up reset).
@@ -84,12 +84,12 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: bright (5.8 decades), one event at 20 ms ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 
 Vtri tri 0 PWL 0 5.8  20m 5.8  20.2m 5.83  100m 5.83
 
 xpd Vpd photodiode
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = tri, 3 = VprAmp, 4 = Vdiff, 5 = ImirrCap (current into the mirror capacitor = drain current of xM7_Npass, positive when charging Vmirr1), 6 = Vmirr1, 7 = rstMirrAmp, 8 = nRstChAmp,
 *          9 = VON, 10 = VnOFF, 11 = RA, 12 = CA, 13 = Vpr

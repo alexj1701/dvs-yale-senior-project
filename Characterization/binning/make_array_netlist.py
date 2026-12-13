@@ -13,7 +13,8 @@ So this script
   * sanitizes every other net name:  pixel_wired_0[1|0]/pixel_0/preamp_0/out  ->  pixel_wired_0_1_0.pixel_0.preamp_0.out
     (instance index is [row|col]: [0|0] is the pixel at the layout origin, [1|0] the one above it, [0|1] to its right),
   * ties VSUBS to GND and the pixels' Vdd net to the global vdd,
-  * adds nrs=1 nrd=1 to the fets (Magic does not write them; scripts/pex.sh does the same for the RC netlist).
+  * adds nrs=1 nrd=1 to the fets (Magic does not write them; scripts/pex.sh does the same for the RC netlist),
+  * adds pj=76 to the photodiode (Magic writes only its area).
 
 PORT NAMING
     one port per signal (the layout only joins them per row or column; the test drives them from one source):
@@ -132,6 +133,8 @@ for l in open(FLAT).read().splitlines():
     s = " ".join(new)
     if re.search(r"sky130_fd_pr__[np]fet", s) and not re.search(r"\bnr[sd]=", s):
         s += " nrs=1 nrd=1"
+    if s[:1] in "Dd" and "ps2dn" in s.lower() and re.search(r"\barea=361(\.0*)?(\s|$)", s) and not re.search(r"\bpj=", s):
+        s += " pj=76"   # Magic writes only area= for the photodiode; its 19 um square has a 76 um perimeter (sidewall leakage)
     body.append(s)
 
 missing = sorted(p for p in ports if p not in seen)

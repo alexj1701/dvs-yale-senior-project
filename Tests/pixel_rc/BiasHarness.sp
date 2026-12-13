@@ -110,10 +110,10 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle in log intensity, pulled from Vpd to ground ----
-* V(tri) is in decades: I = Idark * (10^V(tri) - 1), about 0 at tri = 0 (the photodiode's own leakage is the dark current). Held at 0 until 2 ms
+* V(tri) is in decades: I = Iph0 * (10^V(tri) - 1), about 0 at tri = 0 (the photodiode's own leakage is the dark current). Held at 0 until 2 ms
 * so the start-up reset finishes first, then a triangle 0 -> 6 -> 0 V ending at 200 ms,
-* so the photocurrent sweeps 0 -> Idark*1e6 -> 0 (change the 6 to change the decades).
-.param Idark = 1e-14
+* so the photocurrent sweeps 0 -> Iph0*1e6 -> 0 (change the 6 to change the decades).
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0 2m 0 101m 6 200m 0
 
 * Dc or Stepped versions of photocurrent
@@ -122,7 +122,7 @@ Vtri tri 0 PWL 0 0 2m 0 101m 6 200m 0
 *10 fA, 1 pA, 100 pA, 10 nA
 *.step Ldec LIST 0 2 4 6
 
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 * xpd Vpd photodiode   (already in pixel_rc.spice as D0)
 

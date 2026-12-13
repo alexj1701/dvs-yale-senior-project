@@ -95,9 +95,9 @@ Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: DC level, plus a 1 A AC current into Vpd as the small-signal stimulus ----
 * (the AC magnitude is arbitrary: only the ratio of two nodes is used)
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 .param tri_val = 3
-Bph  Vpd GND I={Idark*(exp(tri_val*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(tri_val*2.302585)}
 Iac  Vpd GND DC 0 AC 1p
 
 * ---- sweep: VIprBuff_val (V). Edit the list as needed. ----

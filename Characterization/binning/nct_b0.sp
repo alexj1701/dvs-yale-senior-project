@@ -1,5 +1,5 @@
 * Binning test, step 2: small-step response (NCT) of the FIRST pixel of the 2x2 array, binning enabled.
-* Light is held at tri0 decades above Idark while the pixel settles (reset on pixel 00 releases at 1 ms), then moves in small steps:
+* Light is held at tri0 decades above Iph0 while the pixel settles (reset on pixel 00 releases at 1 ms), then moves in small steps:
 *   20 ms +d, 30 ms +d, 40 ms +d, 50 ms -d, 60 ms -d, 70 ms -d, run ends at 80 ms   (1 us edges, 10 ms hold)
 * with d = 0.05 decade (about 12 %% contrast) and tri0 = 3 decades. To change them, edit the PWL line below (PWL values must be literals).
 * ALL FOUR photodiodes get the same photocurrent. Pixels 01, 10 and 11 are held in reset (rstOthers_val) so only pixel 00 fires.
@@ -77,12 +77,12 @@ Ccroff0 CROFF_c0 GND {Cload}
 Ccroff1 CROFF_c1 GND {Cload}
 
 * ---- photocurrent: the same staircase into all four photodiodes ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL  0 3.0  20m 3.0  20.001m 3.05  30m 3.05  30.001m 3.1  40m 3.1  40.001m 3.15  50m 3.15  50.001m 3.1  60m 3.1  60.001m 3.05  70m 3.05  70.001m 3  80m 3
-Bph00 Vpd_p00 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph01 Vpd_p01 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph10 Vpd_p10 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph11 Vpd_p11 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph00 Vpd_p00 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph01 Vpd_p01 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph10 Vpd_p10 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph11 Vpd_p11 GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns (same as tb_dvs_handshake_small): 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON,
 *          11 = CROFF, 12 = RA, 13 = CA, 14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = Vmirr1   (all of pixel 00)

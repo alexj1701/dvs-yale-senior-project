@@ -86,13 +86,13 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle in log intensity, pulled from Vpd to ground ----
-* V(tri) is in decades: I = Idark * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
+* V(tri) is in decades: I = Iph0 * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
 * then a triangle 0 -> 6 -> 0 V ending at 200 ms,
-* so the current sweeps Idark -> Idark*1e6 -> Idark (change the 6 to change the decades).
-.param Idark = 1e-14
-* Vtri is swept by the .dc below: 1 V = 1 decade above Idark.
+* so the current sweeps Iph0 -> Iph0*1e6 -> Iph0 (change the 6 to change the decades).
+.param Iph0 = 1e-14
+* Vtri is swept by the .dc below: 1 V = 1 decade above Iph0.
 Vtri tri 0 DC 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 
@@ -102,7 +102,7 @@ xpd Vpd photodiode
 .step Vg_fb_val LIST 0.95 1.0 1.1
 *.step Vcasc_val LIST 0.6 0.7 0.8
 
-* Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 0..6 V = 10 fA .. 10 nA.
+* Photocurrent sweep: Vtri is in decades above Iph0 (10 fA), so 0..6 V = 10 fA .. 10 nA.
 .dc vtri 0 6 0.05
 * columns: 1 = VIpr, 2 = Vg_fb, 3 = vtri (decades above 10 fA), 4 = Vpd, 5 = Vpr, 6 = Id of M_pr, 7 = photocurrent
 .print dc file=grid.csv format=csv v(VIpr) v(Vg_fb) v(tri) v(Vpd) v(xpixel:xpc0:vpr) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8) i(Bph)

@@ -1,5 +1,5 @@
 * Sweep of VIprBuff (bias of the OTA buffer's tail current source) with VIprMirr held at 0.35 V and the light held at the
-* middle of the range (tri = 3 decades above Idark = 10 pA), then ramped up 0.0074 decade (to tri = 3.0074, 10.17 pA) over
+* middle of the range (tri = 3 decades above Iph0 = 10 pA), then ramped up 0.0074 decade (to tri = 3.0074, 10.17 pA) over
 * 2 ms starting at the halfway point of the run (10 to 12 ms).
 *
 * Each .step value is a full transient run: reset is forced high from t = 0 to 1 ms (start-up reset), then released
@@ -97,14 +97,12 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)); 3 decades = 10 pA ----
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); 3 decades = 10 pA ----
 * Starts at 3 decades and ramps linearly up to 3.0074 from 10 ms (halfway through the 20 ms run) to 12 ms. PWL values are literals:
 * edit the time,decade pairs below to change the ramp.
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 3  10m 3  12m 3.01  20m 3.01
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = VIprBuff (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM1_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp),
 *          17 = VprBuff (OTA buffer output), 18 = id of xob0 xM4_Npass (OTA tail current source), 19 = node a (OTA tail node, source of the differential pair)

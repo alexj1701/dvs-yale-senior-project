@@ -86,18 +86,18 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle in log intensity, pulled from Vpd to ground ----
-* V(tri) is in decades: I = Idark * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
+* V(tri) is in decades: I = Iph0 * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
 * then a triangle 0 -> 6 -> 0 V ending at 200 ms,
-* so the current sweeps Idark -> Idark*1e6 -> Idark (change the 6 to change the decades).
-.param Idark = 1e-14
-* Vtri is swept by the .dc below: 1 V = 1 decade above Idark.
+* so the current sweeps Iph0 -> Iph0*1e6 -> Iph0 (change the 6 to change the decades).
+.param Iph0 = 1e-14
+* Vtri is swept by the .dc below: 1 V = 1 decade above Iph0.
 Vtri tri 0 DC 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 
-* Photocurrent sweep: Vtri is in decades above Idark (10 fA), so 1..6 V = 100 fA .. 10 nA.
-* (Starting at 100 fA keeps the first point clear of the fA-scale leakage region right at Idark.)
+* Photocurrent sweep: Vtri is in decades above Iph0 (10 fA), so 1..6 V = 100 fA .. 10 nA.
+* (Starting at 100 fA keeps the first point clear of the fA-scale leakage region right at Iph0.)
 .dc vtri 1 6 0.1
 * columns: 1 = photocurrent, 2 = Vpr, 3 = Vpd, 4 = Id of M_pr (pull-up pFET, gate = VIpr)
 .print dc file=iph.csv format=csv i(Bph) v(xpixel:xpc0:vpr) v(Vpd) id(xpixel:xpc0:xpr0:xM0_N:msky130_fd_pr__pfet_01v8)

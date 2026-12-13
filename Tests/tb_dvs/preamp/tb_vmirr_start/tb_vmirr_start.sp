@@ -77,9 +77,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: bright (5.8 decades), one event at 20 ms ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 5.8  20m 5.8  20.2m 5.83  100m 5.83
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

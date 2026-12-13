@@ -86,12 +86,12 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle in log intensity, pulled from Vpd to ground ----
-* V(tri) is in decades: I = Idark * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
+* V(tri) is in decades: I = Iph0 * 10^V(tri). Held at 0 (dark current) until 2 ms so the start-up reset finishes first,
 * then a triangle 0 -> 6 -> 0 V ending at 200 ms,
-* so the current sweeps Idark -> Idark*1e6 -> Idark (change the 6 to change the decades).
-.param Idark = 1e-14
+* so the current sweeps Iph0 -> Iph0*1e6 -> Iph0 (change the 6 to change the decades).
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0 2m 0 101m 6 200m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

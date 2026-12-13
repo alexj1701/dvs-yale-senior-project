@@ -1,6 +1,6 @@
 * Dark-level triangle test of the full DVS pixel (preamp, OTA buffer, binning and APS inputs included) with the AER handshake
 * (RA, CA). The light is held at 0 decades (dark) until 2 ms, ramps up to 1 decade at 22 ms, and back down to 0 at 42 ms.
-* V(tri) is in decades above Idark.
+* V(tri) is in decades above Iph0.
 * Copied from tb_dr.
 *
 * RA and CA are produced inside the pixel by test_ack from the pixel's own requests (RR, CRON, CROFF). The start-up
@@ -82,9 +82,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle 0 -> 1 -> 0 decades (0.05 decade/ms), held at 0 for the first 2 ms and after 42 ms ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  22m 0.2  42m 0  80m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

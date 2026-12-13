@@ -13,7 +13,7 @@
 * The start-up forceReset (0 to 1 ms) only initialises the simulation; the protocol itself resets with the light pulse, because
 * forceReset does not reach every pixel in the array.
 *
-* Photocurrent: Iph0 = 20 pA, an estimate for 40 lx on-chip (the paper's NCT illuminance). Photodiode area is 361 um^2 (photodiode.spice);
+* Photocurrent: Iph0 = 20 pA, an estimate for 40 lx on-chip (SciDVS paper's NCT illuminance). Photodiode area is 361 um^2 (photodiode.spice);
 * with a visible-light irradiance of 3 to 5 mW/m^2 per lux and a responsivity of 0.25 to 0.4 A/W, 40 lx gives 11 to 29 pA; 20 pA is the middle.
 * Change Iph0 below if you have a better figure.
 *
@@ -41,8 +41,8 @@ xta0 RR CRON CROFF RA CA test_ack
 * comparator biases, centred on the settled idle Vdiff of the current extraction (idle 0.960 V just before the step, gain 4.5 V/decade;
 * recompute them with center_thresholds.py after any re-extraction). VIon 0.4308 gives an ON threshold of about 1.5% and VIoff 0.3976 an
 * OFF threshold of about 1.0%; the measured step NCT is 1.6% (ON) and 1.4% (OFF), the OFF side limited by the 16 mV reset step.
-.param VIon_val    = 0.4243
-.param VIoff_val   = 0.385
+.param VIon_val    = 0.4250
+.param VIoff_val   = 0.3875
 * Vref: gate bias of the weak pFET pull-up in the reset cell
 .param Vref_val    = 1.2
 .param VIoffh_val  = 0.8
@@ -101,8 +101,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: baseline Iph0, light protocol on V(tri) in decades of change ----
-* 40 lux in SciDVS translated to an estimated 450pA for this pixel
-.param Iph0 = 14p
+* 40 lux on-cip illuminance in SciDVS translates to an estimated 14pA for this pixel
+* 0.7 lx = 253 fA
+.param Iph0 = 253f
 * 60% reset pulse at 10-15 ms, test step at 30 ms to SLEVEL decades (run_nct.sh fills SLEVEL and TSTOP)
 Vtri tri 0 PWL  0 0  10m 0  10.001m 0.2041  15m 0.2041  15.001m 0  TSTEPA 0  TSTEPB SLEVEL  TSTOP SLEVEL
 Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}

@@ -21,7 +21,7 @@ set multiplot title "Full pixel: light 0 -> 6 -> 0 decades, and IprMirr (xM6\\_N
 set tmargin at screen 0.90
 set bmargin at screen 0.55
 set title "Light level"
-set ylabel "tri (decades above Idark)"
+set ylabel "tri (decades above Iph0)"
 set format x ""
 unset xlabel
 plot 'tb_iprmirr_light.csv' skip 1 using ($1*1e3):2 lw 2 lc rgb "#8c564b"

@@ -1,4 +1,4 @@
-* Sweep of VIprMirr with the light held at the middle of the range (tri = 3 decades above Idark = 10 pA),
+* Sweep of VIprMirr with the light held at the middle of the range (tri = 3 decades above Iph0 = 10 pA),
 * then ramped up 0.0074 decade (to tri = 3.0074, 10.17 pA) over 2 ms starting at the halfway point of the run (10 to 12 ms).
 * 0.0074 decade is the rise at which the first ON event fired in the 0.05 decade / 2 ms ramp run (VON crossed 0.9 V at 10.296 ms).
 *
@@ -95,14 +95,12 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)); 3 decades = 10 pA ----
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); 3 decades = 10 pA ----
 * Starts at 3 decades and ramps linearly up to 3.0074 from 10 ms (halfway through the 20 ms run) to 12 ms. PWL values are literals:
 * edit the time,decade pairs below to change the ramp.
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 3  10m 3  12m 3.03  20m 3.03 100m 3.03
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = VIprMirr (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output)
 .print tran file=tb_viprmirr_sweep.csv format=csv v(VIprMirr) v(Vpd) v(xpixel:preamp_0.vpr) v(xpixel:preamp_0.out) v(xpixel:comparators_0.vdiff) v(xpixel:on_handler_0.von) v(xpixel:off_handler_0.vnoff) v(reset) v(xpixel:reset_0.rstmirramp) v(xpixel:reset_0.nrstchamp) v(RA) v(CA) v(xpixel:preamp_0.vmirr1) v(xpixel:vprbuff)

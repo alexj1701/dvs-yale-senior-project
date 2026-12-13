@@ -1,7 +1,7 @@
-* DVS preamplifier test on the full pixel with a small triangle ramp of the photocurrent: 5 -> 6 -> 5 decades above Idark
+* DVS preamplifier test on the full pixel with a small triangle ramp of the photocurrent: 5 -> 6 -> 5 decades above Iph0
 * (1 nA -> 10 nA -> 1 nA, 20 dB).
 *
-* Light level: V(tri) is in decades above Idark (I = Idark * 10^V(tri)).
+* Light level: V(tri) is in decades above Iph0 (I = Iph0 * 10^V(tri)).
 * The photocurrent is held at 5 decades until 2 ms, ramps up to 6 decades at 101 ms, and back down to 5 decades at 200 ms
 * (the same timing as tb_dvs_preamp).
 * RA and CA come from the test_ack cell inside the pixel; reset is the forced start-up reset below,
@@ -91,12 +91,10 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: triangle in log intensity, 0 -> 7 -> 0 decades, held at Idark for the first 2 ms ----
-.param Idark = 1e-14
+* ---- photocurrent: triangle in log intensity, 0 -> 7 -> 0 decades, held at Iph0 for the first 2 ms ----
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  101m 7 200m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
 *          14 = VprAmp (preamp output), 15 = rstMirrAmp, 16 = nRstChAmp, 17 = VprBuff (OTA buffer output), 18 = Vmirr0 (preamp diode node), 19 = Vmirr1 (preamp held mirror gate), 20 = ra_i, 21 = ca_i (internal delay nodes in test_ack)

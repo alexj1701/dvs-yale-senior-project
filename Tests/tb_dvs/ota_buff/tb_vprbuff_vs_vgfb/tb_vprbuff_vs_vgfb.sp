@@ -85,11 +85,11 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: constant, V(tri) in decades above Idark (I = Idark * 10^V(tri)); 3 decades = 10 pA ----
-.param Idark = 1e-14
+* ---- photocurrent: constant, V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); 3 decades = 10 pA ----
+.param Iph0 = 1e-14
 .param Ldec  = 3
 Vtri tri 0 DC {Ldec}
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

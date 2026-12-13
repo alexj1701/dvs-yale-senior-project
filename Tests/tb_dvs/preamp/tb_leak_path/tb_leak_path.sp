@@ -1,6 +1,6 @@
 * Leakage path finder for the preamp mirror hold node Vmirr1, run on the full pixel.
 *
-* The light is held dark (0 decades above Idark = 10 fA) for the whole run, so no events are triggered. After the start-up reset
+* The light is held dark (0 decades above Iph0 = 10 fA) for the whole run, so no events are triggered. After the start-up reset
 * (0 to 1 ms) and the release of the reset cell (finished by about 12 ms) Vmirr1 floats on the hold capacitor and slowly droops.
 * This test prints the terminal currents of every device connected to Vmirr1 so the droop can be split by path:
 *   xM7_Npass  reset switch (NMOS): id, is, ib, ig. is is the current leaving Vmirr1 through the switch, and ib gives its junction leakage.
@@ -96,9 +96,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: dark (0 decades) for the whole run ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 DC 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

@@ -6,7 +6,7 @@
 * DVS version of tb_pixel_handshake_small: small-step test of the full DVS pixel (preamp, OTA buffer, binning
 * and APS inputs included) with the AER handshake (RA, CA) after each step.
 * Light steps up 0.2 decade at a time from tri = 0 to 6 (steps at 10, 20, ... 300 ms), then to 6.2 (310 ms) and 6.3 (320 ms),
-* back to 6.2 (330 ms) and down 0.2 decade at a time to 0 (steps at 340, 350, ... 640 ms), with 1 us edges and a 10 ms hold at each level. V(tri) is in decades above Idark.
+* back to 6.2 (330 ms) and down 0.2 decade at a time to 0 (steps at 340, 350, ... 640 ms), with 1 us edges and a 10 ms hold at each level. V(tri) is in decades above Iph0.
 *
 * RA and CA are produced inside the pixel by test_ack from the pixel's own requests (RR, CRON, CROFF). The start-up
 * reset is the pixel's active-high forceReset input (reset), held high from t = 0 to 1 ms.

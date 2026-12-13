@@ -1,7 +1,7 @@
 * DVS preamplifier biasing on the full pixel, with a 120 dB triangle sweep of the photocurrent like BiasHarness.
 *
-* Light level: V(tri) is in decades above Idark (I = Idark * 10^V(tri)); 6 decades = 120 dB.
-* The photocurrent is held at Idark until 2 ms, ramps up to Idark*1e6 at 101 ms, and back down to Idark at 200 ms.
+* Light level: V(tri) is in decades above Iph0 (I = Iph0 * 10^V(tri)); 6 decades = 120 dB.
+* The photocurrent is held at Iph0 until 2 ms, ramps up to Iph0*1e6 at 101 ms, and back down to Iph0 at 200 ms.
 * RA and CA come from the test_ack cell inside the pixel; reset is the forced start-up reset below,
 * after which the reset cell drives rstMirrAmp and nRstChAmp from RA and CA.
 *
@@ -83,10 +83,10 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: triangle in log intensity, 0 -> 6 -> 0 decades (120 dB), held at Idark for the first 2 ms ----
-.param Idark = 1e-14
+* ---- photocurrent: triangle in log intensity, 0 -> 6 -> 0 decades (120 dB), held at Iph0 for the first 2 ms ----
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  101m 6  200m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 

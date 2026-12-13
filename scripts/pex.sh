@@ -1,7 +1,11 @@
 #!/bin/bash
 # Extract a layout cell WITH parasitics (for simulation, not for LVS).
-#   scripts/pex.sh <cell>          capacitance only
-#   RC=1 scripts/pex.sh <cell>     resistance and capacitance (full RC extraction of the flattened cell)
+#   scripts/pex.sh <cell> [dir]          capacitance only
+#   RC=1 scripts/pex.sh <cell> [dir]     resistance and capacitance (full RC extraction of the flattened cell)
+#
+# [dir] is the directory holding <cell>.mag, relative to the project root or absolute (default: mag/cells),
+# e.g. scripts/pex.sh preamp mag/analog. Magic writes the .ext files (and, with RC=1, the flattened
+# <cell>_rc.mag) into that directory.
 #
 # Capacitance only (default):
 #   mag/pex/<cell>.spice       hierarchical netlist (one subckt per subcell, caps split between levels)
@@ -23,15 +27,19 @@
 set -e
 CELL="$1"
 if [ -z "$CELL" ]; then
-  echo "usage: [RC=1] $0 <cell>"; exit 1
+  echo "usage: [RC=1] $0 <cell> [dir]   (dir defaults to mag/cells)"; exit 1
 fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PDK="${PDK_ROOT:-/home/user/share/pdk}/sky130A/libs.tech"
 OUT="$ROOT/mag/pex"
 mkdir -p "$OUT"
-cd "$ROOT/mag/cells"
-[ -f "$CELL.mag" ] || { echo "error: $ROOT/mag/cells/$CELL.mag not found"; exit 1; }
+DIR="${2:-mag/cells}"
+case "$DIR" in /*|[A-Za-z]:*) ;; *) DIR="$ROOT/$DIR" ;; esac
+[ -d "$DIR" ] || { echo "error: directory $DIR not found"; exit 1; }
+DIR="$(cd "$DIR" && pwd)"
+cd "$DIR"
+[ -f "$CELL.mag" ] || { echo "error: $DIR/$CELL.mag not found"; exit 1; }
 
 if [ -n "$RC" ]; then
   LOG="$OUT/${CELL}_rc.log"
@@ -134,6 +142,13 @@ lay = [" ".join(clean(t) for t in l.split()) if l[:1] in "XxDdCcRr" else l for l
 # gives every schematic transistor nrs=1 nrd=1, so do the same here (one square of diffusion on each side).
 lay = [l + " nrs=1 nrd=1" if l[:1] in "Xx" and re.search(r"sky130_fd_pr__[np]fet", l)
        and not re.search(r"\bnr[sd]=", l) else l for l in lay]
+
+# Magic's sky130A extraction writes only area= for the photodiode's ps2dn diode, but the model also has a sidewall
+# term (jsw*pj) that is about 3/4 of its leakage (22 fA from area, 84 fA with the perimeter). The photodiode is
+# 19 um x 19 um (area 361), so pj = 76 um, the same as photodiode.spice. Only diodes with area=361 are patched,
+# so any other ps2dn diode added later is left alone (give it its own pj by hand).
+lay = [l + " pj=76" if l[:1] in "Dd" and "ps2dn" in l.lower() and re.search(r"\barea=361(\.0*)?(\s|$)", l)
+       and not re.search(r"\bpj=", l) else l for l in lay]
 
 found = subckt_pins(lay, cell + "_rc")
 if not found:

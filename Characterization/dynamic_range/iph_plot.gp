@@ -17,7 +17,7 @@ set arrow 1 from 20e-12, graph 0 to 20e-12, graph 1 nohead dt 3 lc rgb "#555555"
 
 set multiplot title "Photocurrent DC sweep (dotted line: 20 pA, the NCT test level)" noenhanced
 
-# ---- tri: the light level in decades above 10 fA (log10(Iph) + 14, as in the Idark = 1e-14 tests) ----
+# ---- tri: the light level in decades above 10 fA (log10(Iph) + 14, as in the Iph0 = 1e-14 tests) ----
 set tmargin at screen 0.93
 set bmargin at screen 0.76
 set title "tri (decades above 10 fA)" noenhanced

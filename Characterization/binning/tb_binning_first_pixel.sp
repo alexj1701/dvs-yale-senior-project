@@ -1,6 +1,6 @@
 * Binning test, step 1: 2x2 pixel array (extracted layout, parasitic caps), outputs of the FIRST pixel only.
 * Same stimulus as tb_dvs_handshake_small: light steps up 0.2 decade at a time from tri = 0 to 6 (steps at 10, 20, ... 300 ms),
-* then back down to 0 (steps at 310, ... 610 ms), 1 us edges, 10 ms hold. V(tri) is in decades above Idark.
+* then back down to 0 (steps at 310, ... 610 ms), 1 us edges, 10 ms hold. V(tri) is in decades above Iph0.
 *
 * ALL FOUR photodiodes get the same photocurrent (Bph00..Bph11 below).
 * Only pixel 00 (the pixel at the layout origin, instance pixel_wired_0[0|0]) is allowed to fire:
@@ -84,12 +84,12 @@ Ccroff0 CROFF_c0 GND {Cload}
 Ccroff1 CROFF_c1 GND {Cload}
 
 * ---- photocurrent: the same staircase into all four photodiodes ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL  0 0  10m 0  10.001m 0.2  20m 0.2  20.001m 0.4  30m 0.4  30.001m 0.6  40m 0.6  40.001m 0.8  50m 0.8  50.001m 1  60m 1 60.001m 1.2  70m 1.2  70.001m 1.4  80m 1.4  80.001m 1.6  90m 1.6  90.001m 1.8  100m 1.8  100.001m 2  110m 2  110.001m 2.2  120m 2.2 120.001m 2.4  130m 2.4  130.001m 2.6  140m 2.6  140.001m 2.8  150m 2.8  150.001m 3  160m 3  160.001m 3.2  170m 3.2  170.001m 3.4 180m 3.4  180.001m 3.6  190m 3.6  190.001m 3.8  200m 3.8  200.001m 4  210m 4  210.001m 4.2  220m 4.2  220.001m 4.4  230m 4.4 230.001m 4.6  240m 4.6  240.001m 4.8  250m 4.8  250.001m 5  260m 5  260.001m 5.2  270m 5.2  270.001m 5.4  280m 5.4  280.001m 5.6 290m 5.6  290.001m 5.8  300m 5.8  300.001m 6  310m 6  310.001m 5.8  320m 5.8  320.001m 5.6  330m 5.6  330.001m 5.4  340m 5.4 340.001m 5.2  350m 5.2  350.001m 5  360m 5  360.001m 4.8  370m 4.8  370.001m 4.6  380m 4.6  380.001m 4.4  390m 4.4  390.001m 4.2 400m 4.2  400.001m 4  410m 4  410.001m 3.8  420m 3.8  420.001m 3.6  430m 3.6  430.001m 3.4  440m 3.4  440.001m 3.2  450m 3.2 450.001m 3  460m 3  460.001m 2.8  470m 2.8  470.001m 2.6  480m 2.6  480.001m 2.4  490m 2.4  490.001m 2.2  500m 2.2  500.001m 2  510m 2 510.001m 1.8  520m 1.8  520.001m 1.6  530m 1.6  530.001m 1.4  540m 1.4  540.001m 1.2  550m 1.2  550.001m 1  560m 1  560.001m 0.8 570m 0.8  570.001m 0.6  580m 0.6  580.001m 0.4  590m 0.4  590.001m 0.2  600m 0.2  600.001m 0  610m 0
-Bph00 Vpd_p00 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph01 Vpd_p01 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph10 Vpd_p10 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-Bph11 Vpd_p11 GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph00 Vpd_p00 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph01 Vpd_p01 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph10 Vpd_p10 GND I={Iph0*exp(V(tri)*2.302585)}
+Bph11 Vpd_p11 GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns (same as tb_dvs_handshake_small): 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON,
 *          11 = CROFF, 12 = RA, 13 = CA, 14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = Vmirr1   (all of pixel 00)

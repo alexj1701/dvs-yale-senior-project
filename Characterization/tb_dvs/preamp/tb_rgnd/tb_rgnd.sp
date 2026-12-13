@@ -1,5 +1,5 @@
 * Sweep of rGND (the ground return of the reset cell's pull-down switches) with VIprMirr held at 0.35 V and the light
-* held at the middle of the range (tri = 3 decades above Idark = 10 pA), then stepped up 0.05 decade (to tri = 3.05)
+* held at the middle of the range (tri = 3 decades above Iph0 = 10 pA), then stepped up 0.05 decade (to tri = 3.05)
 * at the halfway point of the run (10 ms).
 *
 * Each .step value is a full transient run: reset is forced high from t = 0 to 1 ms (start-up reset), then released
@@ -94,14 +94,12 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)); 3 decades = 10 pA ----
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)); 3 decades = 10 pA ----
 * Starts at 3 decades and steps up to 3.05 at 10 ms (halfway through the 20 ms run), 1 us edge. PWL values are literals:
 * edit the time,decade pairs below to change the step.
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0m 3  6m 3  6.001m 3.05  10m 3.05  10.001m 3  14m 3  14.001m 3.1  18m 3.1  18.001m 3  20m 3
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = rGND (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset,
 *          10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = VprBuff (OTA buffer output)

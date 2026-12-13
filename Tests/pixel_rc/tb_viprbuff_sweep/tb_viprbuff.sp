@@ -82,9 +82,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL  0 0  10m 0 100m 3 200m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 * xpd Vpd photodiode   (already in pixel_rc.spice as D0)
 

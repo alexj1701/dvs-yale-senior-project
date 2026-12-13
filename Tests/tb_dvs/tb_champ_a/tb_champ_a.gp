@@ -23,7 +23,7 @@ set multiplot title "Brightness staircase, full pixel"
 # ---- tri ----
 set tmargin at screen 0.920
 set bmargin at screen 0.700
-set title "tri (decades above Idark)"
+set title "tri (decades above Iph0)"
 set ylabel "tri"
 set format x ""
 unset xlabel

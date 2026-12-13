@@ -1,6 +1,6 @@
-* Full pixel with a slow photocurrent ramp from 0 to 6 decades above Idark (10 fA -> 10 nA) and back down to 0 decades.
+* Full pixel with a slow photocurrent ramp from 0 to 6 decades above Iph0 (10 fA -> 10 nA) and back down to 0 decades.
 * Only two things are recorded: the light level (tri, in decades) and IprMirr (drain current of xM6_Npass in the preamp).
-* The photocurrent is held at Idark until 2 ms, ramps linearly (in decades) to 6 decades at 302 ms, is held for 2 ms,
+* The photocurrent is held at Iph0 until 2 ms, ramps linearly (in decades) to 6 decades at 302 ms, is held for 2 ms,
 * then ramps back to 0 decades at 604 ms.
 *
 * reset is forced high from t = 0 to 1 ms (start-up reset), then released. RA and CA come from the test_ack cell inside the pixel.
@@ -77,14 +77,14 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)), 0 -> 6 -> 0 decades ----
-.param Idark = 1e-14
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)), 0 -> 6 -> 0 decades ----
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  302m 6  304m 6  604m 0
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
 xpd Vpd photodiode
 
-* columns: 1 = time, 2 = tri (decades above Idark), 3 = IprMirr (drain current of xM6_Npass in the preamp)
+* columns: 1 = time, 2 = tri (decades above Iph0), 3 = IprMirr (drain current of xM6_Npass in the preamp)
 .print tran file=tb_iprmirr_light.csv format=csv v(tri) id(xpixel:xpc0:xpa0:xM6_Npass:msky130_fd_pr__nfet_01v8)
 
 * Max step 100 us keeps the output small over the slow 604 ms run.

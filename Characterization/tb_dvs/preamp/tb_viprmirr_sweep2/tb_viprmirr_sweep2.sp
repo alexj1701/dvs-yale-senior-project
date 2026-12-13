@@ -1,6 +1,6 @@
-* Sweep of Vg_fb (VIprMirr held constant) with a slow ramp of the photocurrent from 0 to 1 decade above Idark (10 fA -> 100 fA), with the light level
+* Sweep of Vg_fb (VIprMirr held constant) with a slow ramp of the photocurrent from 0 to 1 decade above Iph0 (10 fA -> 100 fA), with the light level
 * (tri) recorded so VprAmp can be plotted against it. Made to check how logarithmic VprAmp is over this decade of light.
-* The photocurrent is held at Idark until 2 ms, then ramps linearly (in decades) up to 1 decade at 200 ms.
+* The photocurrent is held at Iph0 until 2 ms, then ramps linearly (in decades) up to 1 decade at 200 ms.
 *
 * Each .step value is a full transient run: reset is forced high from t = 0 to 1 ms (start-up reset), then released
 * to the reset cell and the pixel settles at the initial light level.
@@ -96,14 +96,12 @@ Crr    RR    GND {Cload}
 Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
-* ---- photocurrent: V(tri) in decades above Idark (I = Idark * 10^V(tri)), ramped 0 -> 1 decade, held at Idark for the first 2 ms ----
-.param Idark = 1e-14
+* ---- photocurrent: V(tri) in decades above Iph0 (I = Iph0 * 10^V(tri)), ramped 0 -> 1 decade, held at Iph0 for the first 2 ms ----
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 0  2m 0  200m 1
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
-* columns: 1 = time, 2 = Vg_fb (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output), 18 = tri (decades above Idark)
+* columns: 1 = time, 2 = Vg_fb (identifies the .step), 3 = Vpd, 4 = Vpr, 5 = VprAmp, 6 = Vdiff, 7 = VON, 8 = VnOFF, 9 = reset, 10 = IprMirr (drain current of xM6_Npass in the preamp), 11 = rstMirrAmp, 12 = nRstChAmp, 13 = RA, 14 = CA, 15 = Vmirr1 (preamp mirror gate node), 16 = id of xM3_Npass (mirror PMOS, Vpr to VprAmp), 17 = VprBuff (OTA buffer output), 18 = tri (decades above Iph0)
 .print tran file=tb_viprmirr_sweep2.csv format=csv v(Vg_fb) v(Vpd) v(xpixel:preamp_0.vpr) v(xpixel:preamp_0.out) v(xpixel:comparators_0.vdiff) v(xpixel:on_handler_0.von) v(xpixel:off_handler_0.vnoff) v(reset) v(xpixel:reset_0.rstmirramp) v(xpixel:reset_0.nrstchamp) v(RA) v(CA) v(xpixel:preamp_0.vmirr1) v(xpixel:vprbuff) v(tri)
 
 * Max step 100 us (was 10 us) to keep the number of output points down over the slow 200 ms ramp; the solver still takes

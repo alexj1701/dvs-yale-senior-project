@@ -94,9 +94,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: hold at tri = 3 for 10 ms, then ramp down at 0.01 decade/ms (only the first 12 ms of the ramp are simulated) ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL  0 3  10m 3  60m 2.5
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 * real photodiode: already in pixel_rc.spice (D0)
 
 * ---- sweep: offset of the OFF comparator bias from VIdiff (V) ----

@@ -1,6 +1,6 @@
 * Bright-level triangle test of the full DVS pixel (preamp, OTA buffer, binning and APS inputs included) with the AER handshake
 * (RA, CA). The light is held at 5.8 decades until 10 ms, ramps up to 6 decades at 20 ms, and back down to 5.8 at 30 ms.
-* V(tri) is in decades above Idark.
+* V(tri) is in decades above Iph0.
 * Copied from tb_dr (now renamed tb_bright).
 *
 * RA and CA are produced inside the pixel by test_ack from the pixel's own requests (RR, CRON, CROFF). The start-up
@@ -88,11 +88,9 @@ Ccron  CRON  GND {Cload}
 Ccroff CROFF GND {Cload}
 
 * ---- photocurrent: triangle 5.8 -> 6 -> 5.8 decades (0.02 decade/ms), held at 5.8 for the first 10 ms and after 30 ms ----
-.param Idark = 1e-14
+.param Iph0 = 1e-14
 Vtri tri 0 PWL 0 5.8  10m 5.8  20m 6  30m 5.8  40m 5.8
-Bph  Vpd GND I={Idark*(exp(V(tri)*2.302585) - 1)}
-* real photodiode (diode junction + extracted parasitics) in parallel with the behavioural photocurrent source above
-xpd Vpd photodiode
+Bph  Vpd GND I={Iph0*exp(V(tri)*2.302585)}
 
 * columns: 1 = time, 2 = tri, 3 = Vpd, 4 = Vpr, 5 = Vdiff, 6 = VON, 7 = VnOFF, 8 = reset, 9 = RR, 10 = CRON, 11 = CROFF, 12 = RA, 13 = CA,
 *          14 = VprAmp, 15 = VprBuff, 16 = rstMirrAmp, 17 = nRstChAmp, 18 = IprMirr (drain current of xM6_Npass)
